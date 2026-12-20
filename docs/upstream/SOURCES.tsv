@@ -1,0 +1,3 @@
+file	sha256	url
+ruff.LICENSE	f8cefa12192e013795946d1156753043cf70aeaf21995c2e0679e6abb7bed54e	https://raw.githubusercontent.com/astral-sh/ruff/9c57bfb5156c57d704518ceee4fbbc39545a5ace/LICENSE
+blake2_simd.LICENSE	27e0387973d6b8507cb15f825f6f26e0278d4d5857082c1f56b49a7b39a90183	https://raw.githubusercontent.com/oconnor663/blake2_simd/47714dc3c424e82213d7f2eb4a833e3843017be5/LICENSE

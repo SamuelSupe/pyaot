@@ -1,0 +1,5 @@
+[pygments.lexers]
+paint = local_paint:CommandLexer
+
+[pygments.formatters]
+paint = local_paint:SummaryFormatter

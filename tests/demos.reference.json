@@ -1,0 +1,112 @@
+{
+  "format": 1,
+  "suite_sha256": "fb797a6d0aa118a026f0a50b8a6530f4ee4f61310306babdf2ef14457f236191",
+  "oracle": true,
+  "selected": [],
+  "version": "Python 3.15.3",
+  "oracle_sha256": "2a94e421f5084a58df940ae6084c03d49827714c3403d8db1f23119f583c19aa",
+  "passed": 3,
+  "total": 3,
+  "results": {
+    "backends": {
+      "case_sha256": "4866272d42267ab8caffe427c82dda1a31fba870fa40a0f372a8c56dc3a05e27",
+      "source_sha256": "fb50fcf965e99f18897f7f43392d8cdfb7aae7d508e43e05e5d6dfd7477d8fb9",
+      "input": "backends/main.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "upper > HELLO, 观测云\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        },
+        {
+          "stdout": "missing > Hello, 观测云\nupper > HELLO, 观测云\nretry retry\nretry > 云测观 ,olleH\nretry > 云测观 ,olleH\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "log_summary": {
+      "case_sha256": "33f67b9cceab53b27de246dedb3e60a952f412f1b40d779d7db6c634663e471b",
+      "source_sha256": "5520758713af756f65bc7fdc4dbf85c1f6fa6ad6e882ca690f6e1a289d49e3fc",
+      "input": "log_summary.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "{\"errors\": {}, \"invalid\": 0}\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        },
+        {
+          "stdout": "{\"errors\": {\"api\": 1, \"支付\": 2}, \"invalid\": 0}\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        },
+        {
+          "stdout": "{\"errors\": {\"a\": 1, \"b\": 1}, \"invalid\": 5}\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "validate": {
+      "case_sha256": "f50112ca51e17b4998bbd4e9c7e8b7355509b1db434c6a9d49a4bc1c6273bf3e",
+      "source_sha256": "b21a02ef4294a8474d2bd744a77aca081d9cf381e9e559dadf744fd83b1d0e09",
+      "input": "validate/main.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "OK a.txt\nOK b.txt\n",
+          "stderr": "",
+          "files": {
+            "data/": null,
+            "data/a.txt": "hello\n",
+            "data/b.txt": "观测云\n",
+            "data/manifest.json": "{\"a.txt\":\"5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03\",\"b.txt\":\"27e3f4ebd7c84d3a1c53e827a913b341d186055fa17d00112535386c25e80900\"}"
+          },
+          "status": 0
+        },
+        {
+          "stdout": "FAIL a.txt\nOK b.txt\n",
+          "stderr": "",
+          "files": {
+            "data/": null,
+            "data/a.txt": "wrong\n",
+            "data/b.txt": "观测云\n",
+            "data/manifest.json": "{\"a.txt\":\"5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03\",\"b.txt\":\"27e3f4ebd7c84d3a1c53e827a913b341d186055fa17d00112535386c25e80900\"}"
+          },
+          "status": 1
+        },
+        {
+          "stdout": "",
+          "stderr": "missing: data/a.txt\n",
+          "files": {
+            "data/": null,
+            "data/manifest.json": "{\"a.txt\":\"5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03\",\"b.txt\":\"27e3f4ebd7c84d3a1c53e827a913b341d186055fa17d00112535386c25e80900\"}"
+          },
+          "status": 2
+        },
+        {
+          "stdout": "",
+          "stderr": "invalid JSON at 1:6\n",
+          "files": {
+            "data/": null,
+            "data/manifest.json": "{\"x\":}"
+          },
+          "status": 3
+        },
+        {
+          "stdout": "",
+          "stderr": "usage: validate MANIFEST.json\n",
+          "files": {},
+          "status": 64
+        }
+      ]
+    }
+  }
+}

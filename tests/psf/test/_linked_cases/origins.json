@@ -1,0 +1,428 @@
+[
+  {
+    "module": "m0000",
+    "methods": [
+      "test.test_type_params.DefaultsTest.test_defaults_on_class"
+    ]
+  },
+  {
+    "module": "m0001",
+    "methods": [
+      "test.test_type_params.DefaultsTest.test_defaults_on_func"
+    ]
+  },
+  {
+    "module": "m0002",
+    "methods": [
+      "test.test_type_params.DefaultsTest.test_defaults_on_type_alias"
+    ]
+  },
+  {
+    "module": "m0003",
+    "methods": [
+      "test.test_type_params.DefaultsTest.test_lazy_evaluation"
+    ]
+  },
+  {
+    "module": "m0004",
+    "methods": [
+      "test.test_type_params.DefaultsTest.test_starred_typevartuple"
+    ]
+  },
+  {
+    "module": "m0005",
+    "methods": [
+      "test.test_type_params.DefaultsTest.test_symtable_key_regression_default"
+    ]
+  },
+  {
+    "module": "m0006",
+    "methods": [
+      "test.test_type_params.DefaultsTest.test_symtable_key_regression_name"
+    ]
+  },
+  {
+    "module": "m0007",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_class_access_01"
+    ]
+  },
+  {
+    "module": "m0008",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_class_access_02"
+    ]
+  },
+  {
+    "module": "m0009",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_class_access_03"
+    ]
+  },
+  {
+    "module": "m0010",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_class_deref"
+    ]
+  },
+  {
+    "module": "m0011",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_class_scope_interaction_01"
+    ]
+  },
+  {
+    "module": "m0012",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_class_scope_interaction_02"
+    ]
+  },
+  {
+    "module": "m0013",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_function_access_01"
+    ]
+  },
+  {
+    "module": "m0014",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_function_access_02"
+    ]
+  },
+  {
+    "module": "m0015",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_function_access_03"
+    ]
+  },
+  {
+    "module": "m0016",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_gen_exp_in_generic_method"
+    ]
+  },
+  {
+    "module": "m0017",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_gen_exp_in_nested_class"
+    ]
+  },
+  {
+    "module": "m0018",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_gen_exp_in_nested_generic_class"
+    ]
+  },
+  {
+    "module": "m0019",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_lambda_in_alias_in_class"
+    ]
+  },
+  {
+    "module": "m0020",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_lambda_in_alias_in_generic_class"
+    ]
+  },
+  {
+    "module": "m0021",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_lambda_in_generic_alias_in_class"
+    ]
+  },
+  {
+    "module": "m0022",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_lambda_in_generic_alias_in_generic_class"
+    ]
+  },
+  {
+    "module": "m0023",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_listcomp_in_nested_class"
+    ]
+  },
+  {
+    "module": "m0024",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_listcomp_in_nested_generic_class"
+    ]
+  },
+  {
+    "module": "m0025",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_method_access_01"
+    ]
+  },
+  {
+    "module": "m0026",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_nested_access_01"
+    ]
+  },
+  {
+    "module": "m0027",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_nested_scope_in_generic_alias"
+    ]
+  },
+  {
+    "module": "m0028",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_nested_scope_in_generic_alias"
+    ]
+  },
+  {
+    "module": "m0029",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_nested_scope_in_generic_alias"
+    ]
+  },
+  {
+    "module": "m0030",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_nested_scope_in_generic_alias"
+    ]
+  },
+  {
+    "module": "m0031",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_out_of_scope_01"
+    ]
+  },
+  {
+    "module": "m0032",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_out_of_scope_02"
+    ]
+  },
+  {
+    "module": "m0033",
+    "methods": [
+      "test.test_type_params.TypeParamsAccessTest.test_shadowing_nonlocal"
+    ]
+  },
+  {
+    "module": "m0034",
+    "methods": [
+      "test.test_type_params.TypeParamsClassScopeTest.test_alias"
+    ]
+  },
+  {
+    "module": "m0035",
+    "methods": [
+      "test.test_type_params.TypeParamsClassScopeTest.test_binding_uses_global"
+    ]
+  },
+  {
+    "module": "m0036",
+    "methods": [
+      "test.test_type_params.TypeParamsClassScopeTest.test_bound"
+    ]
+  },
+  {
+    "module": "m0037",
+    "methods": [
+      "test.test_type_params.TypeParamsClassScopeTest.test_explicit_global"
+    ]
+  },
+  {
+    "module": "m0038",
+    "methods": [
+      "test.test_type_params.TypeParamsClassScopeTest.test_explicit_global_with_assignment"
+    ]
+  },
+  {
+    "module": "m0039",
+    "methods": [
+      "test.test_type_params.TypeParamsClassScopeTest.test_explicit_global_with_no_static_bound"
+    ]
+  },
+  {
+    "module": "m0040",
+    "methods": [
+      "test.test_type_params.TypeParamsClassScopeTest.test_explicit_nonlocal"
+    ]
+  },
+  {
+    "module": "m0041",
+    "methods": [
+      "test.test_type_params.TypeParamsClassScopeTest.test_nested_free"
+    ]
+  },
+  {
+    "module": "m0042",
+    "methods": [
+      "test.test_type_params.TypeParamsClassScopeTest.test_no_binding_uses_nonlocal"
+    ]
+  },
+  {
+    "module": "m0043",
+    "methods": [
+      "test.test_type_params.TypeParamsInvalidTest.test_name_non_collision_02"
+    ]
+  },
+  {
+    "module": "m0044",
+    "methods": [
+      "test.test_type_params.TypeParamsInvalidTest.test_name_non_collision_03"
+    ]
+  },
+  {
+    "module": "m0045",
+    "methods": [
+      "test.test_type_params.TypeParamsInvalidTest.test_name_non_collision_04"
+    ]
+  },
+  {
+    "module": "m0046",
+    "methods": [
+      "test.test_type_params.TypeParamsInvalidTest.test_name_non_collision_05"
+    ]
+  },
+  {
+    "module": "m0047",
+    "methods": [
+      "test.test_type_params.TypeParamsInvalidTest.test_name_non_collision_06"
+    ]
+  },
+  {
+    "module": "m0048",
+    "methods": [
+      "test.test_type_params.TypeParamsInvalidTest.test_name_non_collision_07"
+    ]
+  },
+  {
+    "module": "m0049",
+    "methods": [
+      "test.test_type_params.TypeParamsInvalidTest.test_name_non_collision_08"
+    ]
+  },
+  {
+    "module": "m0050",
+    "methods": [
+      "test.test_type_params.TypeParamsInvalidTest.test_name_non_collision_10"
+    ]
+  },
+  {
+    "module": "m0051",
+    "methods": [
+      "test.test_type_params.TypeParamsInvalidTest.test_name_non_collision_13"
+    ]
+  },
+  {
+    "module": "m0052",
+    "methods": [
+      "test.test_type_params.TypeParamsInvalidTest.test_name_non_collision_9"
+    ]
+  },
+  {
+    "module": "m0053",
+    "methods": [
+      "test.test_type_params.TypeParamsManglingTest.test_no_leaky_mangling_in_class"
+    ]
+  },
+  {
+    "module": "m0054",
+    "methods": [
+      "test.test_type_params.TypeParamsManglingTest.test_no_leaky_mangling_in_function"
+    ]
+  },
+  {
+    "module": "m0055",
+    "methods": [
+      "test.test_type_params.TypeParamsManglingTest.test_no_leaky_mangling_in_module"
+    ]
+  },
+  {
+    "module": "m0056",
+    "methods": [
+      "test.test_type_params.TypeParamsManglingTest.test_no_mangling_in_bases"
+    ]
+  },
+  {
+    "module": "m0057",
+    "methods": [
+      "test.test_type_params.TypeParamsManglingTest.test_no_mangling_in_nested_scopes"
+    ]
+  },
+  {
+    "module": "m0058",
+    "methods": [
+      "test.test_type_params.TypeParamsManglingTest.test_type_params_are_mangled"
+    ]
+  },
+  {
+    "module": "m0059",
+    "methods": [
+      "test.test_type_params.TypeParamsNonlocalTest.test_nonlocal_allowed"
+    ]
+  },
+  {
+    "module": "m0060",
+    "methods": [
+      "test.test_type_params.TypeParamsRuntimeTest.test_broken_class_namespace"
+    ]
+  },
+  {
+    "module": "m0061",
+    "methods": [
+      "test.test_type_params.TypeParamsRuntimeTest.test_name_error"
+    ]
+  },
+  {
+    "module": "m0062",
+    "methods": [
+      "test.test_type_params.TypeParamsRuntimeTest.test_name_error"
+    ]
+  },
+  {
+    "module": "m0063",
+    "methods": [
+      "test.test_type_params.TypeParamsTraditionalTypeVarsTest.test_traditional_01"
+    ]
+  },
+  {
+    "module": "m0064",
+    "methods": [
+      "test.test_type_params.TypeParamsTypeParamsDunder.test_typeparams_dunder_class_03"
+    ]
+  },
+  {
+    "module": "m0065",
+    "methods": [
+      "test.test_type_params.TypeParamsTypeParamsDunder.test_typeparams_dunder_function_03"
+    ]
+  },
+  {
+    "module": "m0066",
+    "methods": [
+      "test.test_type_aliases.TypeParamsAccessTest.test_alias_access_01"
+    ]
+  },
+  {
+    "module": "m0067",
+    "methods": [
+      "test.test_type_aliases.TypeParamsAccessTest.test_alias_access_02"
+    ]
+  },
+  {
+    "module": "m0068",
+    "methods": [
+      "test.test_type_aliases.TypeParamsAccessTest.test_alias_access_03"
+    ]
+  },
+  {
+    "module": "m0069",
+    "methods": [
+      "test.test_type_aliases.TypeParamsInvalidTest.test_name_non_collision_02"
+    ]
+  },
+  {
+    "module": "m0070",
+    "methods": [
+      "test.test_type_aliases.TypeParamsInvalidTest.test_name_non_collision_03"
+    ]
+  }
+]

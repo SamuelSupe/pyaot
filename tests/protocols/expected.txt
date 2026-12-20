@@ -1,0 +1,7 @@
+smtp {} True
+pop3 (1, 16) [b'.dot', b'payload']
+imap ('OK', [b'1']) ('OK', [b'1'])
+literal ('OK', [(b'1 (RFC822 {5}', b'hello'), b')'])
+ftp 226 complete 260 bytearray(b'\xff\x00end')
+xmlrpc [None, {'ok': True}, b'\x00\xff', '中文']
+wsgi 200 application/octet-stream b'/echo:raw\x00\xff'

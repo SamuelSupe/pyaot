@@ -1,0 +1,3 @@
+# coding: shift_jis_2004
+value = '’†•¶‚õ'
+print('shift_jis_2004', value)

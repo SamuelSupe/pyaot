@@ -1,0 +1,155 @@
+{
+  "format": 1,
+  "compiler": "pyaot",
+  "version": "0.1.0",
+  "abi": 22,
+  "language_target": "3.15",
+  "differential_reference": "CPython 3.15.3",
+  "scope": "Linux GNU ELF, ahead-of-time, closed import graph. Partial Python 3 compatibility.",
+  "platform": {
+    "hosts": [
+      "aarch64-unknown-linux-gnu",
+      "x86_64-unknown-linux-gnu"
+    ],
+    "targets": [
+      "aarch64-unknown-linux-gnu",
+      "x86_64-unknown-linux-gnu"
+    ],
+    "validation_environment": "OrbStack Ubuntu 25.10 on AArch64. x86-64 executed through translation on the same VM.",
+    "target_runtime": [
+      "statically linked PyAOT support",
+      "GNU/Linux dynamic loader",
+      "glibc (libc.so.6, libm.so.6)",
+      "libgcc_s.so.1"
+    ],
+    "requires_python": {
+      "build_compiler": false,
+      "compile_application": false,
+      "run_application": false,
+      "regenerate_oracle": true
+    }
+  },
+  "modes": {
+    "generic": "native code with dynamic object operations",
+    "optimized": "LLVM optimization and guarded specializations"
+  },
+  "features": [
+    {
+      "id": "syntax",
+      "status": "partial",
+      "detail": "Python 3.15 target, including declaration checks, private names, generators, comprehension scopes, exception groups, structural pattern matching, t-strings and lazy imports",
+      "suites": [
+        "semantics",
+        "extra"
+      ]
+    },
+    {
+      "id": "objects",
+      "status": "partial",
+      "detail": "Classes, multiple inheritance, descriptors, distinct built-in exception fields, metaclasses, operator dispatch, weak references and cyclic collection",
+      "suites": [
+        "semantics",
+        "extra",
+        "library"
+      ]
+    },
+    {
+      "id": "imports",
+      "status": "partial",
+      "detail": "Script, module, package, ZIP, pyz, source wheels, selected unpacked distributions, static pyproject.toml dependencies, explicit dependency groups, inline script metadata, extras and plugin groups, console entry points, package data and explicit dynamic names. Optional offline version and extras checks use the Linux target. No installer or version solver.",
+      "suites": [
+        "library",
+        "ecosystem",
+        "adapters",
+        "demos"
+      ]
+    },
+    {
+      "id": "standard_library",
+      "status": "partial",
+      "detail": "Consult modules.json for source digests and native names. A module may expose only a subset of APIs.",
+      "suites": [
+        "library",
+        "upstream"
+      ]
+    },
+    {
+      "id": "third_party",
+      "status": "partial",
+      "detail": "Pure Python sources fixed at build time. Optional, hash-pinned source adapters for six, attrs, typing_extensions and Pygments. No package installer or dependency solver.",
+      "suites": [
+        "apps",
+        "ecosystem",
+        "adapters"
+      ]
+    },
+    {
+      "id": "async",
+      "status": "partial",
+      "detail": "Coroutines and a Linux selector loop. Thread-dependent paths have restrictions.",
+      "suites": [
+        "semantics",
+        "library"
+      ]
+    },
+    {
+      "id": "processes",
+      "status": "partial",
+      "detail": "Linux fork, spawn, forkserver, pools, IPC, managers, shell wait status, sessions and controlling terminals. Cooperative callback delivery. Fork requires a single thread and no unclaimed I/O requests. Queue serializes on the caller and uses a shared memory file with process locks. Use finite nonnegative timeouts. Killing a worker does not guarantee message delivery or task completion.",
+      "suites": [
+        "library"
+      ]
+    },
+    {
+      "id": "signals",
+      "status": "partial",
+      "detail": "Main-thread callbacks at native checkpoints. Repeated ticks from the same active interval timer coalesce until callback exit. Explicit signals and rearmed timers can reenter.",
+      "suites": [
+        "library"
+      ]
+    },
+    {
+      "id": "debugging",
+      "status": "partial",
+      "detail": "Source-level tracebacks, tracing, profiling and monitoring. No CPython bytecode offsets.",
+      "suites": [
+        "library"
+      ]
+    },
+    {
+      "id": "reflection",
+      "status": "partial",
+      "detail": "Source metadata, frames, AST data and selected native member descriptors. Runtime source execution unavailable.",
+      "suites": [
+        "library"
+      ]
+    },
+    {
+      "id": "dynamic_execution",
+      "status": "unsupported",
+      "detail": "eval, exec and compile of runtime code. E301 or R301 with exit 78 on use.",
+      "suites": []
+    },
+    {
+      "id": "cpython_bytecode_and_extensions",
+      "status": "unsupported",
+      "detail": "No .pyc, .pyd, native CPython modules, abi3 or CPython C API. E302 for detected incompatible imports.",
+      "suites": []
+    },
+    {
+      "id": "shared_heap_python_threads",
+      "status": "unsupported",
+      "detail": "Thread.start and Timer.start cannot launch Python workers. Timed synchronization, signal callbacks, iterator wrappers and direct run calls operate on the current thread.",
+      "suites": []
+    },
+    {
+      "id": "other_os_targets",
+      "status": "unsupported",
+      "detail": "No Mach-O, Windows PE, musl or bare-metal target in this kit.",
+      "suites": []
+    }
+  ],
+  "catalogue": "modules.json",
+  "evidence": "matrix.json",
+  "counting": "Per target and mode. Count passed and restricted separately. Do not infer API parity or multiply coverage by the number of targets."
+}

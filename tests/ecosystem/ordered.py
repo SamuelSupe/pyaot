@@ -1,0 +1,11 @@
+from sortedcontainers import SortedSet,SortedDict,SortedList
+v=SortedList([4,1,9,2,4])
+v.add(2)
+v.update([7,3])
+print(v,len(v),list(v.irange(2,7)),v.bisect_left(4))
+v.remove(4)
+print(v.pop(),list(reversed(v)))
+d=SortedDict(x=1,z=3,y=2)
+print(d,d.peekitem(1),list(d.keys()))
+s=SortedSet('hello')|SortedSet('rock')
+print(s,list(s.irange('e','o')))

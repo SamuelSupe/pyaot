@@ -1,0 +1,1 @@
+type TA1[A, B] = dict[A, B]

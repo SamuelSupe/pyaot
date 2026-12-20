@@ -1,0 +1,320 @@
+{
+  "base": "upstream",
+  "cases": [
+    {
+      "id": "errno",
+      "input": "run.py",
+      "include": [
+        "test_errno"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_errno"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generator_stop",
+      "input": "run.py",
+      "include": [
+        "test_generator_stop"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_generator_stop"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "typechecks",
+      "input": "run.py",
+      "include": [
+        "test_typechecks"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_typechecks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "html",
+      "input": "run.py",
+      "include": [
+        "test_html"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colorsys",
+      "input": "run.py",
+      "include": [
+        "test_colorsys"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_colorsys"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "int_literal",
+      "input": "run.py",
+      "include": [
+        "test_int_literal"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_int_literal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pow",
+      "input": "run.py",
+      "include": [
+        "test_pow"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_pow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abstract_numbers",
+      "input": "run.py",
+      "include": [
+        "test_abstract_numbers"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_abstract_numbers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iterlen",
+      "input": "run.py",
+      "include": [
+        "test_iterlen"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_iterlen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numeric_tower",
+      "input": "run.py",
+      "include": [
+        "test_numeric_tower"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_numeric_tower"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subclassinit",
+      "input": "run.py",
+      "include": [
+        "test_subclassinit"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_subclassinit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "augassign",
+      "input": "run.py",
+      "include": [
+        "test_augassign"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_augassign"
+          ]
+        }
+      ],
+      "restriction": {
+        "code": "R301",
+        "target": "compile"
+      }
+    },
+    {
+      "id": "fnmatch",
+      "input": "run.py",
+      "include": [
+        "test_fnmatch"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_fnmatch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exception_variations",
+      "input": "run.py",
+      "include": [
+        "test_exception_variations"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_exception_variations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "textwrap",
+      "input": "run.py",
+      "include": [
+        "test_textwrap"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_textwrap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exception_hierarchy",
+      "input": "run.py",
+      "include": [
+        "test_exception_hierarchy"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_exception_hierarchy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "baseexception",
+      "input": "run.py",
+      "include": [
+        "test_baseexception"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_baseexception"
+          ]
+        }
+      ],
+      "resources": [
+        "exception_hierarchy.txt"
+      ]
+    },
+    {
+      "id": "dynamicclassattribute",
+      "input": "run.py",
+      "include": [
+        "test_dynamicclassattribute"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_dynamicclassattribute"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "secrets",
+      "input": "run.py",
+      "include": [
+        "test_secrets"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_secrets"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xml_dom_minicompat",
+      "input": "run.py",
+      "include": [
+        "test_xml_dom_minicompat"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_xml_dom_minicompat"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xml",
+      "input": "run.py",
+      "include": [
+        "test_xml"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_xml"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codeccallbacks",
+      "input": "run.py",
+      "include": [
+        "test_codeccallbacks"
+      ],
+      "runs": [
+        {
+          "args": [
+            "test_codeccallbacks"
+          ]
+        }
+      ]
+    }
+  ]
+}

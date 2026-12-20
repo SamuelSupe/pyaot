@@ -1,0 +1,3 @@
+
+from typing import Generic
+class ClassA[T](Generic[T]): ...

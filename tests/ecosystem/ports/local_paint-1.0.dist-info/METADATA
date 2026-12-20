@@ -1,0 +1,4 @@
+Metadata-Version: 2.3
+Name: local-paint
+Version: 1.0
+Requires-Dist: Pygments>=2

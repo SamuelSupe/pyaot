@@ -1,0 +1,3 @@
+# coding: cp932
+value = '’†•¶'
+print('cp932', value)

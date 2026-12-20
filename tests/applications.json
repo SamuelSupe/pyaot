@@ -1,0 +1,235 @@
+{
+  "base": "apps",
+  "cases": [
+    {
+      "id": "C01",
+      "input": "Python/conversions/binary_to_gray.py",
+      "runs": [
+        {
+          "stdin": "1101011\n"
+        },
+        {
+          "stdin": "hello\n"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "input": "Python/dynamic_programming/edit_distance.py",
+      "runs": [
+        {
+          "stdin": "kitten\nsitting\n"
+        },
+        {
+          "stdin": "观测\n观测云\n"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "input": "Python/dynamic_programming/egg_dropping.py",
+      "runs": [
+        {
+          "stdin": "2 12\n3 20\n-1\n"
+        },
+        {
+          "stdin": "invalid\n"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "input": "Python/dynamic_programming/integer_partition.py",
+      "runs": [
+        {
+          "stdin": "21\n"
+        },
+        {
+          "args": [
+            "50"
+          ]
+        },
+        {
+          "args": [
+            "wrong"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "input": "Python/financial/straight_line_depreciation.py",
+      "runs": [
+        {
+          "stdin": "5\n50000\n5000\n"
+        },
+        {
+          "stdin": "3\n22.5\n2.5\n"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "input": "Python/maths/greatest_common_divisor.py",
+      "runs": [
+        {
+          "stdin": "-160, 24\n"
+        },
+        {
+          "stdin": "bad\n"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "input": "Python/searches/linear_search.py",
+      "runs": [
+        {
+          "stdin": "1,5,6,3,-6\n6\n"
+        },
+        {
+          "stdin": "2,2,0\n1\n"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "input": "Python/sorts/quick_sort.py",
+      "runs": [
+        {
+          "stdin": "11,4,1,2,3,2,3,-1,0\n"
+        },
+        {
+          "stdin": "5\n"
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "input": "Python/project_euler/problem_018/solution.py",
+      "resources": [
+        "triangle.txt"
+      ]
+    },
+    {
+      "id": "C10",
+      "input": "Python/project_euler/problem_022/sol1.py",
+      "resources": [
+        "p022_names.txt"
+      ]
+    },
+    {
+      "id": "O01",
+      "input": "Python/data_structures/linked_list/has_loop.py"
+    },
+    {
+      "id": "O02",
+      "input": "Python/data_structures/linked_list/sorted_linked_list.py",
+      "runs": [
+        {
+          "stdin": "1\n5\n1\n2\n1\n4\n3\n4\n3\n77\nx\n4\n"
+        }
+      ]
+    },
+    {
+      "id": "O03",
+      "input": "Python/data_structures/binary_tree/segment_tree.py"
+    },
+    {
+      "id": "O04",
+      "input": "Python/data_structures/binary_tree/lazy_segment_tree.py"
+    },
+    {
+      "id": "O05",
+      "input": "Python/strings/booths_algorithm.py"
+    },
+    {
+      "id": "O06",
+      "input": "Python/data_structures/trie/trie.py"
+    },
+    {
+      "id": "O07",
+      "input": "Python/maths/collatz_sequence.py",
+      "runs": [
+        {
+          "stdin": "27\n"
+        },
+        {
+          "stdin": "1\n"
+        }
+      ]
+    },
+    {
+      "id": "O08",
+      "input": "Python/project_euler/problem_025/sol2.py",
+      "runs": [
+        {
+          "stdin": "10\n"
+        },
+        {
+          "stdin": "120\n"
+        }
+      ]
+    },
+    {
+      "id": "O09",
+      "input": "algorithms/algorithms/tree/red_black_tree/red_black_tree.py"
+    },
+    {
+      "id": "O10",
+      "input": "algorithms/algorithms/queues/moving_average.py"
+    },
+    {
+      "id": "M01",
+      "input": "Python/data_structures/suffix_tree/example/example_usage.py",
+      "roots": [
+        "Python"
+      ]
+    },
+    {
+      "id": "M02",
+      "input": "Python/project_euler/problem_005/sol2.py",
+      "roots": [
+        "Python"
+      ]
+    },
+    {
+      "id": "M03",
+      "input": "algorithms/algorithms/tree/max_height.py"
+    },
+    {
+      "id": "M04",
+      "input": "algorithms/algorithms/tree/min_height.py"
+    },
+    {
+      "id": "M05",
+      "input": "Project-Euler-solutions/python/p007.py"
+    },
+    {
+      "id": "M06",
+      "input": "Project-Euler-solutions/python/p046.py"
+    },
+    {
+      "id": "M07",
+      "input": "Project-Euler-solutions/python/p077.py"
+    },
+    {
+      "id": "M08",
+      "input": "asciichart/test.py"
+    },
+    {
+      "id": "M09",
+      "input": "colorama/demos/demo01.py",
+      "roots": [
+        "colorama"
+      ]
+    },
+    {
+      "id": "M10",
+      "input": "colorama/demos/demo02.py",
+      "roots": [
+        "colorama"
+      ]
+    }
+  ]
+}

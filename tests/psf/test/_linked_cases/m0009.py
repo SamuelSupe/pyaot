@@ -1,0 +1,6 @@
+
+def my_decorator(a):
+    ...
+@my_decorator(A)
+class ClassA[A, B]():
+    ...

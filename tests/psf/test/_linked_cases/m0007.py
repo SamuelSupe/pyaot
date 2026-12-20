@@ -1,0 +1,3 @@
+
+class ClassA[A, B](dict[A, B]):
+    ...

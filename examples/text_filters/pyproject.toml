@@ -1,0 +1,16 @@
+[project]
+name = "pyaot-text"
+version = "1.0.0"
+description = "Apply a named text filter to command-line arguments"
+requires-python = ">=3.10"
+
+[project.scripts]
+pyaot-text = "text_filters.cli:main"
+
+[project.entry-points."pyaot_text.filters"]
+initials = "text_filters.transforms:initials"
+shout = "text_filters.transforms:shout"
+slug = "text_filters.transforms:slug"
+
+[project.optional-dependencies]
+slug = ["python-slugify>=8,<9"]

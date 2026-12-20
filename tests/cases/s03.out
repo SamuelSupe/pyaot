@@ -1,0 +1,9 @@
+eval 3
+eval 2
+False
+eval 3
+eval 4
+eval 5
+True
+eval yes
+yes

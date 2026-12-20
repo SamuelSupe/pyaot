@@ -1,0 +1,251 @@
+{
+  "format": 1,
+  "suite_sha256": "98baac08b2898ed218fe86a7c249c569e012e15ac8dff5665368b6d47a725811",
+  "oracle": true,
+  "selected": [],
+  "version": "Python 3.15.3",
+  "oracle_sha256": "2a94e421f5084a58df940ae6084c03d49827714c3403d8db1f23119f583c19aa",
+  "passed": 17,
+  "total": 17,
+  "restricted": 0,
+  "results": {
+    "attrs_define": {
+      "case_sha256": "1f768623c24640b71fd21c329d8d3de61cac48dc153e15f2822a8816275b58cc",
+      "source_sha256": "141fb2a49b26c44262865bd42ae29eafea4e73e9985ea5f482638f17083b81f8",
+      "input": "attrs_define.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "{'x': 42}\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "calendar": {
+      "case_sha256": "4a299e2e077facd7d0581ab40eb7b678fcf58bc2989950ccf7b594d82d62deec",
+      "source_sha256": "00ca78cc893aef618ac40b0c8d7e6d3b4bb4e258510f223a28a52e9caa997518",
+      "input": "port_calendar.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "2020-02-29T20:45:27+00:00\n2024-02-29 09:30:00 2024-02-02 09:30:00\n['2024-02-12', '2024-03-11', '2024-04-08', '2024-05-13', '2024-06-10']\n2025-04-11T18:30:00+00:00\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "combined": {
+      "case_sha256": "de0e75a46d47971ec4abdd5e2e2d1e9c757fc4b076498b44e46a4826a71bed51",
+      "source_sha256": "2dc9cad3aeacb426c2cb9d473fac2f2b1a228ada17ed4648b6bebb854597acc4",
+      "input": "port_combined.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "{\"basic\": \"2024-02-29T12:00:00+00:00\", \"pro\": \"2025-02-28T04:30:00+08:00\"}\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "highlight_code": {
+      "case_sha256": "2a0b7066c6252ecaba77bba6bce29b9d882c1f3f2a0079bc777258da73324fa2",
+      "source_sha256": "38784505421bf2545c271476b1b1ec4ebf0f4a23629a711eb67fb4017a801298",
+      "input": "highlight_code.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "[('Token.Name.Function', 'greet'), ('Token.Name', 'name'), ('Token.Name', 'name')]\n<span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">greet</span><span class=\"p\">(</span><span class=\"n\">name</span><span class=\"p\">):</span>\n    <span class=\"k\">return</span> <span class=\"sa\">f</span><span class=\"s2\">&quot;你好, </span><span class=\"si\">{</span><span class=\"n\">name</span><span class=\"si\">}</span><span class=\"s2\">&quot;</span>\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "http_clients": {
+      "case_sha256": "0c22ca44690a3862c6b468a0ff7703b0794d0a92a5e65f305368075e2a91d38a",
+      "source_sha256": "2a0ee76a145ec8b6555ef5684774fd6d320dcb29a7c6e7d0f47f407a5a0deaa9",
+      "input": "http_clients.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "POST /path/a b [('v', '1'), ('v', '2')] Sync b'{\"msg\":\"\\xe4\\xbd\\xa0\\xe5\\xa5\\xbd\"}'\n200 {'items': [1, 3], 'text': '测试'} 123\nid=123\nb'/a?b=2'\nGET /api [('k', 'v')] None b''\n{\"items\":[1,3],\"text\":\"测试\"}\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "http_events": {
+      "case_sha256": "2587b65f19f950243bbadf973dea7148da234acff7bb9a683521a387f9473d81",
+      "source_sha256": "ee5952bc192a96b288db44a70eb0ab56a5a1e0705a45f7a6a94c1d32ea2b381c",
+      "input": "http_events.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True True\nRequest b'/events' None\nData None bytearray(b'xyz')\nEndOfMessage None None\nDONE DONE\nResponse 200 None\nData None bytearray(b'pong')\nEndOfMessage None None\nIDLE IDLE\n400\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "inheritance": {
+      "case_sha256": "7263394e5f54c1a8eeab420cd41251535f7ac28e71b68a3a14b52c034495c270",
+      "source_sha256": "a276910f389de8892e6b519829f960f93534fcb9a237de7506c402be369782fb",
+      "input": "port_inheritance.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Node(x=4, kind=BRANCH) [('pre', 4, [('kind', 'branch')]), ('post', 4)] (x: int, *, kind: str = 'leaf') -> None\nManual(val=7) True <class 'int'>\nTrue\n('bad', 19) ('bad', 19) Notice(msg='bad', line=19)\nFoo(x=1, y='zz') True\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "legacy_six": {
+      "case_sha256": "57178087e15596ed4846fe1a5afeea40fb7dbb72fcf16dd54bb8d3f41c221db6",
+      "source_sha256": "c7b454fcf94df5fd6d6f506aa263096ac14dab70dc86e58481f70ee7dce0eac0",
+      "input": "legacy_six.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "2026-12-18T12:00:00+00:00 6\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "markdown_render": {
+      "case_sha256": "ddb97cf798b9b8a4993ec2e8cd9bd5c8a69dc4f2bd8b88d1e7f2e5caadd13e08",
+      "source_sha256": "f5403293b8ac6d34af0b655005212377dfa42eccdb4c3bc75786ad41d9364203",
+      "input": "markdown_render.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "<h1>标题</h1>\n<p><a href=\"https://example.org/a\">link</a> &amp; <strong>bold</strong></p>\n<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</tbody>\n</table>\n<pre><code class=\"language-py\">print(3)\n</code></pre>\n<h1>标题</h1>\n<p><a href=\"https://example.org/a\">link</a> &amp; <strong>bold</strong></p>\n<table>\n<thead>\n<tr>\n<th>a</th>\n<th>b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>2</td>\n</tr>\n</tbody>\n</table>\n<pre><code class=\"language-py\">print(3)\n</code></pre>\n\n[('heading_open', [0, 1]), ('inline', [0, 1]), ('heading_close', None), ('paragraph_open', [2, 3]), ('inline', [2, 3]), ('paragraph_close', None), ('table_open', [4, 7]), ('thead_open', [4, 5]), ('tr_open', [4, 5]), ('th_open', None), ('inline', [4, 5]), ('th_close', None), ('th_open', None), ('inline', [4, 5]), ('th_close', None), ('tr_close', None), ('thead_close', None), ('tbody_open', [6, 7]), ('tr_open', [6, 7]), ('td_open', None), ('inline', [6, 7]), ('td_close', None), ('td_open', None), ('inline', [6, 7]), ('td_close', None), ('tr_close', None), ('tbody_close', None), ('table_close', None), ('fence', [8, 11])]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "models": {
+      "case_sha256": "94baf48980a5628a6247fc6494e28599d0b27f965be0e87464ef362a43cbb991",
+      "source_sha256": "f4eade1e064c9e447ba8b0b059a2af67990a35713fc2d9953bb63dff416e8cb6",
+      "input": "port_models.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Key(region='US', priority=2) True True True US-2 US-2\nTrue 1 1\n{'region': 'US', 'priority': 2, '_tag': 'a'} ('US', 2, 'a') priority\nKey(region='US', priority=5) Key(region='CN', priority=2)\n['region', 'priority', 'label']\nTrue US-2\nValueError\nFrozenInstanceError\nTypeError\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "plugin_styles": {
+      "case_sha256": "ce0e44e53eeb0db1756db8f9602612daf60bf305dd9e282f3cb53b2e6495a0b1",
+      "source_sha256": "3954ff68b30a0d6a1eea0a7baefa6c9939d64a580b66d242b3fc4a2921b18f86",
+      "input": "port_plugin_styles.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Paint command Paint summary\nToken.Keyword=paint\nToken.Name=蓝色\nToken.Keyword=paint\nToken.Name=red\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "pretty_console": {
+      "case_sha256": "3a6fcd52da307a3edbd041b429effa605b3e7aa42e9ba64e4cb40ce375fdb68f",
+      "source_sha256": "7beaa97b005ba3b8438283e6d17d2d6e3a75eb3b43c82d6572429278b1569eec",
+      "input": "pretty_console.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True\n      Build       \n┏━━━━━━━━┳━━━━━━━┓\n┃ Target ┃ Count ┃\n┡━━━━━━━━╇━━━━━━━┩\n│ 测试   │     5 │\n│ linux  │     7 │\n└────────┴───────┘\n╭── Done ──╮\n│ Hello 🌿 │\n╰──────────╯\n{\n    'a': 1,\n    'b': [\n        1,\n        2,\n        3\n    ]\n}\n'\\x1b[32mPASS\\x1b[0m'\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "six_moves": {
+      "case_sha256": "300147eb409249143ed40cbb502cfcf4ba5cce52b4663eadfde9d268c3259a80",
+      "source_sha256": "0c7d53196757a8b6fb8c28eea6337241270c97535bc74f5bf558d38b685c405b",
+      "input": "port_six_moves.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "café True △\n[(0, 'a'), (1, 'b'), (2, 'c')] 45\nexample.org k=a+b\n[('a', 1), ('b', 2)]\nupper KeyError ('lower',)\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "socket_frames": {
+      "case_sha256": "ba839e1c1444d281b942482c4862ed81725c94226f20fed8b71bcf84ffd367f7",
+      "source_sha256": "26724bc5fec4ee1d44cb1ce0c725b49145b4722abfa2d1676efb583b0ead5569",
+      "input": "socket_frames.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "/stream ['demo']\ndemo\n数据\nb'keep'\ndone CLOSED CLOSED\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "structured_async": {
+      "case_sha256": "bc391bb294b511f1f2100ede39b69a66741a005660987565fd9e371e30c3644b",
+      "source_sha256": "30d0eb886b6e2e4339d4f084114844c766d68d7682920c2d3b7f801ba398abc8",
+      "input": "structured_async.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "asyncio\n[0, 1, 4, 9, 16]\nTrue True\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "typed_aliases": {
+      "case_sha256": "d23ef0561e8d277c5dd4d20a26223c51677c91ea95c5e29fffa32df08a69e19f",
+      "source_sha256": "fe3d54ed8f144c3b821de74d6fb8292473ab448945a1a6d4fd4d9ca525acd392",
+      "input": "port_typed_aliases.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True True True\n['key'] ['tags']\n{'value': 'object', 'return': 'te.TypeIs[str]'}\nTrue False\nTrue\nTrue\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "validators": {
+      "case_sha256": "5c7cea392244aac38e3c4f9bba9be2befad639aa82d1e51a1d000ab80e82adef",
+      "source_sha256": "c4a40d219b71962ffbd3e0467000e5aa1d9af38d48a96c83bc842aee05129acf",
+      "input": "port_validators.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Reading(multiplier=3, value=20, tags=['first'], name='first', score=40) {'multiplier': 3, 'value': 20, 'tags': ['first'], 'name': 'first', 'score': 40}\n14 40\ninvalid 14\n-8 ['negative']\nvalidated\nEvent(value=3, children=[...]) Event(value=4, children=[])\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    }
+  }
+}

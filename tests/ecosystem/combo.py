@@ -1,0 +1,10 @@
+import more_itertools as mi
+print(list(mi.chunked(range(7),3)))
+print(list(mi.windowed('ABCDE',3,step=2)))
+print(list(mi.unique_everseen('mississippi')))
+print(list(mi.collapse([[1],[2,[3]],[4]])))
+a,b=mi.partition(lambda x:x%2==0,range(10))
+print(list(a),list(b))
+print(mi.one(['single']),mi.first([3]),mi.last([4,5]))
+seq=mi.peekable('abc')
+print(seq.peek(),next(seq),seq[0],list(seq))

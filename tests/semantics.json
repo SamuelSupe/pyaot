@@ -1,0 +1,114 @@
+{
+  "base": "cases",
+  "cases": [
+    {
+      "id": "s01",
+      "input": "s01.py",
+      "runs": [
+        {
+          "args": [
+            "9223372036854775807"
+          ]
+        },
+        {
+          "args": [
+            "-12"
+          ]
+        },
+        {
+          "args": [
+            "92233720368547758920458"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "input": "s02.py"
+    },
+    {
+      "id": "s03",
+      "input": "s03.py"
+    },
+    {
+      "id": "s04",
+      "input": "s04.py"
+    },
+    {
+      "id": "s05",
+      "input": "s05.py"
+    },
+    {
+      "id": "s06",
+      "input": "s06.py"
+    },
+    {
+      "id": "s07",
+      "input": "s07.py"
+    },
+    {
+      "id": "s08",
+      "input": "s08.py"
+    },
+    {
+      "id": "s09",
+      "input": "s09.py"
+    },
+    {
+      "id": "s10",
+      "input": "s10.py"
+    },
+    {
+      "id": "s11",
+      "input": "s11.py"
+    },
+    {
+      "id": "s12",
+      "input": "s12.py"
+    },
+    {
+      "id": "s13",
+      "input": "s13.py"
+    },
+    {
+      "id": "s13a",
+      "input": "s13a.py"
+    },
+    {
+      "id": "s14",
+      "input": "s14.py"
+    },
+    {
+      "id": "s14a",
+      "input": "s14a.py"
+    },
+    {
+      "id": "s15",
+      "input": "s15.py"
+    },
+    {
+      "id": "async",
+      "input": "async.py"
+    },
+    {
+      "id": "calls",
+      "input": "calls.py"
+    },
+    {
+      "id": "groups",
+      "input": "groups.py"
+    },
+    {
+      "id": "objects",
+      "input": "objects.py"
+    },
+    {
+      "id": "pattern",
+      "input": "pattern.py"
+    },
+    {
+      "id": "send",
+      "input": "send.py"
+    }
+  ]
+}

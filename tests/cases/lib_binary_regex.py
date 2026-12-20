@@ -1,0 +1,20 @@
+import re
+p = re.compile(rb'(?P<n>[a-z]+)=([\x80-\xff]+)',re.I)
+data = b'a=\xfe\xff B=\x90\x81\x83!end'
+m = p.search(bytearray(data))
+print(m[0],m.group('n'),m.groups(),m.span(2),m.regs,m.endpos,m.lastindex,m.lastgroup)
+print(m.expand(rb'\2:\g<n>'),p.findall(data),p.subn(rb'\2<\1>',data))
+print(p.sub(lambda m: m[1].lower(),data))
+print(re.findall(b"\\w+",memoryview(b'A_B\\\x80\xe9-x3')))
+print(re.split(b'(,)|;',b'a,\xff;b'))
+print(re.escape(b'*\x00\xff[?]'),re.escape('! /=,:?'))
+print(re.search(string='测试',pattern='试').start())
+print(re.match(r'(?a)\w+', 'hi你好').group())
+print(re.findall(r'[\w]+','e\u0301,汉字.³'))
+print(re.findall(r'\b\w+\b','a b\u0301 Ҕ_ζ 3!'))
+print(re.findall(r'\N{SNOWMAN}\x41\u0031', '☃A1'))
+for pat,s in [(b'a','a'),('abc',b'abc')]:
+    try: re.search(pat,s)
+    except TypeError: print('mixed')
+try: re.sub(r'(a)',r'\2','no match')
+except re.PatternError as e: print(type(e).__name__,e.pos)

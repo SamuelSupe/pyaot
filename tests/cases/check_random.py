@@ -1,0 +1,12 @@
+from random import Random, seed, random, randrange, randint, getrandbits, sample, shuffle, choice
+seed(111)
+print(random(), randrange(-17, 350, 7), randint(-9, 9), getrandbits(130))
+vals = list(range(10))
+shuffle(vals)
+print(vals, sample(vals, 5), choice(vals))
+r = Random('你好')
+state = r.getstate()
+print(r.randbytes(12).hex(), r.random())
+r.setstate(state)
+print(r.randbytes(12).hex(), r.random())
+print(r.choices(['a', 'b'], [1, 3], k=9))

@@ -1,0 +1,7 @@
+Metadata-Version: 2.3
+Name: PyAOT-Fixture
+Version: 1.2
+Summary: Plugin example
+Requires-Dist: Example-Lib>=1.0
+
+Read-only data.

@@ -1,0 +1,1 @@
+"""Format discovery fixture."""

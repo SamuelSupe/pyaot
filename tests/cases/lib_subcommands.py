@@ -1,0 +1,10 @@
+import argparse
+p = argparse.ArgumentParser(prog="tools")
+commands = p.add_subparsers(dest="cmd", required=True)
+add = commands.add_parser("add", aliases=["a"])
+add.add_argument("values", nargs="+", type=int)
+add.add_argument("-d", "--debug", action="store_true")
+add.set_defaults(action=sum)
+args = p.parse_args(["a", "-d", "3", "-2", "5"])
+print(args.action(args.values), args.debug, args.cmd)
+print(p.format_help())

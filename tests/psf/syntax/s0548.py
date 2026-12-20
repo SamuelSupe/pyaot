@@ -1,0 +1,3 @@
+match ...:
+  case Foo(a, _=1, x):
+    ...

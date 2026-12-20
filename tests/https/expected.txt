@@ -1,0 +1,8 @@
+GET /stdlib TLS
+GET /url?x=1 TLS
+GET /pool TLS
+POST /requests TLS
+POST /httpx TLS
+GET /async TLS
+certificate refused 64
+GET /stop TLS

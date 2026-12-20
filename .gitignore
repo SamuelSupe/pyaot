@@ -1,0 +1,14 @@
+target/
+dist/
+*.build.json
+*.ll
+*.o
+*.map
+*.mir
+__pycache__/
+.pyaot/
+/reports/
+/GAPS-ABI18.md
+.DS_Store
+.env
+.env.local

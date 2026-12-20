@@ -1,0 +1,7205 @@
+[
+  {
+    "method": "test.test_type_params.DefaultsTest.test_nondefault_after_default",
+    "path": "s0000.py",
+    "line": 1,
+    "column": 17,
+    "reason": "non-default type parameter 'U' follows default type parameter"
+  },
+  {
+    "method": "test.test_type_params.DefaultsTest.test_nondefault_after_default",
+    "path": "s0001.py",
+    "line": 1,
+    "column": 16,
+    "reason": "non-default type parameter 'U' follows default type parameter"
+  },
+  {
+    "method": "test.test_type_params.DefaultsTest.test_nondefault_after_default",
+    "path": "s0002.py",
+    "line": 1,
+    "column": 15,
+    "reason": "non-default type parameter 'U' follows default type parameter"
+  },
+  {
+    "method": "test.test_type_params.DefaultsTest.test_starred_invalid",
+    "path": "s0003.py",
+    "line": 1,
+    "column": 16,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_type_params.DefaultsTest.test_starred_invalid",
+    "path": "s0004.py",
+    "line": 1,
+    "column": 18,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_compile_error_in_type_param_bound",
+    "path": "s0005.py",
+    "line": 2,
+    "column": 17,
+    "reason": "starred assignment target must be in a list or tuple"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_disallowed_expressions",
+    "path": "s0006.py",
+    "line": 1,
+    "column": 11,
+    "reason": "yield expression cannot be used within a type alias"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_disallowed_expressions",
+    "path": "s0007.py",
+    "line": 1,
+    "column": 11,
+    "reason": "yield expression cannot be used within a type alias"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_disallowed_expressions",
+    "path": "s0008.py",
+    "line": 1,
+    "column": 11,
+    "reason": "await expression cannot be used within a type alias"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_disallowed_expressions",
+    "path": "s0009.py",
+    "line": 1,
+    "column": 26,
+    "reason": "yield expression cannot be used within a type alias"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_disallowed_expressions",
+    "path": "s0010.py",
+    "line": 1,
+    "column": 11,
+    "reason": "named expression cannot be used within a type alias"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_disallowed_expressions",
+    "path": "s0011.py",
+    "line": 1,
+    "column": 13,
+    "reason": "yield expression cannot be used within a TypeVar bound"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_disallowed_expressions",
+    "path": "s0012.py",
+    "line": 1,
+    "column": 13,
+    "reason": "yield expression cannot be used within a TypeVar bound"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_disallowed_expressions",
+    "path": "s0013.py",
+    "line": 1,
+    "column": 13,
+    "reason": "await expression cannot be used within a TypeVar bound"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_disallowed_expressions",
+    "path": "s0014.py",
+    "line": 1,
+    "column": 13,
+    "reason": "named expression cannot be used within a TypeVar bound"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_disallowed_expressions",
+    "path": "s0015.py",
+    "line": 1,
+    "column": 12,
+    "reason": "named expression cannot be used within the definition of a generic"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_disallowed_expressions",
+    "path": "s0016.py",
+    "line": 1,
+    "column": 14,
+    "reason": "named expression cannot be used within an annotation"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_disallowed_expressions",
+    "path": "s0017.py",
+    "line": 1,
+    "column": 14,
+    "reason": "assignment expression within a comprehension cannot be used within the definition of a generic"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_disallowed_expressions",
+    "path": "s0018.py",
+    "line": 1,
+    "column": 12,
+    "reason": "assignment expression within a comprehension cannot be used in a TypeVar bound"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_disallowed_expressions",
+    "path": "s0019.py",
+    "line": 1,
+    "column": 12,
+    "reason": "assignment expression within a comprehension cannot be used in a type alias"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_name_collisions",
+    "path": "s0020.py",
+    "line": 1,
+    "column": 15,
+    "reason": "duplicate type parameter 'A'"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_name_collisions",
+    "path": "s0021.py",
+    "line": 1,
+    "column": 13,
+    "reason": "duplicate type parameter 'A'"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_name_collisions",
+    "path": "s0022.py",
+    "line": 1,
+    "column": 14,
+    "reason": "duplicate type parameter 'A'"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_name_collisions",
+    "path": "s0023.py",
+    "line": 1,
+    "column": 14,
+    "reason": "duplicate type parameter 'A'"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_name_collisions",
+    "path": "s0024.py",
+    "line": 1,
+    "column": 12,
+    "reason": "duplicate type parameter 'A'"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsInvalidTest.test_name_collisions",
+    "path": "s0025.py",
+    "line": 1,
+    "column": 13,
+    "reason": "duplicate type parameter 'A'"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsNonlocalTest.test_nonlocal_disallowed_01",
+    "path": "s0026.py",
+    "line": 2,
+    "column": 12,
+    "reason": "unexpected indent"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsNonlocalTest.test_nonlocal_disallowed_02",
+    "path": "s0027.py",
+    "line": 4,
+    "column": 9,
+    "reason": "nonlocal binding not allowed for type parameter 'T'"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsNonlocalTest.test_nonlocal_disallowed_03",
+    "path": "s0028.py",
+    "line": 3,
+    "column": 5,
+    "reason": "nonlocal binding not allowed for type parameter 'T'"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsTypeVarParamSpecTest.test_paramspec_01",
+    "path": "s0029.py",
+    "line": 1,
+    "column": 14,
+    "reason": "cannot use bound with ParamSpec"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsTypeVarParamSpecTest.test_paramspec_01",
+    "path": "s0030.py",
+    "line": 1,
+    "column": 14,
+    "reason": "cannot use constraints with ParamSpec"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsTypeVarParamSpecTest.test_paramspec_01",
+    "path": "s0031.py",
+    "line": 1,
+    "column": 12,
+    "reason": "cannot use bound with ParamSpec"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsTypeVarParamSpecTest.test_paramspec_01",
+    "path": "s0032.py",
+    "line": 1,
+    "column": 12,
+    "reason": "cannot use constraints with ParamSpec"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsTypeVarParamSpecTest.test_paramspec_01",
+    "path": "s0033.py",
+    "line": 1,
+    "column": 11,
+    "reason": "cannot use bound with ParamSpec"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsTypeVarParamSpecTest.test_paramspec_01",
+    "path": "s0034.py",
+    "line": 1,
+    "column": 11,
+    "reason": "cannot use constraints with ParamSpec"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsTypeVarTupleTest.test_typevartuple_01",
+    "path": "s0035.py",
+    "line": 1,
+    "column": 13,
+    "reason": "cannot use bound with TypeVarTuple"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsTypeVarTupleTest.test_typevartuple_01",
+    "path": "s0036.py",
+    "line": 1,
+    "column": 13,
+    "reason": "cannot use constraints with TypeVarTuple"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsTypeVarTupleTest.test_typevartuple_01",
+    "path": "s0037.py",
+    "line": 1,
+    "column": 11,
+    "reason": "cannot use bound with TypeVarTuple"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsTypeVarTupleTest.test_typevartuple_01",
+    "path": "s0038.py",
+    "line": 1,
+    "column": 11,
+    "reason": "cannot use constraints with TypeVarTuple"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsTypeVarTupleTest.test_typevartuple_01",
+    "path": "s0039.py",
+    "line": 1,
+    "column": 10,
+    "reason": "cannot use bound with TypeVarTuple"
+  },
+  {
+    "method": "test.test_type_params.TypeParamsTypeVarTupleTest.test_typevartuple_01",
+    "path": "s0040.py",
+    "line": 1,
+    "column": 10,
+    "reason": "cannot use constraints with TypeVarTuple"
+  },
+  {
+    "method": "test.test_type_aliases.TypeParamsInvalidTest.test_name_collisions",
+    "path": "s0041.py",
+    "line": 1,
+    "column": 13,
+    "reason": "duplicate type parameter 'A'"
+  },
+  {
+    "method": "test.test_type_aliases.TypeParamsInvalidTest.test_name_collisions",
+    "path": "s0042.py",
+    "line": 1,
+    "column": 11,
+    "reason": "duplicate type parameter 'A'"
+  },
+  {
+    "method": "test.test_type_aliases.TypeParamsInvalidTest.test_name_collisions",
+    "path": "s0043.py",
+    "line": 1,
+    "column": 12,
+    "reason": "duplicate type parameter 'A'"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_alternative_patterns_bind_different_names_0",
+    "path": "s0044.py",
+    "line": 2,
+    "column": 10,
+    "reason": "alternative patterns bind different names"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_alternative_patterns_bind_different_names_1",
+    "path": "s0045.py",
+    "line": 2,
+    "column": 14,
+    "reason": "alternative patterns bind different names"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_attribute_name_repeated_in_class_pattern",
+    "path": "s0046.py",
+    "line": 2,
+    "column": 23,
+    "reason": "attribute name repeated in class pattern: a"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_duplicate_sign_in_complex_1",
+    "path": "s0047.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_duplicate_sign_in_complex_2",
+    "path": "s0048.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_duplicate_sign_in_complex_3",
+    "path": "s0049.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_duplicate_sign_in_complex_4",
+    "path": "s0050.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_imaginary_number_required_in_complex_literal_0",
+    "path": "s0051.py",
+    "line": 2,
+    "column": 12,
+    "reason": "imaginary number required in complex literal"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_imaginary_number_required_in_complex_literal_1",
+    "path": "s0052.py",
+    "line": 2,
+    "column": 13,
+    "reason": "imaginary number required in complex literal"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_invalid_syntax_0",
+    "path": "s0053.py",
+    "line": 2,
+    "column": 13,
+    "reason": "double star pattern must be the last (right-most) subpattern in the mapping pattern"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_invalid_syntax_1",
+    "path": "s0054.py",
+    "line": 2,
+    "column": 29,
+    "reason": "double star pattern must be the last (right-most) subpattern in the mapping pattern"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_invalid_syntax_2",
+    "path": "s0055.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_invalid_syntax_3",
+    "path": "s0056.py",
+    "line": 2,
+    "column": 16,
+    "reason": "cannot use '_' as a target"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_len1_tuple_sequence_pattern_comma",
+    "path": "s0057.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_mapping_pattern_duplicate_key",
+    "path": "s0058.py",
+    "line": 2,
+    "column": 10,
+    "reason": "mapping pattern checks duplicate key ('a')"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_mapping_pattern_duplicate_key_edge_case0",
+    "path": "s0059.py",
+    "line": 2,
+    "column": 10,
+    "reason": "mapping pattern checks duplicate key (False)"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_mapping_pattern_duplicate_key_edge_case1",
+    "path": "s0060.py",
+    "line": 2,
+    "column": 10,
+    "reason": "mapping pattern checks duplicate key (0.0)"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_mapping_pattern_duplicate_key_edge_case2",
+    "path": "s0061.py",
+    "line": 2,
+    "column": 10,
+    "reason": "mapping pattern checks duplicate key (0)"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_mapping_pattern_duplicate_key_edge_case3",
+    "path": "s0062.py",
+    "line": 2,
+    "column": 10,
+    "reason": "mapping pattern checks duplicate key (0j)"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_mapping_pattern_keys_may_only_match_literals_and_attribute_lookups",
+    "path": "s0063.py",
+    "line": 2,
+    "column": 10,
+    "reason": "mapping pattern keys may only match literals and attribute lookups"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_multiple_assignments_to_name_in_pattern_0",
+    "path": "s0064.py",
+    "line": 2,
+    "column": 13,
+    "reason": "multiple assignments to name 'a' in pattern"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_multiple_assignments_to_name_in_pattern_1",
+    "path": "s0065.py",
+    "line": 2,
+    "column": 24,
+    "reason": "multiple assignments to name 'a' in pattern"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_multiple_assignments_to_name_in_pattern_2",
+    "path": "s0066.py",
+    "line": 2,
+    "column": 21,
+    "reason": "multiple assignments to name 'x' in pattern"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_multiple_assignments_to_name_in_pattern_3",
+    "path": "s0067.py",
+    "line": 2,
+    "column": 25,
+    "reason": "multiple assignments to name 'x' in pattern"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_multiple_assignments_to_name_in_pattern_4",
+    "path": "s0068.py",
+    "line": 2,
+    "column": 23,
+    "reason": "multiple assignments to name 'x' in pattern"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_multiple_assignments_to_name_in_pattern_5",
+    "path": "s0069.py",
+    "line": 2,
+    "column": 10,
+    "reason": "multiple assignments to name 'a' in pattern"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_multiple_assignments_to_name_in_pattern_6",
+    "path": "s0070.py",
+    "line": 2,
+    "column": 17,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_multiple_starred_names_in_sequence_pattern_0",
+    "path": "s0071.py",
+    "line": 2,
+    "column": 10,
+    "reason": "multiple starred names in sequence pattern"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_multiple_starred_names_in_sequence_pattern_1",
+    "path": "s0072.py",
+    "line": 2,
+    "column": 10,
+    "reason": "multiple starred names in sequence pattern"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_name_capture_makes_remaining_patterns_unreachable_0",
+    "path": "s0073.py",
+    "line": 2,
+    "column": 10,
+    "reason": "name capture 'a' makes remaining patterns unreachable"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_name_capture_makes_remaining_patterns_unreachable_1",
+    "path": "s0074.py",
+    "line": 2,
+    "column": 10,
+    "reason": "name capture 'x' makes remaining patterns unreachable"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_name_capture_makes_remaining_patterns_unreachable_2",
+    "path": "s0075.py",
+    "line": 2,
+    "column": 10,
+    "reason": "name capture 'x' makes remaining patterns unreachable"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_name_capture_makes_remaining_patterns_unreachable_3",
+    "path": "s0076.py",
+    "line": 2,
+    "column": 10,
+    "reason": "name capture 'x' makes remaining patterns unreachable"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_name_capture_makes_remaining_patterns_unreachable_4",
+    "path": "s0077.py",
+    "line": 2,
+    "column": 10,
+    "reason": "name capture 'x' makes remaining patterns unreachable"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_patterns_may_only_match_literals_and_attribute_lookups_0",
+    "path": "s0078.py",
+    "line": 2,
+    "column": 10,
+    "reason": "patterns may only match literals and attribute lookups"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_patterns_may_only_match_literals_and_attribute_lookups_1",
+    "path": "s0079.py",
+    "line": 2,
+    "column": 10,
+    "reason": "patterns may only match literals and attribute lookups"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_multiple_ops",
+    "path": "s0080.py",
+    "line": 2,
+    "column": 17,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_required_in_complex_literal_0",
+    "path": "s0081.py",
+    "line": 2,
+    "column": 10,
+    "reason": "real number required in complex literal"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_required_in_complex_literal_1",
+    "path": "s0082.py",
+    "line": 2,
+    "column": 10,
+    "reason": "real number required in complex literal"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_required_in_complex_literal_2",
+    "path": "s0083.py",
+    "line": 2,
+    "column": 11,
+    "reason": "real number required in complex literal"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_required_in_complex_literal_3",
+    "path": "s0084.py",
+    "line": 2,
+    "column": 11,
+    "reason": "real number required in complex literal"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0085.py",
+    "line": 2,
+    "column": 12,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0086.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0087.py",
+    "line": 2,
+    "column": 14,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0088.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0089.py",
+    "line": 2,
+    "column": 12,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0090.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0091.py",
+    "line": 2,
+    "column": 14,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0092.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0093.py",
+    "line": 2,
+    "column": 12,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0094.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0095.py",
+    "line": 2,
+    "column": 14,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0096.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0097.py",
+    "line": 2,
+    "column": 12,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0098.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0099.py",
+    "line": 2,
+    "column": 14,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0100.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0101.py",
+    "line": 2,
+    "column": 12,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0102.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0103.py",
+    "line": 2,
+    "column": 14,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0104.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0105.py",
+    "line": 2,
+    "column": 12,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0106.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0107.py",
+    "line": 2,
+    "column": 14,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_real_number_wrong_ops",
+    "path": "s0108.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_wildcard_makes_remaining_patterns_unreachable_0",
+    "path": "s0109.py",
+    "line": 2,
+    "column": 10,
+    "reason": "wildcard makes remaining patterns unreachable"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_wildcard_makes_remaining_patterns_unreachable_1",
+    "path": "s0110.py",
+    "line": 2,
+    "column": 11,
+    "reason": "wildcard makes remaining patterns unreachable"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_wildcard_makes_remaining_patterns_unreachable_2",
+    "path": "s0111.py",
+    "line": 2,
+    "column": 10,
+    "reason": "wildcard makes remaining patterns unreachable"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_wildcard_makes_remaining_patterns_unreachable_3",
+    "path": "s0112.py",
+    "line": 2,
+    "column": 10,
+    "reason": "wildcard makes remaining patterns unreachable"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_wildcard_makes_remaining_patterns_unreachable_4",
+    "path": "s0113.py",
+    "line": 2,
+    "column": 18,
+    "reason": "wildcard makes remaining patterns unreachable"
+  },
+  {
+    "method": "test.test_patma.TestSyntaxErrors.test_wildcard_makes_remaining_patterns_unreachable_5",
+    "path": "s0114.py",
+    "line": 2,
+    "column": 10,
+    "reason": "wildcard makes remaining patterns unreachable"
+  },
+  {
+    "method": "test.test_pep646_syntax.doctests.116",
+    "path": "s0115.py",
+    "line": 1,
+    "column": 18,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.0",
+    "path": "s0116.py",
+    "line": 2,
+    "column": 5,
+    "reason": "name 'x' is parameter and global"
+  },
+  {
+    "method": "test.test_syntax.doctests.1",
+    "path": "s0117.py",
+    "line": 1,
+    "column": 5,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.2",
+    "path": "s0118.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to None"
+  },
+  {
+    "method": "test.test_syntax.doctests.3",
+    "path": "s0119.py",
+    "line": 1,
+    "column": 5,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.4",
+    "path": "s0120.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to True"
+  },
+  {
+    "method": "test.test_syntax.doctests.5",
+    "path": "s0121.py",
+    "line": 1,
+    "column": 2,
+    "reason": "cannot use assignment expressions with True"
+  },
+  {
+    "method": "test.test_syntax.doctests.6",
+    "path": "s0122.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.7",
+    "path": "s0123.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.8",
+    "path": "s0124.py",
+    "line": 1,
+    "column": 2,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.9",
+    "path": "s0125.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.10",
+    "path": "s0126.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.11",
+    "path": "s0127.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.12",
+    "path": "s0128.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot delete __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.13",
+    "path": "s0129.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to function call here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.14",
+    "path": "s0130.py",
+    "line": 1,
+    "column": 1,
+    "reason": "assignment to yield expression not possible"
+  },
+  {
+    "method": "test.test_syntax.doctests.15",
+    "path": "s0131.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot delete function call"
+  },
+  {
+    "method": "test.test_syntax.doctests.16",
+    "path": "s0132.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to expression here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.17",
+    "path": "s0133.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to generator expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.18",
+    "path": "s0134.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to literal here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.19",
+    "path": "s0135.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to literal here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.20",
+    "path": "s0136.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to literal here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.21",
+    "path": "s0137.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to ellipsis here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.22",
+    "path": "s0138.py",
+    "line": 1,
+    "column": 1,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.23",
+    "path": "s0139.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot assign to literal"
+  },
+  {
+    "method": "test.test_syntax.doctests.24",
+    "path": "s0140.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot assign to True"
+  },
+  {
+    "method": "test.test_syntax.doctests.25",
+    "path": "s0141.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.26",
+    "path": "s0142.py",
+    "line": 1,
+    "column": 6,
+    "reason": "cannot assign to True"
+  },
+  {
+    "method": "test.test_syntax.doctests.27",
+    "path": "s0143.py",
+    "line": 1,
+    "column": 6,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.28",
+    "path": "s0144.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot assign to expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.29",
+    "path": "s0145.py",
+    "line": 1,
+    "column": 11,
+    "reason": "cannot assign to expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.30",
+    "path": "s0146.py",
+    "line": 1,
+    "column": 12,
+    "reason": "cannot assign to expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.31",
+    "path": "s0147.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to conditional expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.32",
+    "path": "s0148.py",
+    "line": 1,
+    "column": 5,
+    "reason": "expected 'else' after 'if' expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.33",
+    "path": "s0149.py",
+    "line": 1,
+    "column": 6,
+    "reason": "expected 'else' after 'if' expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.34",
+    "path": "s0150.py",
+    "line": 1,
+    "column": 9,
+    "reason": "expected 'else' after 'if' expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.35",
+    "path": "s0151.py",
+    "line": 1,
+    "column": 17,
+    "reason": "expected expression after 'else', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.doctests.36",
+    "path": "s0152.py",
+    "line": 1,
+    "column": 5,
+    "reason": "expected expression before 'if', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.doctests.37",
+    "path": "s0153.py",
+    "line": 1,
+    "column": 5,
+    "reason": "expected expression before 'if', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.doctests.38",
+    "path": "s0154.py",
+    "line": 4,
+    "column": 5,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.39",
+    "path": "s0155.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to True"
+  },
+  {
+    "method": "test.test_syntax.doctests.40",
+    "path": "s0156.py",
+    "line": 1,
+    "column": 9,
+    "reason": "cannot assign to True"
+  },
+  {
+    "method": "test.test_syntax.doctests.41",
+    "path": "s0157.py",
+    "line": 1,
+    "column": 9,
+    "reason": "assignment to yield expression not possible"
+  },
+  {
+    "method": "test.test_syntax.doctests.42",
+    "path": "s0158.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'tuple' is an illegal expression for augmented assignment"
+  },
+  {
+    "method": "test.test_syntax.doctests.43",
+    "path": "s0159.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'tuple' is an illegal expression for augmented assignment"
+  },
+  {
+    "method": "test.test_syntax.doctests.44",
+    "path": "s0160.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'list' is an illegal expression for augmented assignment"
+  },
+  {
+    "method": "test.test_syntax.doctests.45",
+    "path": "s0161.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot assign to function call"
+  },
+  {
+    "method": "test.test_syntax.doctests.46",
+    "path": "s0162.py",
+    "line": 1,
+    "column": 9,
+    "reason": "cannot assign to function call"
+  },
+  {
+    "method": "test.test_syntax.doctests.47",
+    "path": "s0163.py",
+    "line": 1,
+    "column": 9,
+    "reason": "cannot assign to function call"
+  },
+  {
+    "method": "test.test_syntax.doctests.48",
+    "path": "s0164.py",
+    "line": 1,
+    "column": 13,
+    "reason": "cannot assign to expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.49",
+    "path": "s0165.py",
+    "line": 1,
+    "column": 14,
+    "reason": "cannot assign to function call"
+  },
+  {
+    "method": "test.test_syntax.doctests.50",
+    "path": "s0166.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot assign to function call"
+  },
+  {
+    "method": "test.test_syntax.doctests.51",
+    "path": "s0167.py",
+    "line": 1,
+    "column": 12,
+    "reason": "cannot assign to expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.52",
+    "path": "s0168.py",
+    "line": 1,
+    "column": 7,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.53",
+    "path": "s0169.py",
+    "line": 1,
+    "column": 9,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.54",
+    "path": "s0170.py",
+    "line": 1,
+    "column": 11,
+    "reason": "cannot assign to function call"
+  },
+  {
+    "method": "test.test_syntax.doctests.55",
+    "path": "s0171.py",
+    "line": 1,
+    "column": 15,
+    "reason": "cannot assign to function call"
+  },
+  {
+    "method": "test.test_syntax.doctests.56",
+    "path": "s0172.py",
+    "line": 1,
+    "column": 15,
+    "reason": "cannot assign to function call"
+  },
+  {
+    "method": "test.test_syntax.doctests.57",
+    "path": "s0173.py",
+    "line": 1,
+    "column": 19,
+    "reason": "cannot assign to expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.58",
+    "path": "s0174.py",
+    "line": 1,
+    "column": 20,
+    "reason": "cannot assign to function call"
+  },
+  {
+    "method": "test.test_syntax.doctests.59",
+    "path": "s0175.py",
+    "line": 1,
+    "column": 19,
+    "reason": "cannot assign to function call"
+  },
+  {
+    "method": "test.test_syntax.doctests.60",
+    "path": "s0176.py",
+    "line": 1,
+    "column": 12,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.61",
+    "path": "s0177.py",
+    "line": 1,
+    "column": 8,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.62",
+    "path": "s0178.py",
+    "line": 1,
+    "column": 10,
+    "reason": "'in' expected after for-loop variables"
+  },
+  {
+    "method": "test.test_syntax.doctests.63",
+    "path": "s0179.py",
+    "line": 1,
+    "column": 15,
+    "reason": "'in' expected after for-loop variables"
+  },
+  {
+    "method": "test.test_syntax.doctests.64",
+    "path": "s0180.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot assign to function call"
+  },
+  {
+    "method": "test.test_syntax.doctests.65",
+    "path": "s0181.py",
+    "line": 1,
+    "column": 15,
+    "reason": "cannot assign to expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.66",
+    "path": "s0182.py",
+    "line": 1,
+    "column": 27,
+    "reason": "'in' expected after for-loop variables"
+  },
+  {
+    "method": "test.test_syntax.doctests.67",
+    "path": "s0183.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot assign to expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.68",
+    "path": "s0184.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot assign to expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.69",
+    "path": "s0185.py",
+    "line": 1,
+    "column": 2,
+    "reason": "did you forget parentheses around the comprehension target?"
+  },
+  {
+    "method": "test.test_syntax.doctests.70",
+    "path": "s0186.py",
+    "line": 1,
+    "column": 2,
+    "reason": "did you forget parentheses around the comprehension target?"
+  },
+  {
+    "method": "test.test_syntax.doctests.71",
+    "path": "s0187.py",
+    "line": 1,
+    "column": 26,
+    "reason": "invalid syntax. Is this intended to be part of the string?"
+  },
+  {
+    "method": "test.test_syntax.doctests.72",
+    "path": "s0188.py",
+    "line": 1,
+    "column": 5,
+    "reason": "invalid syntax. Perhaps you forgot a comma?"
+  },
+  {
+    "method": "test.test_syntax.doctests.73",
+    "path": "s0189.py",
+    "line": 1,
+    "column": 5,
+    "reason": "invalid syntax. Perhaps you forgot a comma?"
+  },
+  {
+    "method": "test.test_syntax.doctests.74",
+    "path": "s0190.py",
+    "line": 1,
+    "column": 9,
+    "reason": "invalid syntax. Perhaps you forgot a comma?"
+  },
+  {
+    "method": "test.test_syntax.doctests.75",
+    "path": "s0191.py",
+    "line": 1,
+    "column": 5,
+    "reason": "invalid syntax. Perhaps you forgot a comma?"
+  },
+  {
+    "method": "test.test_syntax.doctests.76",
+    "path": "s0192.py",
+    "line": 2,
+    "column": 5,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.77",
+    "path": "s0193.py",
+    "line": 3,
+    "column": 10,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.78",
+    "path": "s0194.py",
+    "line": 2,
+    "column": 10,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.79",
+    "path": "s0195.py",
+    "line": 2,
+    "column": 13,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.80",
+    "path": "s0196.py",
+    "line": 1,
+    "column": 1,
+    "reason": "case statement must be inside match statement"
+  },
+  {
+    "method": "test.test_syntax.doctests.81",
+    "path": "s0197.py",
+    "line": 1,
+    "column": 1,
+    "reason": "case statement must be inside match statement"
+  },
+  {
+    "method": "test.test_syntax.doctests.82",
+    "path": "s0198.py",
+    "line": 1,
+    "column": 1,
+    "reason": "case statement must be inside match statement"
+  },
+  {
+    "method": "test.test_syntax.doctests.83",
+    "path": "s0199.py",
+    "line": 1,
+    "column": 1,
+    "reason": "case statement must be inside match statement"
+  },
+  {
+    "method": "test.test_syntax.doctests.84",
+    "path": "s0200.py",
+    "line": 1,
+    "column": 1,
+    "reason": "case statement must be inside match statement"
+  },
+  {
+    "method": "test.test_syntax.doctests.85",
+    "path": "s0201.py",
+    "line": 1,
+    "column": 1,
+    "reason": "case statement must be inside match statement"
+  },
+  {
+    "method": "test.test_syntax.doctests.86",
+    "path": "s0202.py",
+    "line": 2,
+    "column": 5,
+    "reason": "case statement must be inside match statement"
+  },
+  {
+    "method": "test.test_syntax.doctests.87",
+    "path": "s0203.py",
+    "line": 2,
+    "column": 5,
+    "reason": "case statement must be inside match statement"
+  },
+  {
+    "method": "test.test_syntax.doctests.88",
+    "path": "s0204.py",
+    "line": 1,
+    "column": 2,
+    "reason": "invalid syntax. Perhaps you forgot a comma?"
+  },
+  {
+    "method": "test.test_syntax.doctests.89",
+    "path": "s0205.py",
+    "line": 1,
+    "column": 7,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.90",
+    "path": "s0206.py",
+    "line": 1,
+    "column": 15,
+    "reason": "parameter without a default follows parameter with a default"
+  },
+  {
+    "method": "test.test_syntax.doctests.91",
+    "path": "s0207.py",
+    "line": 1,
+    "column": 18,
+    "reason": "parameter without a default follows parameter with a default"
+  },
+  {
+    "method": "test.test_syntax.doctests.92",
+    "path": "s0208.py",
+    "line": 1,
+    "column": 10,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.93",
+    "path": "s0209.py",
+    "line": 1,
+    "column": 8,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.94",
+    "path": "s0210.py",
+    "line": 1,
+    "column": 9,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.95",
+    "path": "s0211.py",
+    "line": 1,
+    "column": 9,
+    "reason": "at least one parameter must precede /"
+  },
+  {
+    "method": "test.test_syntax.doctests.96",
+    "path": "s0212.py",
+    "line": 1,
+    "column": 13,
+    "reason": "/ may appear only once"
+  },
+  {
+    "method": "test.test_syntax.doctests.97",
+    "path": "s0213.py",
+    "line": 1,
+    "column": 16,
+    "reason": "/ may appear only once"
+  },
+  {
+    "method": "test.test_syntax.doctests.98",
+    "path": "s0214.py",
+    "line": 1,
+    "column": 15,
+    "reason": "/ may appear only once"
+  },
+  {
+    "method": "test.test_syntax.doctests.99",
+    "path": "s0215.py",
+    "line": 1,
+    "column": 18,
+    "reason": "/ may appear only once"
+  },
+  {
+    "method": "test.test_syntax.doctests.100",
+    "path": "s0216.py",
+    "line": 1,
+    "column": 16,
+    "reason": "/ must be ahead of *"
+  },
+  {
+    "method": "test.test_syntax.doctests.101",
+    "path": "s0217.py",
+    "line": 1,
+    "column": 20,
+    "reason": "/ must be ahead of *"
+  },
+  {
+    "method": "test.test_syntax.doctests.102",
+    "path": "s0218.py",
+    "line": 1,
+    "column": 13,
+    "reason": "var-positional parameter cannot have default value"
+  },
+  {
+    "method": "test.test_syntax.doctests.103",
+    "path": "s0219.py",
+    "line": 1,
+    "column": 18,
+    "reason": "var-positional parameter cannot have default value"
+  },
+  {
+    "method": "test.test_syntax.doctests.104",
+    "path": "s0220.py",
+    "line": 1,
+    "column": 14,
+    "reason": "var-keyword parameter cannot have default value"
+  },
+  {
+    "method": "test.test_syntax.doctests.105",
+    "path": "s0221.py",
+    "line": 1,
+    "column": 19,
+    "reason": "var-keyword parameter cannot have default value"
+  },
+  {
+    "method": "test.test_syntax.doctests.106",
+    "path": "s0222.py",
+    "line": 1,
+    "column": 23,
+    "reason": "parameters cannot follow var-keyword parameter"
+  },
+  {
+    "method": "test.test_syntax.doctests.107",
+    "path": "s0223.py",
+    "line": 1,
+    "column": 23,
+    "reason": "parameters cannot follow var-keyword parameter"
+  },
+  {
+    "method": "test.test_syntax.doctests.108",
+    "path": "s0224.py",
+    "line": 1,
+    "column": 23,
+    "reason": "parameters cannot follow var-keyword parameter"
+  },
+  {
+    "method": "test.test_syntax.doctests.109",
+    "path": "s0225.py",
+    "line": 1,
+    "column": 23,
+    "reason": "parameters cannot follow var-keyword parameter"
+  },
+  {
+    "method": "test.test_syntax.doctests.110",
+    "path": "s0226.py",
+    "line": 1,
+    "column": 19,
+    "reason": "parameters cannot follow var-keyword parameter"
+  },
+  {
+    "method": "test.test_syntax.doctests.111",
+    "path": "s0227.py",
+    "line": 1,
+    "column": 12,
+    "reason": "* may appear only once"
+  },
+  {
+    "method": "test.test_syntax.doctests.112",
+    "path": "s0228.py",
+    "line": 1,
+    "column": 16,
+    "reason": "* may appear only once"
+  },
+  {
+    "method": "test.test_syntax.doctests.113",
+    "path": "s0229.py",
+    "line": 1,
+    "column": 22,
+    "reason": "* may appear only once"
+  },
+  {
+    "method": "test.test_syntax.doctests.114",
+    "path": "s0230.py",
+    "line": 1,
+    "column": 22,
+    "reason": "* may appear only once"
+  },
+  {
+    "method": "test.test_syntax.doctests.115",
+    "path": "s0231.py",
+    "line": 1,
+    "column": 14,
+    "reason": "expected comma between / and *"
+  },
+  {
+    "method": "test.test_syntax.doctests.116",
+    "path": "s0232.py",
+    "line": 1,
+    "column": 14,
+    "reason": "expected default value expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.117",
+    "path": "s0233.py",
+    "line": 1,
+    "column": 12,
+    "reason": "expected default value expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.118",
+    "path": "s0234.py",
+    "line": 1,
+    "column": 17,
+    "reason": "expected default value expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.119",
+    "path": "s0235.py",
+    "line": 1,
+    "column": 8,
+    "reason": "at least one parameter must precede /"
+  },
+  {
+    "method": "test.test_syntax.doctests.120",
+    "path": "s0236.py",
+    "line": 1,
+    "column": 12,
+    "reason": "/ may appear only once"
+  },
+  {
+    "method": "test.test_syntax.doctests.121",
+    "path": "s0237.py",
+    "line": 1,
+    "column": 15,
+    "reason": "/ may appear only once"
+  },
+  {
+    "method": "test.test_syntax.doctests.122",
+    "path": "s0238.py",
+    "line": 1,
+    "column": 14,
+    "reason": "/ may appear only once"
+  },
+  {
+    "method": "test.test_syntax.doctests.123",
+    "path": "s0239.py",
+    "line": 1,
+    "column": 17,
+    "reason": "/ may appear only once"
+  },
+  {
+    "method": "test.test_syntax.doctests.124",
+    "path": "s0240.py",
+    "line": 1,
+    "column": 15,
+    "reason": "/ must be ahead of *"
+  },
+  {
+    "method": "test.test_syntax.doctests.125",
+    "path": "s0241.py",
+    "line": 1,
+    "column": 19,
+    "reason": "/ must be ahead of *"
+  },
+  {
+    "method": "test.test_syntax.doctests.126",
+    "path": "s0242.py",
+    "line": 1,
+    "column": 13,
+    "reason": "expected comma between / and *"
+  },
+  {
+    "method": "test.test_syntax.doctests.127",
+    "path": "s0243.py",
+    "line": 1,
+    "column": 12,
+    "reason": "var-positional parameter cannot have default value"
+  },
+  {
+    "method": "test.test_syntax.doctests.128",
+    "path": "s0244.py",
+    "line": 1,
+    "column": 13,
+    "reason": "var-keyword parameter cannot have default value"
+  },
+  {
+    "method": "test.test_syntax.doctests.129",
+    "path": "s0245.py",
+    "line": 1,
+    "column": 23,
+    "reason": "parameters cannot follow var-keyword parameter"
+  },
+  {
+    "method": "test.test_syntax.doctests.130",
+    "path": "s0246.py",
+    "line": 1,
+    "column": 22,
+    "reason": "parameters cannot follow var-keyword parameter"
+  },
+  {
+    "method": "test.test_syntax.doctests.131",
+    "path": "s0247.py",
+    "line": 1,
+    "column": 22,
+    "reason": "parameters cannot follow var-keyword parameter"
+  },
+  {
+    "method": "test.test_syntax.doctests.132",
+    "path": "s0248.py",
+    "line": 1,
+    "column": 22,
+    "reason": "parameters cannot follow var-keyword parameter"
+  },
+  {
+    "method": "test.test_syntax.doctests.133",
+    "path": "s0249.py",
+    "line": 1,
+    "column": 18,
+    "reason": "parameters cannot follow var-keyword parameter"
+  },
+  {
+    "method": "test.test_syntax.doctests.134",
+    "path": "s0250.py",
+    "line": 1,
+    "column": 11,
+    "reason": "* may appear only once"
+  },
+  {
+    "method": "test.test_syntax.doctests.135",
+    "path": "s0251.py",
+    "line": 1,
+    "column": 15,
+    "reason": "* may appear only once"
+  },
+  {
+    "method": "test.test_syntax.doctests.136",
+    "path": "s0252.py",
+    "line": 1,
+    "column": 21,
+    "reason": "* may appear only once"
+  },
+  {
+    "method": "test.test_syntax.doctests.137",
+    "path": "s0253.py",
+    "line": 1,
+    "column": 21,
+    "reason": "* may appear only once"
+  },
+  {
+    "method": "test.test_syntax.doctests.138",
+    "path": "s0254.py",
+    "line": 1,
+    "column": 13,
+    "reason": "expected default value expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.139",
+    "path": "s0255.py",
+    "line": 1,
+    "column": 11,
+    "reason": "expected default value expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.140",
+    "path": "s0256.py",
+    "line": 1,
+    "column": 14,
+    "reason": "parameter without a default follows parameter with a default"
+  },
+  {
+    "method": "test.test_syntax.doctests.141",
+    "path": "s0257.py",
+    "line": 1,
+    "column": 16,
+    "reason": "parameter without a default follows parameter with a default"
+  },
+  {
+    "method": "test.test_syntax.doctests.143",
+    "path": "s0258.py",
+    "line": 1,
+    "column": 5,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.147",
+    "path": "s0259.py",
+    "line": 1,
+    "column": 3,
+    "reason": "Generator expression must be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.148",
+    "path": "s0260.py",
+    "line": 1,
+    "column": 3,
+    "reason": "Generator expression must be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.149",
+    "path": "s0261.py",
+    "line": 1,
+    "column": 3,
+    "reason": "Generator expression must be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.150",
+    "path": "s0262.py",
+    "line": 1,
+    "column": 3,
+    "reason": "Generator expression must be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.151",
+    "path": "s0263.py",
+    "line": 1,
+    "column": 6,
+    "reason": "Generator expression must be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.152",
+    "path": "s0264.py",
+    "line": 1,
+    "column": 3,
+    "reason": "Generator expression must be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.153",
+    "path": "s0265.py",
+    "line": 1,
+    "column": 3,
+    "reason": "Generator expression must be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.155",
+    "path": "s0266.py",
+    "line": 1,
+    "column": 11,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.162",
+    "path": "s0267.py",
+    "line": 1,
+    "column": 3,
+    "reason": "expression cannot contain assignment, perhaps you meant \"==\"?"
+  },
+  {
+    "method": "test.test_syntax.doctests.163",
+    "path": "s0268.py",
+    "line": 1,
+    "column": 9,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.164",
+    "path": "s0269.py",
+    "line": 1,
+    "column": 3,
+    "reason": "expression cannot contain assignment, perhaps you meant \"==\"?"
+  },
+  {
+    "method": "test.test_syntax.doctests.165",
+    "path": "s0270.py",
+    "line": 1,
+    "column": 3,
+    "reason": "expression cannot contain assignment, perhaps you meant \"==\"?"
+  },
+  {
+    "method": "test.test_syntax.doctests.166",
+    "path": "s0271.py",
+    "line": 1,
+    "column": 3,
+    "reason": "expression cannot contain assignment, perhaps you meant \"==\"?"
+  },
+  {
+    "method": "test.test_syntax.doctests.167",
+    "path": "s0272.py",
+    "line": 1,
+    "column": 4,
+    "reason": "expression cannot contain assignment, perhaps you meant \"==\"?"
+  },
+  {
+    "method": "test.test_syntax.doctests.168",
+    "path": "s0273.py",
+    "line": 1,
+    "column": 3,
+    "reason": "cannot assign to True"
+  },
+  {
+    "method": "test.test_syntax.doctests.169",
+    "path": "s0274.py",
+    "line": 1,
+    "column": 3,
+    "reason": "cannot assign to False"
+  },
+  {
+    "method": "test.test_syntax.doctests.170",
+    "path": "s0275.py",
+    "line": 1,
+    "column": 3,
+    "reason": "cannot assign to None"
+  },
+  {
+    "method": "test.test_syntax.doctests.171",
+    "path": "s0276.py",
+    "line": 1,
+    "column": 3,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.172",
+    "path": "s0277.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.173",
+    "path": "s0278.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.174",
+    "path": "s0279.py",
+    "line": 1,
+    "column": 3,
+    "reason": "expected argument value expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.175",
+    "path": "s0280.py",
+    "line": 1,
+    "column": 9,
+    "reason": "expected argument value expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.176",
+    "path": "s0281.py",
+    "line": 1,
+    "column": 9,
+    "reason": "expected argument value expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.177",
+    "path": "s0282.py",
+    "line": 1,
+    "column": 3,
+    "reason": "cannot assign to iterable argument unpacking"
+  },
+  {
+    "method": "test.test_syntax.doctests.178",
+    "path": "s0283.py",
+    "line": 1,
+    "column": 9,
+    "reason": "cannot assign to iterable argument unpacking"
+  },
+  {
+    "method": "test.test_syntax.doctests.179",
+    "path": "s0284.py",
+    "line": 1,
+    "column": 3,
+    "reason": "cannot assign to keyword argument unpacking"
+  },
+  {
+    "method": "test.test_syntax.doctests.180",
+    "path": "s0285.py",
+    "line": 1,
+    "column": 16,
+    "reason": "cannot assign to keyword argument unpacking"
+  },
+  {
+    "method": "test.test_syntax.doctests.181",
+    "path": "s0286.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'generator expression' is an illegal expression for augmented assignment"
+  },
+  {
+    "method": "test.test_syntax.doctests.182",
+    "path": "s0287.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'None' is an illegal expression for augmented assignment"
+  },
+  {
+    "method": "test.test_syntax.doctests.183",
+    "path": "s0288.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.184",
+    "path": "s0289.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'function call' is an illegal expression for augmented assignment"
+  },
+  {
+    "method": "test.test_syntax.doctests.195",
+    "path": "s0290.py",
+    "line": 3,
+    "column": 9,
+    "reason": "'continue' not properly in loop"
+  },
+  {
+    "method": "test.test_syntax.doctests.196",
+    "path": "s0291.py",
+    "line": 3,
+    "column": 5,
+    "reason": "'break' outside loop"
+  },
+  {
+    "method": "test.test_syntax.doctests.197",
+    "path": "s0292.py",
+    "line": 5,
+    "column": 1,
+    "reason": "'elif' block follows an 'else' block"
+  },
+  {
+    "method": "test.test_syntax.doctests.198",
+    "path": "s0293.py",
+    "line": 3,
+    "column": 5,
+    "reason": "name 'x' is used prior to global declaration"
+  },
+  {
+    "method": "test.test_syntax.doctests.199",
+    "path": "s0294.py",
+    "line": 3,
+    "column": 5,
+    "reason": "name 'x' is assigned to before global declaration"
+  },
+  {
+    "method": "test.test_syntax.doctests.200",
+    "path": "s0295.py",
+    "line": 2,
+    "column": 5,
+    "reason": "name 'x' is parameter and global"
+  },
+  {
+    "method": "test.test_syntax.doctests.201",
+    "path": "s0296.py",
+    "line": 5,
+    "column": 9,
+    "reason": "name 'x' is used prior to nonlocal declaration"
+  },
+  {
+    "method": "test.test_syntax.doctests.202",
+    "path": "s0297.py",
+    "line": 5,
+    "column": 9,
+    "reason": "name 'x' is assigned to before nonlocal declaration"
+  },
+  {
+    "method": "test.test_syntax.doctests.203",
+    "path": "s0298.py",
+    "line": 2,
+    "column": 5,
+    "reason": "name 'x' is parameter and nonlocal"
+  },
+  {
+    "method": "test.test_syntax.doctests.204",
+    "path": "s0299.py",
+    "line": 2,
+    "column": 5,
+    "reason": "name 'x' is nonlocal and global"
+  },
+  {
+    "method": "test.test_syntax.doctests.205",
+    "path": "s0300.py",
+    "line": 2,
+    "column": 5,
+    "reason": "no binding for nonlocal 'x' found"
+  },
+  {
+    "method": "test.test_syntax.doctests.206",
+    "path": "s0301.py",
+    "line": 1,
+    "column": 1,
+    "reason": "nonlocal declaration not allowed at module level"
+  },
+  {
+    "method": "test.test_syntax.doctests.207",
+    "path": "s0302.py",
+    "line": 3,
+    "column": 9,
+    "reason": "no binding for nonlocal '_A__x' found"
+  },
+  {
+    "method": "test.test_syntax.doctests.208",
+    "path": "s0303.py",
+    "line": 2,
+    "column": 3,
+    "reason": "cannot assign to function call here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.209",
+    "path": "s0304.py",
+    "line": 4,
+    "column": 3,
+    "reason": "cannot assign to function call here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.210",
+    "path": "s0305.py",
+    "line": 2,
+    "column": 3,
+    "reason": "cannot assign to function call here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.211",
+    "path": "s0306.py",
+    "line": 4,
+    "column": 3,
+    "reason": "cannot assign to function call here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.212",
+    "path": "s0307.py",
+    "line": 6,
+    "column": 3,
+    "reason": "cannot assign to function call here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.213",
+    "path": "s0308.py",
+    "line": 1,
+    "column": 8,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.214",
+    "path": "s0309.py",
+    "line": 1,
+    "column": 11,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.215",
+    "path": "s0310.py",
+    "line": 1,
+    "column": 8,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.216",
+    "path": "s0311.py",
+    "line": 1,
+    "column": 11,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.217",
+    "path": "s0312.py",
+    "line": 1,
+    "column": 13,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.218",
+    "path": "s0313.py",
+    "line": 1,
+    "column": 8,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.219",
+    "path": "s0314.py",
+    "line": 1,
+    "column": 5,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.220",
+    "path": "s0315.py",
+    "line": 3,
+    "column": 7,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.221",
+    "path": "s0316.py",
+    "line": 5,
+    "column": 5,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.222",
+    "path": "s0317.py",
+    "line": 1,
+    "column": 19,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.223",
+    "path": "s0318.py",
+    "line": 1,
+    "column": 16,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.224",
+    "path": "s0319.py",
+    "line": 1,
+    "column": 11,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.225",
+    "path": "s0320.py",
+    "line": 1,
+    "column": 24,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.226",
+    "path": "s0321.py",
+    "line": 1,
+    "column": 11,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.227",
+    "path": "s0322.py",
+    "line": 1,
+    "column": 31,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.228",
+    "path": "s0323.py",
+    "line": 1,
+    "column": 38,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.229",
+    "path": "s0324.py",
+    "line": 1,
+    "column": 26,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.230",
+    "path": "s0325.py",
+    "line": 1,
+    "column": 13,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.231",
+    "path": "s0326.py",
+    "line": 1,
+    "column": 33,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.232",
+    "path": "s0327.py",
+    "line": 1,
+    "column": 40,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.233",
+    "path": "s0328.py",
+    "line": 1,
+    "column": 12,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.234",
+    "path": "s0329.py",
+    "line": 1,
+    "column": 4,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.235",
+    "path": "s0330.py",
+    "line": 3,
+    "column": 7,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.236",
+    "path": "s0331.py",
+    "line": 1,
+    "column": 8,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.237",
+    "path": "s0332.py",
+    "line": 1,
+    "column": 9,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.238",
+    "path": "s0333.py",
+    "line": 2,
+    "column": 14,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.239",
+    "path": "s0334.py",
+    "line": 2,
+    "column": 20,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.240",
+    "path": "s0335.py",
+    "line": 2,
+    "column": 11,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.241",
+    "path": "s0336.py",
+    "line": 2,
+    "column": 14,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.242",
+    "path": "s0337.py",
+    "line": 2,
+    "column": 25,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.243",
+    "path": "s0338.py",
+    "line": 1,
+    "column": 4,
+    "reason": "invalid syntax. Maybe you meant '==' or ':=' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.244",
+    "path": "s0339.py",
+    "line": 1,
+    "column": 7,
+    "reason": "invalid syntax. Maybe you meant '==' or ':=' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.245",
+    "path": "s0340.py",
+    "line": 1,
+    "column": 4,
+    "reason": "cannot assign to attribute here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.246",
+    "path": "s0341.py",
+    "line": 1,
+    "column": 7,
+    "reason": "cannot assign to attribute here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.247",
+    "path": "s0342.py",
+    "line": 1,
+    "column": 6,
+    "reason": "expected '('"
+  },
+  {
+    "method": "test.test_syntax.doctests.248",
+    "path": "s0343.py",
+    "line": 1,
+    "column": 12,
+    "reason": "expected '('"
+  },
+  {
+    "method": "test.test_syntax.doctests.249",
+    "path": "s0344.py",
+    "line": 1,
+    "column": 7,
+    "reason": "expected '('"
+  },
+  {
+    "method": "test.test_syntax.doctests.250",
+    "path": "s0345.py",
+    "line": 1,
+    "column": 13,
+    "reason": "expected '('"
+  },
+  {
+    "method": "test.test_syntax.doctests.251",
+    "path": "s0346.py",
+    "line": 1,
+    "column": 15,
+    "reason": "expected '('"
+  },
+  {
+    "method": "test.test_syntax.doctests.252",
+    "path": "s0347.py",
+    "line": 1,
+    "column": 10,
+    "reason": "expected '('"
+  },
+  {
+    "method": "test.test_syntax.doctests.253",
+    "path": "s0348.py",
+    "line": 1,
+    "column": 10,
+    "reason": "Function parameters cannot be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.254",
+    "path": "s0349.py",
+    "line": 1,
+    "column": 7,
+    "reason": "Function parameters cannot be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.255",
+    "path": "s0350.py",
+    "line": 1,
+    "column": 10,
+    "reason": "Function parameters cannot be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.256",
+    "path": "s0351.py",
+    "line": 1,
+    "column": 7,
+    "reason": "Function parameters cannot be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.257",
+    "path": "s0352.py",
+    "line": 1,
+    "column": 11,
+    "reason": "Lambda expression parameters cannot be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.258",
+    "path": "s0353.py",
+    "line": 1,
+    "column": 8,
+    "reason": "Lambda expression parameters cannot be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.259",
+    "path": "s0354.py",
+    "line": 1,
+    "column": 11,
+    "reason": "Lambda expression parameters cannot be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.260",
+    "path": "s0355.py",
+    "line": 1,
+    "column": 8,
+    "reason": "Lambda expression parameters cannot be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.261",
+    "path": "s0356.py",
+    "line": 2,
+    "column": 10,
+    "reason": "expected 'except' or 'finally' block"
+  },
+  {
+    "method": "test.test_syntax.doctests.262",
+    "path": "s0357.py",
+    "line": 3,
+    "column": 1,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.263",
+    "path": "s0358.py",
+    "line": 5,
+    "column": 1,
+    "reason": "cannot have both 'except' and 'except*' on the same 'try'"
+  },
+  {
+    "method": "test.test_syntax.doctests.264",
+    "path": "s0359.py",
+    "line": 5,
+    "column": 1,
+    "reason": "cannot have both 'except' and 'except*' on the same 'try'"
+  },
+  {
+    "method": "test.test_syntax.doctests.265",
+    "path": "s0360.py",
+    "line": 7,
+    "column": 1,
+    "reason": "cannot have both 'except' and 'except*' on the same 'try'"
+  },
+  {
+    "method": "test.test_syntax.doctests.266",
+    "path": "s0361.py",
+    "line": 7,
+    "column": 1,
+    "reason": "cannot have both 'except' and 'except*' on the same 'try'"
+  },
+  {
+    "method": "test.test_syntax.doctests.267",
+    "path": "s0362.py",
+    "line": 3,
+    "column": 21,
+    "reason": "cannot use except statement with attribute"
+  },
+  {
+    "method": "test.test_syntax.doctests.268",
+    "path": "s0363.py",
+    "line": 3,
+    "column": 21,
+    "reason": "cannot use except statement with subscript"
+  },
+  {
+    "method": "test.test_syntax.doctests.269",
+    "path": "s0364.py",
+    "line": 3,
+    "column": 22,
+    "reason": "cannot use except* statement with tuple"
+  },
+  {
+    "method": "test.test_syntax.doctests.270",
+    "path": "s0365.py",
+    "line": 3,
+    "column": 22,
+    "reason": "cannot use except* statement with literal"
+  },
+  {
+    "method": "test.test_syntax.doctests.271",
+    "path": "s0366.py",
+    "line": 2,
+    "column": 27,
+    "reason": "did you forget an expression between 'raise' and 'from'?"
+  },
+  {
+    "method": "test.test_syntax.doctests.272",
+    "path": "s0367.py",
+    "line": 2,
+    "column": 28,
+    "reason": "did you forget an expression between 'raise' and 'from'?"
+  },
+  {
+    "method": "test.test_syntax.doctests.273",
+    "path": "s0368.py",
+    "line": 2,
+    "column": 24,
+    "reason": "did you forget an expression between 'raise' and 'from'?"
+  },
+  {
+    "method": "test.test_syntax.doctests.274",
+    "path": "s0369.py",
+    "line": 1,
+    "column": 18,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.275",
+    "path": "s0370.py",
+    "line": 1,
+    "column": 15,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.276",
+    "path": "s0371.py",
+    "line": 1,
+    "column": 12,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.277",
+    "path": "s0372.py",
+    "line": 1,
+    "column": 25,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.278",
+    "path": "s0373.py",
+    "line": 1,
+    "column": 12,
+    "reason": "':' expected after dictionary key"
+  },
+  {
+    "method": "test.test_syntax.doctests.279",
+    "path": "s0374.py",
+    "line": 1,
+    "column": 13,
+    "reason": "expression expected after dictionary key and ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.280",
+    "path": "s0375.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot use a starred expression in a dictionary value"
+  },
+  {
+    "method": "test.test_syntax.doctests.281",
+    "path": "s0376.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot use a starred expression in a dictionary value"
+  },
+  {
+    "method": "test.test_syntax.doctests.282",
+    "path": "s0377.py",
+    "line": 1,
+    "column": 12,
+    "reason": "cannot use a starred expression in a dictionary value"
+  },
+  {
+    "method": "test.test_syntax.doctests.283",
+    "path": "s0378.py",
+    "line": 1,
+    "column": 3,
+    "reason": "expression expected after dictionary key and ':'"
+  },
+  {
+    "method": "test.test_syntax.doctests.284",
+    "path": "s0379.py",
+    "line": 1,
+    "column": 5,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.285",
+    "path": "s0380.py",
+    "line": 1,
+    "column": 15,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.286",
+    "path": "s0381.py",
+    "line": 1,
+    "column": 5,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.287",
+    "path": "s0382.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after 'while' statement on line 1"
+  },
+  {
+    "method": "test.test_syntax.doctests.288",
+    "path": "s0383.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after 'for' statement on line 1"
+  },
+  {
+    "method": "test.test_syntax.doctests.289",
+    "path": "s0384.py",
+    "line": 4,
+    "column": 1,
+    "reason": "expected an indented block after 'else' statement on line 3"
+  },
+  {
+    "method": "test.test_syntax.doctests.290",
+    "path": "s0385.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after 'for' statement on line 1"
+  },
+  {
+    "method": "test.test_syntax.doctests.291",
+    "path": "s0386.py",
+    "line": 4,
+    "column": 1,
+    "reason": "expected an indented block after 'else' statement on line 3"
+  },
+  {
+    "method": "test.test_syntax.doctests.292",
+    "path": "s0387.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after 'if' statement on line 1"
+  },
+  {
+    "method": "test.test_syntax.doctests.293",
+    "path": "s0388.py",
+    "line": 4,
+    "column": 1,
+    "reason": "expected an indented block after 'elif' statement on line 3"
+  },
+  {
+    "method": "test.test_syntax.doctests.294",
+    "path": "s0389.py",
+    "line": 6,
+    "column": 1,
+    "reason": "expected an indented block after 'else' statement on line 5"
+  },
+  {
+    "method": "test.test_syntax.doctests.295",
+    "path": "s0390.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after 'try' statement on line 1"
+  },
+  {
+    "method": "test.test_syntax.doctests.296",
+    "path": "s0391.py",
+    "line": 4,
+    "column": 1,
+    "reason": "expected an indented block after 'except' statement on line 3"
+  },
+  {
+    "method": "test.test_syntax.doctests.297",
+    "path": "s0392.py",
+    "line": 4,
+    "column": 1,
+    "reason": "expected an indented block after 'except' statement on line 3"
+  },
+  {
+    "method": "test.test_syntax.doctests.298",
+    "path": "s0393.py",
+    "line": 4,
+    "column": 1,
+    "reason": "expected an indented block after 'except*' statement on line 3"
+  },
+  {
+    "method": "test.test_syntax.doctests.299",
+    "path": "s0394.py",
+    "line": 6,
+    "column": 1,
+    "reason": "expected an indented block after 'finally' statement on line 5"
+  },
+  {
+    "method": "test.test_syntax.doctests.300",
+    "path": "s0395.py",
+    "line": 6,
+    "column": 1,
+    "reason": "expected an indented block after 'finally' statement on line 5"
+  },
+  {
+    "method": "test.test_syntax.doctests.301",
+    "path": "s0396.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after 'with' statement on line 1"
+  },
+  {
+    "method": "test.test_syntax.doctests.302",
+    "path": "s0397.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after 'with' statement on line 1"
+  },
+  {
+    "method": "test.test_syntax.doctests.303",
+    "path": "s0398.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after 'with' statement on line 1"
+  },
+  {
+    "method": "test.test_syntax.doctests.304",
+    "path": "s0399.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after 'with' statement on line 1"
+  },
+  {
+    "method": "test.test_syntax.doctests.305",
+    "path": "s0400.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after 'with' statement on line 1"
+  },
+  {
+    "method": "test.test_syntax.doctests.306",
+    "path": "s0401.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after 'with' statement on line 1"
+  },
+  {
+    "method": "test.test_syntax.doctests.307",
+    "path": "s0402.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after function definition on line 1"
+  },
+  {
+    "method": "test.test_syntax.doctests.308",
+    "path": "s0403.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after function definition on line 1"
+  },
+  {
+    "method": "test.test_syntax.doctests.309",
+    "path": "s0404.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after class definition on line 1"
+  },
+  {
+    "method": "test.test_syntax.doctests.310",
+    "path": "s0405.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after class definition on line 1"
+  },
+  {
+    "method": "test.test_syntax.doctests.311",
+    "path": "s0406.py",
+    "line": 1,
+    "column": 9,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.313",
+    "path": "s0407.py",
+    "line": 1,
+    "column": 25,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.314",
+    "path": "s0408.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after 'match' statement on line 1"
+  },
+  {
+    "method": "test.test_syntax.doctests.315",
+    "path": "s0409.py",
+    "line": 3,
+    "column": 0,
+    "reason": "expected an indented block after 'case' statement on line 2"
+  },
+  {
+    "method": "test.test_syntax.doctests.316",
+    "path": "s0410.py",
+    "line": 5,
+    "column": 0,
+    "reason": "expected an indented block after 'case' statement on line 4"
+  },
+  {
+    "method": "test.test_syntax.doctests.317",
+    "path": "s0411.py",
+    "line": 1,
+    "column": 8,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.318",
+    "path": "s0412.py",
+    "line": 1,
+    "column": 8,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.319",
+    "path": "s0413.py",
+    "line": 1,
+    "column": 18,
+    "reason": "did you forget an expression after 'from'?"
+  },
+  {
+    "method": "test.test_syntax.doctests.320",
+    "path": "s0414.py",
+    "line": 1,
+    "column": 24,
+    "reason": "did you forget an expression after 'from'?"
+  },
+  {
+    "method": "test.test_syntax.doctests.321",
+    "path": "s0415.py",
+    "line": 1,
+    "column": 1,
+    "reason": "did you forget an expression between 'raise' and 'from'?"
+  },
+  {
+    "method": "test.test_syntax.doctests.322",
+    "path": "s0416.py",
+    "line": 1,
+    "column": 1,
+    "reason": "did you forget an expression between 'raise' and 'from'?"
+  },
+  {
+    "method": "test.test_syntax.doctests.323",
+    "path": "s0417.py",
+    "line": 1,
+    "column": 1,
+    "reason": "did you forget an expression between 'raise' and 'from'?"
+  },
+  {
+    "method": "test.test_syntax.doctests.324",
+    "path": "s0418.py",
+    "line": 3,
+    "column": 8,
+    "reason": "multiple exception types must be parenthesized when using 'as'"
+  },
+  {
+    "method": "test.test_syntax.doctests.325",
+    "path": "s0419.py",
+    "line": 3,
+    "column": 8,
+    "reason": "multiple exception types must be parenthesized when using 'as'"
+  },
+  {
+    "method": "test.test_syntax.doctests.326",
+    "path": "s0420.py",
+    "line": 3,
+    "column": 9,
+    "reason": "multiple exception types must be parenthesized when using 'as'"
+  },
+  {
+    "method": "test.test_syntax.doctests.327",
+    "path": "s0421.py",
+    "line": 3,
+    "column": 9,
+    "reason": "multiple exception types must be parenthesized when using 'as'"
+  },
+  {
+    "method": "test.test_syntax.doctests.328",
+    "path": "s0422.py",
+    "line": 5,
+    "column": 8,
+    "reason": "expected one or more exception types"
+  },
+  {
+    "method": "test.test_syntax.doctests.329",
+    "path": "s0423.py",
+    "line": 1,
+    "column": 5,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.330",
+    "path": "s0424.py",
+    "line": 3,
+    "column": 6,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.331",
+    "path": "s0425.py",
+    "line": 1,
+    "column": 8,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.332",
+    "path": "s0426.py",
+    "line": 3,
+    "column": 6,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.333",
+    "path": "s0427.py",
+    "line": 1,
+    "column": 5,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.334",
+    "path": "s0428.py",
+    "line": 3,
+    "column": 8,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.335",
+    "path": "s0429.py",
+    "line": 5,
+    "column": 6,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.336",
+    "path": "s0430.py",
+    "line": 1,
+    "column": 5,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.337",
+    "path": "s0431.py",
+    "line": 1,
+    "column": 8,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.338",
+    "path": "s0432.py",
+    "line": 1,
+    "column": 7,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.339",
+    "path": "s0433.py",
+    "line": 1,
+    "column": 6,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.340",
+    "path": "s0434.py",
+    "line": 1,
+    "column": 6,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.341",
+    "path": "s0435.py",
+    "line": 2,
+    "column": 10,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.342",
+    "path": "s0436.py",
+    "line": 1,
+    "column": 7,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.343",
+    "path": "s0437.py",
+    "line": 2,
+    "column": 8,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.344",
+    "path": "s0438.py",
+    "line": 2,
+    "column": 10,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.345",
+    "path": "s0439.py",
+    "line": 1,
+    "column": 6,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.346",
+    "path": "s0440.py",
+    "line": 1,
+    "column": 8,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.347",
+    "path": "s0441.py",
+    "line": 2,
+    "column": 9,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.348",
+    "path": "s0442.py",
+    "line": 1,
+    "column": 8,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.349",
+    "path": "s0443.py",
+    "line": 4,
+    "column": 1,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.350",
+    "path": "s0444.py",
+    "line": 2,
+    "column": 1,
+    "reason": "invalid syntax. Perhaps you forgot a comma?"
+  },
+  {
+    "method": "test.test_syntax.doctests.351",
+    "path": "s0445.py",
+    "line": 1,
+    "column": 7,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.352",
+    "path": "s0446.py",
+    "line": 1,
+    "column": 9,
+    "reason": "keyword argument repeated: a"
+  },
+  {
+    "method": "test.test_syntax.doctests.353",
+    "path": "s0447.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to set display here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.354",
+    "path": "s0448.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to dict literal here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.355",
+    "path": "s0449.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to f-string expression here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.356",
+    "path": "s0450.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to f-string expression here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.357",
+    "path": "s0451.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'b' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.358",
+    "path": "s0452.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'b' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.359",
+    "path": "s0453.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.360",
+    "path": "s0454.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.361",
+    "path": "s0455.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.362",
+    "path": "s0456.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.363",
+    "path": "s0457.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 't' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.364",
+    "path": "s0458.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 't' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.365",
+    "path": "s0459.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.366",
+    "path": "s0460.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.367",
+    "path": "s0461.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 't' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.368",
+    "path": "s0462.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 't' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.369",
+    "path": "s0463.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'f' and 't' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.370",
+    "path": "s0464.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'f' and 't' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.371",
+    "path": "s0465.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.372",
+    "path": "s0466.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.373",
+    "path": "s0467.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'b' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.374",
+    "path": "s0468.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_syntax.doctests.375",
+    "path": "s0469.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to t-string expression here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.376",
+    "path": "s0470.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to t-string expression here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.377",
+    "path": "s0471.py",
+    "line": 1,
+    "column": 8,
+    "reason": "invalid syntax. Maybe you meant '==' or ':=' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.378",
+    "path": "s0472.py",
+    "line": 1,
+    "column": 8,
+    "reason": "invalid syntax. Maybe you meant '==' or ':=' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.379",
+    "path": "s0473.py",
+    "line": 1,
+    "column": 2,
+    "reason": "invalid syntax. Maybe you meant '==' or ':=' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.380",
+    "path": "s0474.py",
+    "line": 1,
+    "column": 8,
+    "reason": "invalid syntax. Maybe you meant '==' or ':=' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.381",
+    "path": "s0475.py",
+    "line": 1,
+    "column": 2,
+    "reason": "invalid syntax. Maybe you meant '==' or ':=' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.382",
+    "path": "s0476.py",
+    "line": 1,
+    "column": 17,
+    "reason": "trailing comma not allowed without surrounding parentheses"
+  },
+  {
+    "method": "test.test_syntax.doctests.383",
+    "path": "s0477.py",
+    "line": 1,
+    "column": 19,
+    "reason": "trailing comma not allowed without surrounding parentheses"
+  },
+  {
+    "method": "test.test_syntax.doctests.384",
+    "path": "s0478.py",
+    "line": 1,
+    "column": 10,
+    "reason": "the last 'with' item has a trailing comma"
+  },
+  {
+    "method": "test.test_syntax.doctests.385",
+    "path": "s0479.py",
+    "line": 1,
+    "column": 15,
+    "reason": "the last 'with' item has a trailing comma"
+  },
+  {
+    "method": "test.test_syntax.doctests.386",
+    "path": "s0480.py",
+    "line": 1,
+    "column": 18,
+    "reason": "the last 'with' item has a trailing comma"
+  },
+  {
+    "method": "test.test_syntax.doctests.387",
+    "path": "s0481.py",
+    "line": 1,
+    "column": 23,
+    "reason": "the last 'with' item has a trailing comma"
+  },
+  {
+    "method": "test.test_syntax.doctests.388",
+    "path": "s0482.py",
+    "line": 1,
+    "column": 28,
+    "reason": "the last 'with' item has a trailing comma"
+  },
+  {
+    "method": "test.test_syntax.doctests.389",
+    "path": "s0483.py",
+    "line": 1,
+    "column": 23,
+    "reason": "the last 'with' item has a trailing comma"
+  },
+  {
+    "method": "test.test_syntax.doctests.390",
+    "path": "s0484.py",
+    "line": 1,
+    "column": 1,
+    "reason": "Did you mean to use 'from ... import ...' instead?"
+  },
+  {
+    "method": "test.test_syntax.doctests.391",
+    "path": "s0485.py",
+    "line": 1,
+    "column": 1,
+    "reason": "Did you mean to use 'from ... import ...' instead?"
+  },
+  {
+    "method": "test.test_syntax.doctests.392",
+    "path": "s0486.py",
+    "line": 1,
+    "column": 1,
+    "reason": "Did you mean to use 'from ... import ...' instead?"
+  },
+  {
+    "method": "test.test_syntax.doctests.393",
+    "path": "s0487.py",
+    "line": 1,
+    "column": 1,
+    "reason": "Did you mean to use 'from ... import ...' instead?"
+  },
+  {
+    "method": "test.test_syntax.doctests.394",
+    "path": "s0488.py",
+    "line": 1,
+    "column": 1,
+    "reason": "Did you mean to use 'from ... import ...' instead?"
+  },
+  {
+    "method": "test.test_syntax.doctests.395",
+    "path": "s0489.py",
+    "line": 1,
+    "column": 1,
+    "reason": "Did you mean to use 'from ... import ...' instead?"
+  },
+  {
+    "method": "test.test_syntax.doctests.396",
+    "path": "s0490.py",
+    "line": 1,
+    "column": 1,
+    "reason": "Did you mean to use 'from ... import ...' instead?"
+  },
+  {
+    "method": "test.test_syntax.doctests.397",
+    "path": "s0491.py",
+    "line": 1,
+    "column": 1,
+    "reason": "Did you mean to use 'from ... import ...' instead?"
+  },
+  {
+    "method": "test.test_syntax.doctests.398",
+    "path": "s0492.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.399",
+    "path": "s0493.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.400",
+    "path": "s0494.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.401",
+    "path": "s0495.py",
+    "line": 1,
+    "column": 15,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.402",
+    "path": "s0496.py",
+    "line": 1,
+    "column": 15,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.403",
+    "path": "s0497.py",
+    "line": 1,
+    "column": 13,
+    "reason": "cannot use attribute as import target"
+  },
+  {
+    "method": "test.test_syntax.doctests.404",
+    "path": "s0498.py",
+    "line": 1,
+    "column": 15,
+    "reason": "cannot use tuple as import target"
+  },
+  {
+    "method": "test.test_syntax.doctests.405",
+    "path": "s0499.py",
+    "line": 1,
+    "column": 18,
+    "reason": "cannot use literal as import target"
+  },
+  {
+    "method": "test.test_syntax.doctests.406",
+    "path": "s0500.py",
+    "line": 1,
+    "column": 15,
+    "reason": "cannot use literal as import target"
+  },
+  {
+    "method": "test.test_syntax.doctests.407",
+    "path": "s0501.py",
+    "line": 1,
+    "column": 21,
+    "reason": "cannot use attribute as import target"
+  },
+  {
+    "method": "test.test_syntax.doctests.408",
+    "path": "s0502.py",
+    "line": 1,
+    "column": 20,
+    "reason": "cannot use literal as import target"
+  },
+  {
+    "method": "test.test_syntax.doctests.409",
+    "path": "s0503.py",
+    "line": 2,
+    "column": 8,
+    "reason": "cannot use function call as import target"
+  },
+  {
+    "method": "test.test_syntax.doctests.410",
+    "path": "s0504.py",
+    "line": 2,
+    "column": 8,
+    "reason": "cannot use list as import target"
+  },
+  {
+    "method": "test.test_syntax.doctests.411",
+    "path": "s0505.py",
+    "line": 3,
+    "column": 8,
+    "reason": "cannot use tuple as import target"
+  },
+  {
+    "method": "test.test_syntax.doctests.412",
+    "path": "s0506.py",
+    "line": 1,
+    "column": 23,
+    "reason": "cannot use subscript as import target"
+  },
+  {
+    "method": "test.test_syntax.doctests.413",
+    "path": "s0507.py",
+    "line": 1,
+    "column": 20,
+    "reason": "cannot use subscript as import target"
+  },
+  {
+    "method": "test.test_syntax.doctests.414",
+    "path": "s0508.py",
+    "line": 1,
+    "column": 16,
+    "reason": "cannot assign to None"
+  },
+  {
+    "method": "test.test_syntax.doctests.415",
+    "path": "s0509.py",
+    "line": 1,
+    "column": 26,
+    "reason": "cannot assign to None"
+  },
+  {
+    "method": "test.test_syntax.doctests.416",
+    "path": "s0510.py",
+    "line": 1,
+    "column": 23,
+    "reason": "cannot assign to None"
+  },
+  {
+    "method": "test.test_syntax.doctests.417",
+    "path": "s0511.py",
+    "line": 1,
+    "column": 33,
+    "reason": "cannot assign to None"
+  },
+  {
+    "method": "test.test_syntax.doctests.418",
+    "path": "s0512.py",
+    "line": 1,
+    "column": 20,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.419",
+    "path": "s0513.py",
+    "line": 1,
+    "column": 14,
+    "reason": "Expected one or more names after 'import'"
+  },
+  {
+    "method": "test.test_syntax.doctests.420",
+    "path": "s0514.py",
+    "line": 1,
+    "column": 15,
+    "reason": "Expected one or more names after 'import'"
+  },
+  {
+    "method": "test.test_syntax.doctests.421",
+    "path": "s0515.py",
+    "line": 1,
+    "column": 7,
+    "reason": "Expected one or more names after 'import'"
+  },
+  {
+    "method": "test.test_syntax.doctests.422",
+    "path": "s0516.py",
+    "line": 1,
+    "column": 1,
+    "reason": "only single target (not tuple) can be annotated"
+  },
+  {
+    "method": "test.test_syntax.doctests.423",
+    "path": "s0517.py",
+    "line": 1,
+    "column": 1,
+    "reason": "only single target (not list) can be annotated"
+  },
+  {
+    "method": "test.test_syntax.doctests.424",
+    "path": "s0518.py",
+    "line": 1,
+    "column": 2,
+    "reason": "only single target (not tuple) can be annotated"
+  },
+  {
+    "method": "test.test_syntax.doctests.425",
+    "path": "s0519.py",
+    "line": 1,
+    "column": 2,
+    "reason": "only single target (not list) can be annotated"
+  },
+  {
+    "method": "test.test_syntax.doctests.426",
+    "path": "s0520.py",
+    "line": 1,
+    "column": 1,
+    "reason": "illegal target for annotation"
+  },
+  {
+    "method": "test.test_syntax.doctests.427",
+    "path": "s0521.py",
+    "line": 1,
+    "column": 1,
+    "reason": "illegal target for annotation"
+  },
+  {
+    "method": "test.test_syntax.doctests.428",
+    "path": "s0522.py",
+    "line": 1,
+    "column": 1,
+    "reason": "illegal target for annotation"
+  },
+  {
+    "method": "test.test_syntax.doctests.429",
+    "path": "s0523.py",
+    "line": 1,
+    "column": 5,
+    "reason": "'not' after an operator must be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.430",
+    "path": "s0524.py",
+    "line": 1,
+    "column": 5,
+    "reason": "'not' after an operator must be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.431",
+    "path": "s0525.py",
+    "line": 1,
+    "column": 3,
+    "reason": "'not' after an operator must be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.432",
+    "path": "s0526.py",
+    "line": 1,
+    "column": 3,
+    "reason": "'not' after an operator must be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.433",
+    "path": "s0527.py",
+    "line": 1,
+    "column": 3,
+    "reason": "'not' after an operator must be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.434",
+    "path": "s0528.py",
+    "line": 1,
+    "column": 7,
+    "reason": "'not' after an operator must be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.435",
+    "path": "s0529.py",
+    "line": 1,
+    "column": 5,
+    "reason": "'not' after an operator must be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.doctests.436",
+    "path": "s0530.py",
+    "line": 1,
+    "column": 8,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.437",
+    "path": "s0531.py",
+    "line": 1,
+    "column": 8,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.438",
+    "path": "s0532.py",
+    "line": 1,
+    "column": 10,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.439",
+    "path": "s0533.py",
+    "line": 1,
+    "column": 19,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.440",
+    "path": "s0534.py",
+    "line": 1,
+    "column": 21,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.441",
+    "path": "s0535.py",
+    "line": 1,
+    "column": 24,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.442",
+    "path": "s0536.py",
+    "line": 1,
+    "column": 15,
+    "reason": "named parameters must follow bare *"
+  },
+  {
+    "method": "test.test_syntax.doctests.443",
+    "path": "s0537.py",
+    "line": 1,
+    "column": 9,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.444",
+    "path": "s0538.py",
+    "line": 1,
+    "column": 12,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.445",
+    "path": "s0539.py",
+    "line": 1,
+    "column": 10,
+    "reason": "invalid character '£' (U+00A3)"
+  },
+  {
+    "method": "test.test_syntax.doctests.446",
+    "path": "s0540.py",
+    "line": 2,
+    "column": 14,
+    "reason": "cannot use '_' as a target"
+  },
+  {
+    "method": "test.test_syntax.doctests.447",
+    "path": "s0541.py",
+    "line": 2,
+    "column": 14,
+    "reason": "cannot use expression as pattern target"
+  },
+  {
+    "method": "test.test_syntax.doctests.448",
+    "path": "s0542.py",
+    "line": 2,
+    "column": 14,
+    "reason": "cannot use attribute as pattern target"
+  },
+  {
+    "method": "test.test_syntax.doctests.449",
+    "path": "s0543.py",
+    "line": 2,
+    "column": 14,
+    "reason": "cannot use tuple as pattern target"
+  },
+  {
+    "method": "test.test_syntax.doctests.450",
+    "path": "s0544.py",
+    "line": 2,
+    "column": 15,
+    "reason": "cannot use expression as pattern target"
+  },
+  {
+    "method": "test.test_syntax.doctests.451",
+    "path": "s0545.py",
+    "line": 2,
+    "column": 27,
+    "reason": "cannot use function call as pattern target"
+  },
+  {
+    "method": "test.test_syntax.doctests.452",
+    "path": "s0546.py",
+    "line": 2,
+    "column": 22,
+    "reason": "positional patterns follow keyword patterns"
+  },
+  {
+    "method": "test.test_syntax.doctests.453",
+    "path": "s0547.py",
+    "line": 2,
+    "column": 25,
+    "reason": "positional patterns follow keyword patterns"
+  },
+  {
+    "method": "test.test_syntax.doctests.454",
+    "path": "s0548.py",
+    "line": 2,
+    "column": 20,
+    "reason": "positional patterns follow keyword patterns"
+  },
+  {
+    "method": "test.test_syntax.doctests.455",
+    "path": "s0549.py",
+    "line": 2,
+    "column": 17,
+    "reason": "positional patterns follow keyword patterns"
+  },
+  {
+    "method": "test.test_syntax.doctests.456",
+    "path": "s0550.py",
+    "line": 2,
+    "column": 24,
+    "reason": "attribute name repeated in class pattern: y"
+  },
+  {
+    "method": "test.test_syntax.doctests.457",
+    "path": "s0551.py",
+    "line": 2,
+    "column": 15,
+    "reason": "positional patterns follow keyword patterns"
+  },
+  {
+    "method": "test.test_syntax.doctests.458",
+    "path": "s0552.py",
+    "line": 2,
+    "column": 11,
+    "reason": "double star pattern must be the last (right-most) subpattern in the mapping pattern"
+  },
+  {
+    "method": "test.test_syntax.doctests.459",
+    "path": "s0553.py",
+    "line": 2,
+    "column": 21,
+    "reason": "double star pattern must be the last (right-most) subpattern in the mapping pattern"
+  },
+  {
+    "method": "test.test_syntax.doctests.460",
+    "path": "s0554.py",
+    "line": 2,
+    "column": 33,
+    "reason": "double star pattern must be the last (right-most) subpattern in the mapping pattern"
+  },
+  {
+    "method": "test.test_syntax.doctests.461",
+    "path": "s0555.py",
+    "line": 1,
+    "column": 4,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.462",
+    "path": "s0556.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot use starred expression here"
+  },
+  {
+    "method": "test.test_syntax.doctests.463",
+    "path": "s0557.py",
+    "line": 1,
+    "column": 4,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.464",
+    "path": "s0558.py",
+    "line": 1,
+    "column": 8,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.465",
+    "path": "s0559.py",
+    "line": 1,
+    "column": 5,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.466",
+    "path": "s0560.py",
+    "line": 1,
+    "column": 4,
+    "reason": "cannot use starred expression here"
+  },
+  {
+    "method": "test.test_syntax.doctests.467",
+    "path": "s0561.py",
+    "line": 1,
+    "column": 5,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.468",
+    "path": "s0562.py",
+    "line": 1,
+    "column": 9,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.469",
+    "path": "s0563.py",
+    "line": 1,
+    "column": 5,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.470",
+    "path": "s0564.py",
+    "line": 1,
+    "column": 6,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.471",
+    "path": "s0565.py",
+    "line": 1,
+    "column": 5,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.472",
+    "path": "s0566.py",
+    "line": 1,
+    "column": 9,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.473",
+    "path": "s0567.py",
+    "line": 1,
+    "column": 6,
+    "reason": "Invalid star expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.474",
+    "path": "s0568.py",
+    "line": 1,
+    "column": 6,
+    "reason": "Invalid star expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.475",
+    "path": "s0569.py",
+    "line": 1,
+    "column": 10,
+    "reason": "Invalid star expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.476",
+    "path": "s0570.py",
+    "line": 1,
+    "column": 4,
+    "reason": "Invalid star expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.477",
+    "path": "s0571.py",
+    "line": 1,
+    "column": 4,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.478",
+    "path": "s0572.py",
+    "line": 1,
+    "column": 4,
+    "reason": "Invalid star expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.479",
+    "path": "s0573.py",
+    "line": 1,
+    "column": 3,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.480",
+    "path": "s0574.py",
+    "line": 1,
+    "column": 3,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.481",
+    "path": "s0575.py",
+    "line": 1,
+    "column": 3,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.482",
+    "path": "s0576.py",
+    "line": 1,
+    "column": 7,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.483",
+    "path": "s0577.py",
+    "line": 1,
+    "column": 11,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.484",
+    "path": "s0578.py",
+    "line": 1,
+    "column": 11,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.485",
+    "path": "s0579.py",
+    "line": 1,
+    "column": 18,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.486",
+    "path": "s0580.py",
+    "line": 1,
+    "column": 4,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.487",
+    "path": "s0581.py",
+    "line": 1,
+    "column": 4,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.doctests.488",
+    "path": "s0582.py",
+    "line": 1,
+    "column": 1,
+    "reason": "bytes can only contain ASCII literal characters"
+  },
+  {
+    "method": "test.test_syntax.doctests.489",
+    "path": "s0583.py",
+    "line": 1,
+    "column": 1,
+    "reason": "bytes can only contain ASCII literal characters"
+  },
+  {
+    "method": "test.test_syntax.doctests.490",
+    "path": "s0584.py",
+    "line": 1,
+    "column": 1,
+    "reason": "bytes can only contain ASCII literal characters"
+  },
+  {
+    "method": "test.test_syntax.doctests.491",
+    "path": "s0585.py",
+    "line": 1,
+    "column": 8,
+    "reason": "Type parameter list cannot be empty"
+  },
+  {
+    "method": "test.test_syntax.doctests.492",
+    "path": "s0586.py",
+    "line": 1,
+    "column": 9,
+    "reason": "Type parameter list cannot be empty"
+  },
+  {
+    "method": "test.test_syntax.doctests.493",
+    "path": "s0587.py",
+    "line": 1,
+    "column": 10,
+    "reason": "Type parameter list cannot be empty"
+  },
+  {
+    "method": "test.test_syntax.doctests.494",
+    "path": "s0588.py",
+    "line": 1,
+    "column": 10,
+    "reason": "Type parameter list cannot be empty"
+  },
+  {
+    "method": "test.test_syntax.doctests.495",
+    "path": "s0589.py",
+    "line": 1,
+    "column": 16,
+    "reason": "Type parameter list cannot be empty"
+  },
+  {
+    "method": "test.test_syntax.doctests.496",
+    "path": "s0590.py",
+    "line": 1,
+    "column": 11,
+    "reason": "named expression cannot be used within a TypeVar bound"
+  },
+  {
+    "method": "test.test_syntax.doctests.497",
+    "path": "s0591.py",
+    "line": 1,
+    "column": 12,
+    "reason": "named expression cannot be used within a TypeVar constraint"
+  },
+  {
+    "method": "test.test_syntax.doctests.498",
+    "path": "s0592.py",
+    "line": 1,
+    "column": 13,
+    "reason": "named expression cannot be used within a TypeVar default"
+  },
+  {
+    "method": "test.test_syntax.doctests.499",
+    "path": "s0593.py",
+    "line": 1,
+    "column": 17,
+    "reason": "named expression cannot be used within a TypeVar bound"
+  },
+  {
+    "method": "test.test_syntax.doctests.500",
+    "path": "s0594.py",
+    "line": 1,
+    "column": 18,
+    "reason": "named expression cannot be used within a TypeVar constraint"
+  },
+  {
+    "method": "test.test_syntax.doctests.501",
+    "path": "s0595.py",
+    "line": 1,
+    "column": 19,
+    "reason": "named expression cannot be used within a TypeVar default"
+  },
+  {
+    "method": "test.test_syntax.doctests.502",
+    "path": "s0596.py",
+    "line": 1,
+    "column": 12,
+    "reason": "named expression cannot be used within a TypeVar bound"
+  },
+  {
+    "method": "test.test_syntax.doctests.503",
+    "path": "s0597.py",
+    "line": 1,
+    "column": 13,
+    "reason": "named expression cannot be used within a TypeVar constraint"
+  },
+  {
+    "method": "test.test_syntax.doctests.504",
+    "path": "s0598.py",
+    "line": 1,
+    "column": 14,
+    "reason": "named expression cannot be used within a TypeVar default"
+  },
+  {
+    "method": "test.test_syntax.doctests.505",
+    "path": "s0599.py",
+    "line": 1,
+    "column": 11,
+    "reason": "yield expression cannot be used within a TypeVar bound"
+  },
+  {
+    "method": "test.test_syntax.doctests.506",
+    "path": "s0600.py",
+    "line": 1,
+    "column": 17,
+    "reason": "yield expression cannot be used within a TypeVar constraint"
+  },
+  {
+    "method": "test.test_syntax.doctests.507",
+    "path": "s0601.py",
+    "line": 1,
+    "column": 12,
+    "reason": "yield expression cannot be used within a TypeVar default"
+  },
+  {
+    "method": "test.test_syntax.doctests.508",
+    "path": "s0602.py",
+    "line": 1,
+    "column": 14,
+    "reason": "yield expression cannot be used within a TypeVarTuple default"
+  },
+  {
+    "method": "test.test_syntax.doctests.509",
+    "path": "s0603.py",
+    "line": 1,
+    "column": 15,
+    "reason": "yield expression cannot be used within a ParamSpec default"
+  },
+  {
+    "method": "test.test_syntax.doctests.510",
+    "path": "s0604.py",
+    "line": 1,
+    "column": 12,
+    "reason": "yield expression cannot be used within a TypeVar bound"
+  },
+  {
+    "method": "test.test_syntax.doctests.511",
+    "path": "s0605.py",
+    "line": 1,
+    "column": 18,
+    "reason": "yield expression cannot be used within a TypeVar constraint"
+  },
+  {
+    "method": "test.test_syntax.doctests.512",
+    "path": "s0606.py",
+    "line": 1,
+    "column": 13,
+    "reason": "yield expression cannot be used within a TypeVar default"
+  },
+  {
+    "method": "test.test_syntax.doctests.513",
+    "path": "s0607.py",
+    "line": 1,
+    "column": 12,
+    "reason": "await expression cannot be used within a TypeVar bound"
+  },
+  {
+    "method": "test.test_syntax.doctests.514",
+    "path": "s0608.py",
+    "line": 1,
+    "column": 12,
+    "reason": "yield expression cannot be used within a TypeVar bound"
+  },
+  {
+    "method": "test.test_syntax.doctests.515",
+    "path": "s0609.py",
+    "line": 1,
+    "column": 13,
+    "reason": "yield expression cannot be used within a TypeVar bound"
+  },
+  {
+    "method": "test.test_syntax.doctests.516",
+    "path": "s0610.py",
+    "line": 1,
+    "column": 19,
+    "reason": "yield expression cannot be used within a TypeVar constraint"
+  },
+  {
+    "method": "test.test_syntax.doctests.517",
+    "path": "s0611.py",
+    "line": 1,
+    "column": 14,
+    "reason": "yield expression cannot be used within a TypeVar default"
+  },
+  {
+    "method": "test.test_syntax.doctests.518",
+    "path": "s0612.py",
+    "line": 1,
+    "column": 16,
+    "reason": "yield expression cannot be used within a TypeVarTuple default"
+  },
+  {
+    "method": "test.test_syntax.doctests.519",
+    "path": "s0613.py",
+    "line": 1,
+    "column": 17,
+    "reason": "yield expression cannot be used within a ParamSpec default"
+  },
+  {
+    "method": "test.test_syntax.doctests.520",
+    "path": "s0614.py",
+    "line": 1,
+    "column": 11,
+    "reason": "named expression cannot be used within a type alias"
+  },
+  {
+    "method": "test.test_syntax.doctests.521",
+    "path": "s0615.py",
+    "line": 1,
+    "column": 11,
+    "reason": "yield expression cannot be used within a type alias"
+  },
+  {
+    "method": "test.test_syntax.doctests.522",
+    "path": "s0616.py",
+    "line": 1,
+    "column": 11,
+    "reason": "await expression cannot be used within a type alias"
+  },
+  {
+    "method": "test.test_syntax.doctests.523",
+    "path": "s0617.py",
+    "line": 1,
+    "column": 11,
+    "reason": "yield expression cannot be used within a type alias"
+  },
+  {
+    "method": "test.test_syntax.doctests.524",
+    "path": "s0618.py",
+    "line": 1,
+    "column": 6,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.525",
+    "path": "s0619.py",
+    "line": 1,
+    "column": 9,
+    "reason": "cannot assign to __debug__"
+  },
+  {
+    "method": "test.test_syntax.doctests.526",
+    "path": "s0620.py",
+    "line": 1,
+    "column": 13,
+    "reason": "named expression cannot be used within the definition of a generic"
+  },
+  {
+    "method": "test.test_syntax.doctests.527",
+    "path": "s0621.py",
+    "line": 1,
+    "column": 13,
+    "reason": "yield expression cannot be used within the definition of a generic"
+  },
+  {
+    "method": "test.test_syntax.doctests.528",
+    "path": "s0622.py",
+    "line": 1,
+    "column": 13,
+    "reason": "await expression cannot be used within the definition of a generic"
+  },
+  {
+    "method": "test.test_syntax.doctests.529",
+    "path": "s0623.py",
+    "line": 1,
+    "column": 13,
+    "reason": "yield expression cannot be used within the definition of a generic"
+  },
+  {
+    "method": "test.test_syntax.doctests.530",
+    "path": "s0624.py",
+    "line": 1,
+    "column": 6,
+    "reason": "iterable argument unpacking follows keyword argument unpacking"
+  },
+  {
+    "method": "test.test_syntax.doctests.531",
+    "path": "s0625.py",
+    "line": 1,
+    "column": 9,
+    "reason": "Invalid star expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.532",
+    "path": "s0626.py",
+    "line": 1,
+    "column": 7,
+    "reason": "Invalid star expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.533",
+    "path": "s0627.py",
+    "line": 1,
+    "column": 7,
+    "reason": "Invalid star expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.534",
+    "path": "s0628.py",
+    "line": 1,
+    "column": 11,
+    "reason": "Invalid star expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.535",
+    "path": "s0629.py",
+    "line": 1,
+    "column": 11,
+    "reason": "Invalid star expression"
+  },
+  {
+    "method": "test.test_syntax.doctests.538",
+    "path": "s0630.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot use named expression without parentheses here"
+  },
+  {
+    "method": "test.test_syntax.doctests.539",
+    "path": "s0631.py",
+    "line": 1,
+    "column": 11,
+    "reason": "cannot use named expression without parentheses here"
+  },
+  {
+    "method": "test.test_syntax.doctests.540",
+    "path": "s0632.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot assign to literal here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.541",
+    "path": "s0633.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot assign to literal here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.542",
+    "path": "s0634.py",
+    "line": 1,
+    "column": 9,
+    "reason": "cannot assign to literal here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.543",
+    "path": "s0635.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot assign to literal here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.544",
+    "path": "s0636.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot assign to subscript here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.545",
+    "path": "s0637.py",
+    "line": 1,
+    "column": 9,
+    "reason": "cannot assign to yield expression here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.546",
+    "path": "s0638.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot assign to name here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.547",
+    "path": "s0639.py",
+    "line": 1,
+    "column": 9,
+    "reason": "invalid syntax. Maybe you meant '==' or ':=' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.548",
+    "path": "s0640.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot assign to name here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.549",
+    "path": "s0641.py",
+    "line": 1,
+    "column": 11,
+    "reason": "cannot assign to literal here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.550",
+    "path": "s0642.py",
+    "line": 1,
+    "column": 12,
+    "reason": "cannot assign to literal here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.551",
+    "path": "s0643.py",
+    "line": 1,
+    "column": 11,
+    "reason": "cannot assign to name here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.552",
+    "path": "s0644.py",
+    "line": 1,
+    "column": 12,
+    "reason": "invalid syntax. Maybe you meant '==' or ':=' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.doctests.553",
+    "path": "s0645.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot assign to literal here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_assignment",
+    "path": "s0646.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to f-string expression here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_assignment",
+    "path": "s0647.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to f-string expression here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_assignment",
+    "path": "s0648.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to f-string expression here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_backslashes_in_expression_part",
+    "path": "s0649.py",
+    "line": 2,
+    "column": 1,
+    "reason": "f-string: valid expression required before '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_comments",
+    "path": "s0650.py",
+    "line": 1,
+    "column": 3,
+    "reason": "'{' was never closed"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_comments",
+    "path": "s0651.py",
+    "line": 1,
+    "column": 3,
+    "reason": "'{' was never closed"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_comments",
+    "path": "s0652.py",
+    "line": 1,
+    "column": 8,
+    "reason": "'{' was never closed"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_comments",
+    "path": "s0653.py",
+    "line": 1,
+    "column": 3,
+    "reason": "'{' was never closed"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_comments",
+    "path": "s0654.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: unmatched ')'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_comments",
+    "path": "s0655.py",
+    "line": 4,
+    "column": 1,
+    "reason": "f-string: valid expression required before '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_compile_time_concat",
+    "path": "s0656.py",
+    "line": 1,
+    "column": 5,
+    "reason": "f-string: expecting '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_compile_time_concat_errors",
+    "path": "s0657.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot mix bytes and nonbytes literals"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_compile_time_concat_errors",
+    "path": "s0658.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot mix bytes and nonbytes literals"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0659.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: expecting '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0660.py",
+    "line": 1,
+    "column": 7,
+    "reason": "f-string: expecting '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0661.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: missing conversion character"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0662.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: missing conversion character"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0663.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: missing conversion character"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0664.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: invalid conversion character 'g': expected 's', 'r', or 'a'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0665.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: invalid conversion character 'A': expected 's', 'r', or 'a'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0666.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: invalid conversion character 'G': expected 's', 'r', or 'a'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0667.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: invalid conversion character 'ä': expected 's', 'r', or 'a'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0668.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: invalid conversion character 'ɐ': expected 's', 'r', or 'a'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0669.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: invalid conversion character"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0670.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: invalid conversion character"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0671.py",
+    "line": 1,
+    "column": 5,
+    "reason": "f-string: conversion type must come right after the exclamation mark"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0672.py",
+    "line": 1,
+    "column": 5,
+    "reason": "f-string: conversion type must come right after the exclamation mark"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0673.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: invalid conversion character 'ss': expected 's', 'r', or 'a'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0674.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: invalid conversion character 'ss': expected 's', 'r', or 'a'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_conversions",
+    "path": "s0675.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: invalid conversion character 'ss': expected 's', 'r', or 'a'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_del",
+    "path": "s0676.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot delete f-string expression"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_del",
+    "path": "s0677.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot delete f-string expression"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_format_specifier_expressions",
+    "path": "s0678.py",
+    "line": 1,
+    "column": 9,
+    "reason": "f-string: expecting ':' or '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_format_specifier_expressions",
+    "path": "s0679.py",
+    "line": 1,
+    "column": 7,
+    "reason": "f-string: expecting a valid expression after '{'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_format_specifier_expressions",
+    "path": "s0680.py",
+    "line": 1,
+    "column": 8,
+    "reason": "f-string: invalid conversion character"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_backslashes_inside_fstring_context",
+    "path": "s0681.py",
+    "line": 1,
+    "column": 2,
+    "reason": "unexpected character after line continuation character"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_backslashes_inside_fstring_context",
+    "path": "s0682.py",
+    "line": 1,
+    "column": 2,
+    "reason": "unexpected character after line continuation character"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_backslashes_inside_fstring_context",
+    "path": "s0683.py",
+    "line": 1,
+    "column": 2,
+    "reason": "unexpected EOF while parsing"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_backslashes_inside_fstring_context",
+    "path": "s0684.py",
+    "line": 1,
+    "column": 5,
+    "reason": "unexpected character after line continuation character"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_backslashes_inside_fstring_context",
+    "path": "s0685.py",
+    "line": 1,
+    "column": 5,
+    "reason": "unexpected character after line continuation character"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_backslashes_inside_fstring_context",
+    "path": "s0686.py",
+    "line": 1,
+    "column": 5,
+    "reason": "unexpected character after line continuation character"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_backslashes_inside_fstring_context",
+    "path": "s0687.py",
+    "line": 1,
+    "column": 6,
+    "reason": "unexpected character after line continuation character"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_backslashes_inside_fstring_context",
+    "path": "s0688.py",
+    "line": 1,
+    "column": 6,
+    "reason": "unexpected character after line continuation character"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_backslashes_inside_fstring_context",
+    "path": "s0689.py",
+    "line": 1,
+    "column": 6,
+    "reason": "unexpected character after line continuation character"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0690.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0691.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0692.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0693.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0694.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0695.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0696.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0697.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0698.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0699.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0700.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0701.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0702.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0703.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0704.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0705.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0706.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0707.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0708.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0709.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0710.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0711.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0712.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0713.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0714.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0715.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0716.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0717.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0718.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0719.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0720.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0721.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0722.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0723.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0724.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0725.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'u' and 'r' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0726.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0727.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0728.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0729.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0730.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0731.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0732.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_invalid_string_prefixes",
+    "path": "s0733.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'b' and 'f' prefixes are incompatible"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_lambda",
+    "path": "s0734.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: lambda expressions are not allowed without parentheses"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_lambda",
+    "path": "s0735.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: lambda expressions are not allowed without parentheses"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_lambda",
+    "path": "s0736.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: lambda expressions are not allowed without parentheses"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_lambda",
+    "path": "s0737.py",
+    "line": 1,
+    "column": 7,
+    "reason": "f-string: lambda expressions are not allowed without parentheses"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_lambda",
+    "path": "s0738.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: lambda expressions are not allowed without parentheses"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_lambda",
+    "path": "s0739.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: lambda expressions are not allowed without parentheses"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_misformed_unicode_character_name",
+    "path": "s0740.py",
+    "line": 1,
+    "column": 3,
+    "reason": "(unicode error) 'unicodeescape' codec can't decode bytes in position 0-1: malformed \\N character escape"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_misformed_unicode_character_name",
+    "path": "s0741.py",
+    "line": 1,
+    "column": 3,
+    "reason": "(unicode error) 'unicodeescape' codec can't decode bytes in position 0-1: malformed \\N character escape"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_misformed_unicode_character_name",
+    "path": "s0742.py",
+    "line": 1,
+    "column": 3,
+    "reason": "(unicode error) 'unicodeescape' codec can't decode bytes in position 0-1: malformed \\N character escape"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_misformed_unicode_character_name",
+    "path": "s0743.py",
+    "line": 1,
+    "column": 3,
+    "reason": "(unicode error) 'unicodeescape' codec can't decode bytes in position 0-2: malformed \\N character escape"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_misformed_unicode_character_name",
+    "path": "s0744.py",
+    "line": 1,
+    "column": 3,
+    "reason": "(unicode error) 'unicodeescape' codec can't decode bytes in position 0-28: malformed \\N character escape"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_misformed_unicode_character_name",
+    "path": "s0745.py",
+    "line": 1,
+    "column": 1,
+    "reason": "(unicode error) 'unicodeescape' codec can't decode bytes in position 0-1: malformed \\N character escape"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_misformed_unicode_character_name",
+    "path": "s0746.py",
+    "line": 1,
+    "column": 1,
+    "reason": "(unicode error) 'unicodeescape' codec can't decode bytes in position 0-1: malformed \\N character escape"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_misformed_unicode_character_name",
+    "path": "s0747.py",
+    "line": 1,
+    "column": 1,
+    "reason": "(unicode error) 'unicodeescape' codec can't decode bytes in position 0-1: malformed \\N character escape"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_misformed_unicode_character_name",
+    "path": "s0748.py",
+    "line": 1,
+    "column": 1,
+    "reason": "(unicode error) 'unicodeescape' codec can't decode bytes in position 0-2: malformed \\N character escape"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_misformed_unicode_character_name",
+    "path": "s0749.py",
+    "line": 1,
+    "column": 1,
+    "reason": "(unicode error) 'unicodeescape' codec can't decode bytes in position 0-28: malformed \\N character escape"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0750.py",
+    "line": 1,
+    "column": 5,
+    "reason": "f-string: single '}' is not allowed"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0751.py",
+    "line": 1,
+    "column": 7,
+    "reason": "f-string: single '}' is not allowed"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0752.py",
+    "line": 1,
+    "column": 3,
+    "reason": "f-string: single '}' is not allowed"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0753.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: single '}' is not allowed"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0754.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: single '}' is not allowed"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0755.py",
+    "line": 1,
+    "column": 9,
+    "reason": "f-string: single '}' is not allowed"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0756.py",
+    "line": 1,
+    "column": 10,
+    "reason": "f-string: single '}' is not allowed"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0757.py",
+    "line": 1,
+    "column": 7,
+    "reason": "f-string: single '}' is not allowed"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0758.py",
+    "line": 1,
+    "column": 5,
+    "reason": "f-string: expecting '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0759.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: expecting '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0760.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: expecting '}', or format specs"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0761.py",
+    "line": 1,
+    "column": 7,
+    "reason": "f-string: expecting '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0762.py",
+    "line": 1,
+    "column": 8,
+    "reason": "f-string: expecting '}', or format specs"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0763.py",
+    "line": 1,
+    "column": 9,
+    "reason": "f-string: expecting '}', or format specs"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0764.py",
+    "line": 1,
+    "column": 5,
+    "reason": "f-string: expecting '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0765.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: expecting '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0766.py",
+    "line": 1,
+    "column": 5,
+    "reason": "f-string: expecting '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0767.py",
+    "line": 1,
+    "column": 7,
+    "reason": "f-string: expecting '}', or format specs"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0768.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: expecting '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0769.py",
+    "line": 1,
+    "column": 8,
+    "reason": "f-string: expecting '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0770.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: expecting '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0771.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: expecting '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_braces",
+    "path": "s0772.py",
+    "line": 1,
+    "column": 7,
+    "reason": "f-string: expecting a valid expression after '{'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_parens",
+    "path": "s0773.py",
+    "line": 1,
+    "column": 6,
+    "reason": "closing parenthesis '}' does not match opening parenthesis '('"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_parens",
+    "path": "s0774.py",
+    "line": 1,
+    "column": 7,
+    "reason": "closing parenthesis ')' does not match opening parenthesis '['"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_parens",
+    "path": "s0775.py",
+    "line": 1,
+    "column": 7,
+    "reason": "closing parenthesis ']' does not match opening parenthesis '('"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_parens",
+    "path": "s0776.py",
+    "line": 1,
+    "column": 7,
+    "reason": "closing parenthesis '}' does not match opening parenthesis '['"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_mismatched_parens",
+    "path": "s0777.py",
+    "line": 1,
+    "column": 7,
+    "reason": "closing parenthesis '}' does not match opening parenthesis '('"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0778.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: valid expression required before '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0779.py",
+    "line": 1,
+    "column": 5,
+    "reason": "f-string: valid expression required before '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0780.py",
+    "line": 1,
+    "column": 9,
+    "reason": "f-string: valid expression required before '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0781.py",
+    "line": 1,
+    "column": 6,
+    "reason": "f-string: valid expression required before '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0782.py",
+    "line": 2,
+    "column": 1,
+    "reason": "f-string: valid expression required before '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0783.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: valid expression required before '!'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0784.py",
+    "line": 1,
+    "column": 5,
+    "reason": "f-string: valid expression required before '!'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0785.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: valid expression required before '!'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0786.py",
+    "line": 2,
+    "column": 1,
+    "reason": "f-string: valid expression required before '!'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0787.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: valid expression required before '!'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0788.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: valid expression required before '!'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0789.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: valid expression required before '!'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0790.py",
+    "line": 1,
+    "column": 5,
+    "reason": "f-string: valid expression required before '!'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0791.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: valid expression required before '!'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0792.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: valid expression required before '!'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0793.py",
+    "line": 1,
+    "column": 5,
+    "reason": "f-string: valid expression required before '!'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0794.py",
+    "line": 1,
+    "column": 5,
+    "reason": "f-string: valid expression required before '!'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0795.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: valid expression required before ':'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0796.py",
+    "line": 1,
+    "column": 5,
+    "reason": "f-string: valid expression required before ':'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0797.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: valid expression required before ':'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0798.py",
+    "line": 2,
+    "column": 1,
+    "reason": "f-string: valid expression required before ':'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0799.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: valid expression required before ':'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0800.py",
+    "line": 1,
+    "column": 8,
+    "reason": "f-string: valid expression required before ':'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0801.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: valid expression required before '='"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0802.py",
+    "line": 1,
+    "column": 5,
+    "reason": "f-string: valid expression required before '='"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0803.py",
+    "line": 1,
+    "column": 5,
+    "reason": "f-string: valid expression required before '='"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0804.py",
+    "line": 1,
+    "column": 7,
+    "reason": "f-string: valid expression required before '='"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0805.py",
+    "line": 2,
+    "column": 1,
+    "reason": "f-string: valid expression required before '='"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0806.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: valid expression required before '='"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0807.py",
+    "line": 1,
+    "column": 6,
+    "reason": "invalid non-printable character U+00A0"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_missing_expression",
+    "path": "s0808.py",
+    "line": 1,
+    "column": 1,
+    "reason": "invalid non-printable character U+00A0"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_newlines_before_syntax_error",
+    "path": "s0809.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: expecting a valid expression after '{'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_newlines_before_syntax_error",
+    "path": "s0810.py",
+    "line": 2,
+    "column": 4,
+    "reason": "f-string: expecting a valid expression after '{'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_newlines_before_syntax_error",
+    "path": "s0811.py",
+    "line": 3,
+    "column": 4,
+    "reason": "f-string: expecting a valid expression after '{'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_newlines_in_format_specifiers",
+    "path": "s0812.py",
+    "line": 1,
+    "column": 7,
+    "reason": "f-string: newlines are not allowed in format specifiers for single quoted f-strings"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_newlines_in_format_specifiers",
+    "path": "s0813.py",
+    "line": 2,
+    "column": 20,
+    "reason": "f-string: newlines are not allowed in format specifiers for single quoted f-strings"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_newlines_in_format_specifiers",
+    "path": "s0814.py",
+    "line": 1,
+    "column": 11,
+    "reason": "f-string: newlines are not allowed in format specifiers for single quoted f-strings"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_newlines_in_format_specifiers",
+    "path": "s0815.py",
+    "line": 1,
+    "column": 10,
+    "reason": "f-string: newlines are not allowed in format specifiers for single quoted f-strings"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_newlines_in_format_specifiers",
+    "path": "s0816.py",
+    "line": 1,
+    "column": 10,
+    "reason": "f-string: newlines are not allowed in format specifiers for single quoted f-strings"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_not_closing_quotes",
+    "path": "s0817.py",
+    "line": 1,
+    "column": 1,
+    "reason": "unterminated f-string literal (detected at line 1)"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_not_closing_quotes",
+    "path": "s0818.py",
+    "line": 1,
+    "column": 1,
+    "reason": "unterminated f-string literal (detected at line 1)"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_not_closing_quotes",
+    "path": "s0819.py",
+    "line": 1,
+    "column": 1,
+    "reason": "unterminated triple-quoted f-string literal (detected at line 1)"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_not_closing_quotes",
+    "path": "s0820.py",
+    "line": 1,
+    "column": 1,
+    "reason": "unterminated triple-quoted f-string literal (detected at line 1)"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_parens_in_expressions",
+    "path": "s0821.py",
+    "line": 1,
+    "column": 4,
+    "reason": "f-string: expecting a valid expression after '{'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_parens_in_expressions",
+    "path": "s0822.py",
+    "line": 1,
+    "column": 5,
+    "reason": "f-string: unmatched ')'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_syntax_error_after_debug",
+    "path": "s0823.py",
+    "line": 1,
+    "column": 8,
+    "reason": "f-string: expecting a valid expression after '{'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_syntax_error_after_debug",
+    "path": "s0824.py",
+    "line": 1,
+    "column": 8,
+    "reason": "f-string: expecting a valid expression after '{'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_syntax_error_after_debug",
+    "path": "s0825.py",
+    "line": 1,
+    "column": 11,
+    "reason": "f-string: expecting a valid expression after '{'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_syntax_error_after_debug",
+    "path": "s0826.py",
+    "line": 1,
+    "column": 11,
+    "reason": "f-string: expecting a valid expression after '{'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_syntax_error_after_debug",
+    "path": "s0827.py",
+    "line": 1,
+    "column": 9,
+    "reason": "f-string: expecting '=', or '!', or ':', or '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_syntax_error_after_debug",
+    "path": "s0828.py",
+    "line": 1,
+    "column": 9,
+    "reason": "f-string: expecting '=', or '!', or ':', or '}'"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_syntax_error_in_nested_fstring",
+    "path": "s0829.py",
+    "line": 1,
+    "column": 4,
+    "reason": "invalid syntax. Perhaps you forgot a comma?"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_unterminated_string",
+    "path": "s0830.py",
+    "line": 1,
+    "column": 4,
+    "reason": "unterminated string literal (detected at line 1)"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_unterminated_string",
+    "path": "s0831.py",
+    "line": 1,
+    "column": 4,
+    "reason": "unterminated string literal (detected at line 1)"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_unterminated_string",
+    "path": "s0832.py",
+    "line": 1,
+    "column": 5,
+    "reason": "unterminated string literal (detected at line 1)"
+  },
+  {
+    "method": "test.test_fstring.TestCase.test_unterminated_string",
+    "path": "s0833.py",
+    "line": 1,
+    "column": 5,
+    "reason": "unterminated string literal (detected at line 1)"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_call",
+    "path": "s0834.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot assign to function call here. Maybe you meant '==' instead of '='?"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0835.py",
+    "line": 1,
+    "column": 6,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0836.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot delete literal"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0837.py",
+    "line": 1,
+    "column": 6,
+    "reason": "cannot delete literal"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0838.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot delete None"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0839.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot delete starred"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0840.py",
+    "line": 1,
+    "column": 6,
+    "reason": "cannot use starred expression here"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0841.py",
+    "line": 1,
+    "column": 6,
+    "reason": "cannot delete starred"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0842.py",
+    "line": 1,
+    "column": 6,
+    "reason": "cannot delete starred"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0843.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot delete function call"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0844.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot delete function call"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0845.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot delete function call"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0846.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot delete function call"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0847.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot delete function call"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0848.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot delete function call"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0849.py",
+    "line": 1,
+    "column": 24,
+    "reason": "cannot delete function call"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0850.py",
+    "line": 1,
+    "column": 6,
+    "reason": "cannot delete conditional expression"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0851.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot delete expression"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0852.py",
+    "line": 1,
+    "column": 8,
+    "reason": "cannot delete expression"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0853.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot delete expression"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0854.py",
+    "line": 1,
+    "column": 6,
+    "reason": "cannot delete expression"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0855.py",
+    "line": 1,
+    "column": 12,
+    "reason": "cannot delete expression"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0856.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot delete expression"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0857.py",
+    "line": 1,
+    "column": 5,
+    "reason": "cannot delete expression"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0858.py",
+    "line": 1,
+    "column": 16,
+    "reason": "cannot delete expression"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0859.py",
+    "line": 1,
+    "column": 16,
+    "reason": "cannot delete expression"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0860.py",
+    "line": 1,
+    "column": 6,
+    "reason": "cannot delete named expression"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_assign_del",
+    "path": "s0861.py",
+    "line": 1,
+    "column": 7,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_async_with_statement_many_context_managers",
+    "path": "s0862.py",
+    "line": 24,
+    "column": 13,
+    "reason": "too many statically nested blocks"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_async_with_statement_many_context_managers",
+    "path": "s0863.py",
+    "line": 24,
+    "column": 13,
+    "reason": "too many statically nested blocks"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_async_with_statement_many_context_managers",
+    "path": "s0864.py",
+    "line": 24,
+    "column": 13,
+    "reason": "too many statically nested blocks"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_async_with_statement_many_context_managers",
+    "path": "s0865.py",
+    "line": 24,
+    "column": 13,
+    "reason": "too many statically nested blocks"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_async_with_statement_many_context_managers",
+    "path": "s0866.py",
+    "line": 24,
+    "column": 13,
+    "reason": "too many statically nested blocks"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_bad_outdent",
+    "path": "s0867.py",
+    "line": 3,
+    "column": 7,
+    "reason": "unindent does not match any outer indentation level"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_barry_as_flufl_with_syntax_errors",
+    "path": "s0868.py",
+    "line": 7,
+    "column": 8,
+    "reason": "expected ':'"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_break_outside_loop",
+    "path": "s0869.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'break' outside loop"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_break_outside_loop",
+    "path": "s0870.py",
+    "line": 1,
+    "column": 7,
+    "reason": "'break' outside loop"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_break_outside_loop",
+    "path": "s0871.py",
+    "line": 1,
+    "column": 7,
+    "reason": "'break' outside loop"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_break_outside_loop",
+    "path": "s0872.py",
+    "line": 2,
+    "column": 7,
+    "reason": "'break' outside loop"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_break_outside_loop",
+    "path": "s0873.py",
+    "line": 2,
+    "column": 9,
+    "reason": "'break' outside loop"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_break_outside_loop",
+    "path": "s0874.py",
+    "line": 3,
+    "column": 9,
+    "reason": "'break' outside loop"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_break_outside_loop",
+    "path": "s0875.py",
+    "line": 2,
+    "column": 2,
+    "reason": "'break' outside loop"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_continue_outside_loop",
+    "path": "s0876.py",
+    "line": 1,
+    "column": 7,
+    "reason": "'continue' not properly in loop"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_continue_outside_loop",
+    "path": "s0877.py",
+    "line": 1,
+    "column": 7,
+    "reason": "'continue' not properly in loop"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_continue_outside_loop",
+    "path": "s0878.py",
+    "line": 2,
+    "column": 7,
+    "reason": "'continue' not properly in loop"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_continue_outside_loop",
+    "path": "s0879.py",
+    "line": 2,
+    "column": 9,
+    "reason": "'continue' not properly in loop"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_continue_outside_loop",
+    "path": "s0880.py",
+    "line": 3,
+    "column": 9,
+    "reason": "'continue' not properly in loop"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_continue_outside_loop",
+    "path": "s0881.py",
+    "line": 2,
+    "column": 5,
+    "reason": "'continue' not properly in loop"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_curly_brace_after_primary_raises_immediately",
+    "path": "s0882.py",
+    "line": 1,
+    "column": 2,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_diamond_operator",
+    "path": "s0883.py",
+    "line": 1,
+    "column": 2,
+    "reason": "invalid syntax.  Maybe you meant '!=' instead of '<>'?"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_diamond_operator_barry_as_flufl",
+    "path": "s0884.py",
+    "line": 2,
+    "column": 3,
+    "reason": "with Barry as BDFL, use '<>' instead of '!='"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_disallowed_type_param_names",
+    "path": "s0885.py",
+    "line": 1,
+    "column": 9,
+    "reason": "reserved name '__classdict__' cannot be used for type parameter"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_disallowed_type_param_names",
+    "path": "s0886.py",
+    "line": 1,
+    "column": 7,
+    "reason": "reserved name '__classdict__' cannot be used for type parameter"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_disallowed_type_param_names",
+    "path": "s0887.py",
+    "line": 1,
+    "column": 8,
+    "reason": "reserved name '__classdict__' cannot be used for type parameter"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_parenthesis",
+    "path": "s0888.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'(' was never closed"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_parenthesis",
+    "path": "s0889.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'[' was never closed"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_parenthesis",
+    "path": "s0890.py",
+    "line": 1,
+    "column": 1,
+    "reason": "'{' was never closed"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_parenthesis",
+    "path": "s0891.py",
+    "line": 1,
+    "column": 5,
+    "reason": "'(' was never closed"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_parenthesis",
+    "path": "s0892.py",
+    "line": 1,
+    "column": 5,
+    "reason": "'[' was never closed"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_parenthesis",
+    "path": "s0893.py",
+    "line": 1,
+    "column": 5,
+    "reason": "'{' was never closed"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_parenthesis",
+    "path": "s0894.py",
+    "line": 1,
+    "column": 1,
+    "reason": "unmatched ')'"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_parenthesis",
+    "path": "s0895.py",
+    "line": 1,
+    "column": 1,
+    "reason": "unmatched ']'"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_parenthesis",
+    "path": "s0896.py",
+    "line": 1,
+    "column": 1,
+    "reason": "unmatched '}'"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_parenthesis",
+    "path": "s0897.py",
+    "line": 4,
+    "column": 1,
+    "reason": "closing parenthesis ')' does not match opening parenthesis '[' on line 2"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_parenthesis",
+    "path": "s0898.py",
+    "line": 2,
+    "column": 8,
+    "reason": "'(' was never closed"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_string_literal",
+    "path": "s0899.py",
+    "line": 1,
+    "column": 1,
+    "reason": "unterminated string literal (detected at line 1)"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_string_literal",
+    "path": "s0900.py",
+    "line": 1,
+    "column": 1,
+    "reason": "unterminated string literal (detected at line 1)"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_string_literal",
+    "path": "s0901.py",
+    "line": 1,
+    "column": 1,
+    "reason": "unterminated string literal (detected at line 1); perhaps you escaped the end quote?"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_string_literal",
+    "path": "s0902.py",
+    "line": 1,
+    "column": 1,
+    "reason": "unterminated string literal (detected at line 1); perhaps you escaped the end quote?"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_string_literal",
+    "path": "s0903.py",
+    "line": 1,
+    "column": 1,
+    "reason": "unterminated triple-quoted string literal (detected at line 1)"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_error_string_literal",
+    "path": "s0904.py",
+    "line": 1,
+    "column": 1,
+    "reason": "unterminated triple-quoted string literal (detected at line 1)"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_except_star_then_except",
+    "path": "s0905.py",
+    "line": 3,
+    "column": 1,
+    "reason": "cannot have both 'except' and 'except*' on the same 'try'"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_except_stmt_invalid_as_expr",
+    "path": "s0906.py",
+    "line": 4,
+    "column": 22,
+    "reason": "cannot use except statement with attribute"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_except_then_except_star",
+    "path": "s0907.py",
+    "line": 3,
+    "column": 1,
+    "reason": "cannot have both 'except' and 'except*' on the same 'try'"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_expression_with_assignment",
+    "path": "s0908.py",
+    "line": 1,
+    "column": 7,
+    "reason": "expression cannot contain assignment, perhaps you meant \"==\"?"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_generator_in_function_call",
+    "path": "s0909.py",
+    "line": 1,
+    "column": 11,
+    "reason": "Generator expression must be parenthesized"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_global_param_err_first",
+    "path": "s0910.py",
+    "line": 3,
+    "column": 17,
+    "reason": "name 'a' is parameter and global"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_body_stmt_else_expression",
+    "path": "s0911.py",
+    "line": 1,
+    "column": 5,
+    "reason": "expected expression before 'if', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_body_stmt_else_expression",
+    "path": "s0912.py",
+    "line": 1,
+    "column": 5,
+    "reason": "expected expression before 'if', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_body_stmt_else_expression",
+    "path": "s0913.py",
+    "line": 1,
+    "column": 5,
+    "reason": "expected expression before 'if', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_body_stmt_else_stmt",
+    "path": "s0914.py",
+    "line": 1,
+    "column": 5,
+    "reason": "expected expression before 'if', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_body_stmt_else_stmt",
+    "path": "s0915.py",
+    "line": 1,
+    "column": 5,
+    "reason": "expected expression before 'if', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_body_stmt_else_stmt",
+    "path": "s0916.py",
+    "line": 1,
+    "column": 5,
+    "reason": "expected expression before 'if', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_else_stmt",
+    "path": "s0917.py",
+    "line": 1,
+    "column": 17,
+    "reason": "expected expression after 'else', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_else_stmt",
+    "path": "s0918.py",
+    "line": 1,
+    "column": 17,
+    "reason": "expected expression after 'else', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_else_stmt",
+    "path": "s0919.py",
+    "line": 1,
+    "column": 17,
+    "reason": "expected expression after 'else', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_else_stmt",
+    "path": "s0920.py",
+    "line": 1,
+    "column": 17,
+    "reason": "expected expression after 'else', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_else_stmt",
+    "path": "s0921.py",
+    "line": 1,
+    "column": 17,
+    "reason": "expected expression after 'else', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_else_stmt",
+    "path": "s0922.py",
+    "line": 1,
+    "column": 17,
+    "reason": "expected expression after 'else', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_else_stmt",
+    "path": "s0923.py",
+    "line": 1,
+    "column": 17,
+    "reason": "expected expression after 'else', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_else_stmt",
+    "path": "s0924.py",
+    "line": 1,
+    "column": 17,
+    "reason": "expected expression after 'else', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_else_stmt",
+    "path": "s0925.py",
+    "line": 1,
+    "column": 17,
+    "reason": "expected expression after 'else', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_else_stmt",
+    "path": "s0926.py",
+    "line": 1,
+    "column": 17,
+    "reason": "expected expression after 'else', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_else_stmt",
+    "path": "s0927.py",
+    "line": 1,
+    "column": 17,
+    "reason": "expected expression after 'else', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_else_stmt",
+    "path": "s0928.py",
+    "line": 1,
+    "column": 17,
+    "reason": "expected expression after 'else', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_ifexp_else_stmt",
+    "path": "s0929.py",
+    "line": 1,
+    "column": 17,
+    "reason": "expected expression after 'else', but statement is given"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_invalid_line_continuation_error_position",
+    "path": "s0930.py",
+    "line": 1,
+    "column": 8,
+    "reason": "unexpected character after line continuation character"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_invalid_line_continuation_error_position",
+    "path": "s0931.py",
+    "line": 1,
+    "column": 4,
+    "reason": "unexpected character after line continuation character"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_invalid_line_continuation_error_position",
+    "path": "s0932.py",
+    "line": 3,
+    "column": 4,
+    "reason": "unexpected character after line continuation character"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_invalid_line_continuation_left_recursive",
+    "path": "s0933.py",
+    "line": 1,
+    "column": 5,
+    "reason": "unexpected character after line continuation character"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_invalid_line_continuation_left_recursive",
+    "path": "s0934.py",
+    "line": 1,
+    "column": 5,
+    "reason": "unexpected EOF while parsing"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_invisible_characters",
+    "path": "s0935.py",
+    "line": 1,
+    "column": 6,
+    "reason": "invalid non-printable character U+0017"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_kwargs_last",
+    "path": "s0936.py",
+    "line": 1,
+    "column": 17,
+    "reason": "positional argument follows keyword argument"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_kwargs_last2",
+    "path": "s0937.py",
+    "line": 1,
+    "column": 24,
+    "reason": "positional argument follows keyword argument unpacking"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_kwargs_last3",
+    "path": "s0938.py",
+    "line": 1,
+    "column": 19,
+    "reason": "iterable argument unpacking follows keyword argument unpacking"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_match_stmt_invalid_as_expr",
+    "path": "s0939.py",
+    "line": 3,
+    "column": 15,
+    "reason": "cannot use attribute as pattern target"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_multiline_compiler_error_points_to_the_end",
+    "path": "s0940.py",
+    "line": 3,
+    "column": 1,
+    "reason": "keyword argument repeated: a"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_multiline_string_concat_missing_comma_points_to_last_string",
+    "path": "s0941.py",
+    "line": 4,
+    "column": 5,
+    "reason": "invalid syntax. Perhaps you forgot a comma?"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_nested_inlined_comprehensions_block_limit",
+    "path": "s0942.py",
+    "line": 1,
+    "column": 26,
+    "reason": "too many statically nested blocks"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_nested_named_except_blocks",
+    "path": "s0943.py",
+    "line": 33,
+    "column": 41,
+    "reason": "too many statically nested blocks"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_no_indent",
+    "path": "s0944.py",
+    "line": 2,
+    "column": 1,
+    "reason": "expected an indented block after 'if' statement on line 1"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_nonlocal_param_err_first",
+    "path": "s0945.py",
+    "line": 3,
+    "column": 17,
+    "reason": "name 'a' is parameter and nonlocal"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_raise_from_error_message",
+    "path": "s0946.py",
+    "line": 3,
+    "column": 17,
+    "reason": "invalid syntax"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_return_outside_function",
+    "path": "s0947.py",
+    "line": 1,
+    "column": 7,
+    "reason": "'return' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_return_outside_function",
+    "path": "s0948.py",
+    "line": 1,
+    "column": 7,
+    "reason": "'return' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_return_outside_function",
+    "path": "s0949.py",
+    "line": 2,
+    "column": 7,
+    "reason": "'return' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_return_outside_function",
+    "path": "s0950.py",
+    "line": 1,
+    "column": 10,
+    "reason": "'return' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_return_outside_function",
+    "path": "s0951.py",
+    "line": 2,
+    "column": 9,
+    "reason": "'return' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_return_outside_function",
+    "path": "s0952.py",
+    "line": 2,
+    "column": 12,
+    "reason": "'return' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_return_outside_function",
+    "path": "s0953.py",
+    "line": 2,
+    "column": 12,
+    "reason": "'return' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_return_outside_function",
+    "path": "s0954.py",
+    "line": 2,
+    "column": 9,
+    "reason": "'return' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_return_outside_function",
+    "path": "s0955.py",
+    "line": 3,
+    "column": 9,
+    "reason": "'return' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_syntax_error_on_deeply_nested_blocks",
+    "path": "s0956.py",
+    "line": 23,
+    "column": 22,
+    "reason": "too many statically nested blocks"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_unexpected_indent",
+    "path": "s0957.py",
+    "line": 2,
+    "column": 1,
+    "reason": "unexpected indent"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_with_statement_many_context_managers",
+    "path": "s0958.py",
+    "line": 24,
+    "column": 13,
+    "reason": "too many statically nested blocks"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_with_statement_many_context_managers",
+    "path": "s0959.py",
+    "line": 24,
+    "column": 13,
+    "reason": "too many statically nested blocks"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_with_statement_many_context_managers",
+    "path": "s0960.py",
+    "line": 24,
+    "column": 13,
+    "reason": "too many statically nested blocks"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_with_statement_many_context_managers",
+    "path": "s0961.py",
+    "line": 24,
+    "column": 13,
+    "reason": "too many statically nested blocks"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_with_statement_many_context_managers",
+    "path": "s0962.py",
+    "line": 24,
+    "column": 13,
+    "reason": "too many statically nested blocks"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_yield_outside_function",
+    "path": "s0963.py",
+    "line": 1,
+    "column": 7,
+    "reason": "'yield' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_yield_outside_function",
+    "path": "s0964.py",
+    "line": 1,
+    "column": 7,
+    "reason": "'yield' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_yield_outside_function",
+    "path": "s0965.py",
+    "line": 2,
+    "column": 7,
+    "reason": "'yield' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_yield_outside_function",
+    "path": "s0966.py",
+    "line": 1,
+    "column": 10,
+    "reason": "'yield' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_yield_outside_function",
+    "path": "s0967.py",
+    "line": 1,
+    "column": 10,
+    "reason": "'yield' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_yield_outside_function",
+    "path": "s0968.py",
+    "line": 2,
+    "column": 9,
+    "reason": "'yield' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_yield_outside_function",
+    "path": "s0969.py",
+    "line": 3,
+    "column": 9,
+    "reason": "'yield' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_yield_outside_function",
+    "path": "s0970.py",
+    "line": 2,
+    "column": 12,
+    "reason": "'yield' outside function"
+  },
+  {
+    "method": "test.test_syntax.SyntaxErrorTestCase.test_yield_outside_function",
+    "path": "s0971.py",
+    "line": 2,
+    "column": 12,
+    "reason": "'yield' outside function"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_in_async_function",
+    "path": "s0972.py",
+    "line": 2,
+    "column": 5,
+    "reason": "lazy import not allowed inside functions"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_in_async_function",
+    "path": "s0973.py",
+    "line": 2,
+    "column": 5,
+    "reason": "lazy from ... import not allowed inside functions"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_in_class",
+    "path": "s0974.py",
+    "line": 2,
+    "column": 5,
+    "reason": "lazy import not allowed inside classes"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_in_class",
+    "path": "s0975.py",
+    "line": 2,
+    "column": 5,
+    "reason": "lazy from ... import not allowed inside classes"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_in_except_block",
+    "path": "s0976.py",
+    "line": 4,
+    "column": 4,
+    "reason": "lazy import not allowed inside try/except blocks"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_in_function",
+    "path": "s0977.py",
+    "line": 2,
+    "column": 5,
+    "reason": "lazy import not allowed inside functions"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_in_function",
+    "path": "s0978.py",
+    "line": 2,
+    "column": 5,
+    "reason": "lazy from ... import not allowed inside functions"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_in_try_block",
+    "path": "s0979.py",
+    "line": 2,
+    "column": 5,
+    "reason": "lazy import not allowed inside try/except blocks"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_in_try_block",
+    "path": "s0980.py",
+    "line": 2,
+    "column": 5,
+    "reason": "lazy from ... import not allowed inside try/except blocks"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_in_trystar_block",
+    "path": "s0981.py",
+    "line": 2,
+    "column": 5,
+    "reason": "lazy import not allowed inside try/except blocks"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_in_trystar_block",
+    "path": "s0982.py",
+    "line": 2,
+    "column": 5,
+    "reason": "lazy from ... import not allowed inside try/except blocks"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_nested_scopes",
+    "path": "s0983.py",
+    "line": 3,
+    "column": 9,
+    "reason": "lazy import not allowed inside functions"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_nested_scopes",
+    "path": "s0984.py",
+    "line": 3,
+    "column": 9,
+    "reason": "lazy import not allowed inside classes"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_nested_scopes",
+    "path": "s0985.py",
+    "line": 3,
+    "column": 9,
+    "reason": "lazy from ... import not allowed inside functions"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_nested_scopes",
+    "path": "s0986.py",
+    "line": 1,
+    "column": 9,
+    "reason": "use 'lazy from ... ' instead of 'from ... lazy import'"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_nested_scopes",
+    "path": "s0987.py",
+    "line": 1,
+    "column": 14,
+    "reason": "use 'lazy from ... ' instead of 'from ... lazy import'"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_nested_scopes",
+    "path": "s0988.py",
+    "line": 1,
+    "column": 11,
+    "reason": "use 'lazy from ... ' instead of 'from ... lazy import'"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_nested_scopes",
+    "path": "s0989.py",
+    "line": 1,
+    "column": 12,
+    "reason": "use 'lazy from ... ' instead of 'from ... lazy import'"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_nested_scopes",
+    "path": "s0990.py",
+    "line": 1,
+    "column": 13,
+    "reason": "use 'lazy from ... ' instead of 'from ... lazy import'"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_star_forbidden",
+    "path": "s0991.py",
+    "line": 1,
+    "column": 1,
+    "reason": "lazy from ... import * is not allowed"
+  },
+  {
+    "method": "test.test_syntax.LazyImportRestrictionTestCase.test_lazy_import_star_forbidden",
+    "path": "s0992.py",
+    "line": 2,
+    "column": 5,
+    "reason": "lazy from ... import not allowed inside functions"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_conversions",
+    "path": "s0993.py",
+    "line": 1,
+    "column": 8,
+    "reason": "t-string: invalid conversion character 'z': expected 's', 'r', or 'a'"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s0994.py",
+    "line": 1,
+    "column": 1,
+    "reason": "unterminated t-string literal (detected at line 1)"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s0995.py",
+    "line": 1,
+    "column": 1,
+    "reason": "unterminated triple-quoted t-string literal (detected at line 1)"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s0996.py",
+    "line": 1,
+    "column": 1,
+    "reason": "unterminated triple-quoted t-string literal (detected at line 1)"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s0997.py",
+    "line": 1,
+    "column": 3,
+    "reason": "'{' was never closed"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s0998.py",
+    "line": 1,
+    "column": 4,
+    "reason": "t-string: expecting '}'"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s0999.py",
+    "line": 1,
+    "column": 5,
+    "reason": "t-string: expecting '}'"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s1000.py",
+    "line": 1,
+    "column": 3,
+    "reason": "t-string: single '}' is not allowed"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s1001.py",
+    "line": 1,
+    "column": 4,
+    "reason": "t-string: valid expression required before '}'"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s1002.py",
+    "line": 1,
+    "column": 4,
+    "reason": "t-string: valid expression required before '='"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s1003.py",
+    "line": 1,
+    "column": 4,
+    "reason": "t-string: valid expression required before '!'"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s1004.py",
+    "line": 1,
+    "column": 4,
+    "reason": "t-string: valid expression required before ':'"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s1005.py",
+    "line": 1,
+    "column": 5,
+    "reason": "t-string: expecting '=', or '!', or ':', or '}'"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s1006.py",
+    "line": 1,
+    "column": 6,
+    "reason": "t-string: expecting '!', or ':', or '}'"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s1007.py",
+    "line": 1,
+    "column": 7,
+    "reason": "t-string: expecting ':' or '}'"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s1008.py",
+    "line": 1,
+    "column": 8,
+    "reason": "t-string: expecting '}', or format specs"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s1009.py",
+    "line": 1,
+    "column": 6,
+    "reason": "t-string: missing conversion character"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s1010.py",
+    "line": 1,
+    "column": 7,
+    "reason": "t-string: missing conversion character"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s1011.py",
+    "line": 1,
+    "column": 6,
+    "reason": "t-string: invalid conversion character 'z': expected 's', 'r', or 'a'"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s1012.py",
+    "line": 1,
+    "column": 4,
+    "reason": "t-string: lambda expressions are not allowed without parentheses"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s1013.py",
+    "line": 1,
+    "column": 7,
+    "reason": "t-string: expecting a valid expression after '{'"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_syntax_errors",
+    "path": "s1014.py",
+    "line": 1,
+    "column": 7,
+    "reason": "t-string: newlines are not allowed in format specifiers for single quoted t-strings"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_literal_concatenation",
+    "path": "s1015.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot mix t-string literals with string or bytes literals"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_literal_concatenation",
+    "path": "s1016.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot mix t-string literals with string or bytes literals"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_literal_concatenation",
+    "path": "s1017.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot mix t-string literals with string or bytes literals"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_literal_concatenation",
+    "path": "s1018.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot mix t-string literals with string or bytes literals"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_literal_concatenation",
+    "path": "s1019.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot mix t-string literals with string or bytes literals"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_literal_concatenation",
+    "path": "s1020.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot mix t-string literals with string or bytes literals"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_literal_concatenation",
+    "path": "s1021.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot mix t-string literals with string or bytes literals"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_literal_concatenation",
+    "path": "s1022.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot mix t-string literals with string or bytes literals"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_literal_concatenation",
+    "path": "s1023.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot mix t-string literals with string or bytes literals"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_literal_concatenation",
+    "path": "s1024.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot mix t-string literals with string or bytes literals"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_literal_concatenation",
+    "path": "s1025.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot mix t-string literals with string or bytes literals"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_literal_concatenation",
+    "path": "s1026.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot mix t-string literals with string or bytes literals"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_literal_concatenation",
+    "path": "s1027.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot mix t-string literals with string or bytes literals"
+  },
+  {
+    "method": "test.test_tstring.TestTString.test_literal_concatenation",
+    "path": "s1028.py",
+    "line": 1,
+    "column": 1,
+    "reason": "cannot mix t-string literals with string or bytes literals"
+  }
+]

@@ -1,0 +1,291 @@
+{
+  "base": "ecosystem",
+  "cases": [
+    {
+      "id": "versions",
+      "input": "versions.py",
+      "roots": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "requirements",
+      "input": "requirements.py",
+      "roots": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "combo",
+      "input": "combo.py",
+      "roots": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "inifile",
+      "input": "inifile.py",
+      "roots": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "tomlwrite",
+      "input": "tomlwrite.py",
+      "roots": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "idn",
+      "input": "idn.py",
+      "roots": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "dirstest",
+      "input": "dirstest.py",
+      "roots": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "table",
+      "input": "table.py",
+      "roots": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "widths",
+      "input": "widths.py",
+      "roots": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "transliteration",
+      "input": "transliteration.py",
+      "roots": [
+        "wheels"
+      ],
+      "resources": [
+        "text_unidecode/data.bin=wheels/text_unidecode/data.bin"
+      ]
+    },
+    {
+      "id": "ordered",
+      "input": "ordered.py",
+      "roots": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "command",
+      "input": "command.py",
+      "roots": [
+        "wheels"
+      ],
+      "runs": [
+        {
+          "args": [
+            "--count",
+            "2",
+            "Alice"
+          ]
+        },
+        {
+          "args": [
+            "-c3",
+            "--loud",
+            "测试"
+          ]
+        },
+        {
+          "args": [
+            "--help"
+          ]
+        },
+        {
+          "args": [
+            "--count",
+            "0",
+            "Joe"
+          ],
+          "status": 2
+        }
+      ]
+    },
+    {
+      "id": "filepatterns",
+      "input": "filepatterns.py",
+      "roots": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "semver",
+      "input": "semver.py",
+      "roots": [
+        "wheels"
+      ],
+      "resources": [
+        "semantic_version-2.10.0.dist-info/METADATA=wheels/semantic_version-2.10.0.dist-info/METADATA"
+      ]
+    },
+    {
+      "id": "iterutils",
+      "input": "iterutils.py",
+      "roots": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "request_prepare",
+      "input": "request_prepare.py",
+      "roots": [
+        "wheels"
+      ],
+      "defer_dynamic_code": true,
+      "resources": [
+        "certifi/cacert.pem=wheels/certifi/cacert.pem"
+      ],
+      "include": [
+        "charset_normalizer"
+      ]
+    },
+    {
+      "id": "url_pool",
+      "input": "url_pool.py",
+      "roots": [
+        "wheels"
+      ],
+      "defer_dynamic_code": true
+    },
+    {
+      "id": "http_events",
+      "input": "http_events.py",
+      "roots": [
+        "wheels"
+      ],
+      "defer_dynamic_code": true
+    },
+    {
+      "id": "socket_frames",
+      "input": "socket_frames.py",
+      "roots": [
+        "wheels"
+      ],
+      "defer_dynamic_code": true
+    },
+    {
+      "id": "http_clients",
+      "input": "http_clients.py",
+      "roots": [
+        "wheels"
+      ],
+      "defer_dynamic_code": true
+    },
+    {
+      "id": "structured_async",
+      "input": "structured_async.py",
+      "roots": [
+        "wheels"
+      ],
+      "defer_dynamic_code": true,
+      "include": [
+        "anyio._backends._asyncio"
+      ]
+    },
+    {
+      "id": "pretty_console",
+      "input": "pretty_console.py",
+      "roots": [
+        "wheels"
+      ],
+      "defer_dynamic_code": true
+    },
+    {
+      "id": "highlight_code",
+      "input": "highlight_code.py",
+      "roots": [
+        "wheels"
+      ],
+      "defer_dynamic_code": true,
+      "include": [
+        "pygments.lexers.python",
+        "pygments.formatters.html",
+        "pygments.styles.default"
+      ]
+    },
+    {
+      "id": "markdown_render",
+      "input": "markdown_render.py",
+      "roots": [
+        "wheels"
+      ],
+      "distributions": [
+        "Markdown"
+      ],
+      "entry_points": [
+        "markdown.extensions"
+      ],
+      "defer_dynamic_code": true
+    },
+    {
+      "id": "envfile",
+      "input": "envfile.py",
+      "roots": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "iso_calendar",
+      "input": "iso_calendar.py",
+      "roots": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "patch_document",
+      "input": "patch_document.py",
+      "roots": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "toml_edit",
+      "input": "toml_edit.py",
+      "roots": [
+        "wheels"
+      ]
+    },
+    {
+      "id": "legacy_six",
+      "input": "legacy_six.py",
+      "roots": [
+        "optional",
+        "wheels"
+      ],
+      "defer_dynamic_code": true,
+      "restriction": {
+        "code": "R301",
+        "target": "exec"
+      }
+    },
+    {
+      "id": "attrs_define",
+      "input": "attrs_define.py",
+      "roots": [
+        "optional",
+        "wheels"
+      ],
+      "defer_dynamic_code": true,
+      "restriction": {
+        "code": "R301",
+        "target": "compile"
+      }
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+--- a/test/picklecommon.py
++++ b/test/picklecommon.py
+@@ -94,15 +94,8 @@
+ class metaclass(type):
+     pass
+ 
+-if sys.version_info >= (3,):
+-    # Syntax not compatible with Python 2
+-    exec('''
+ class use_metaclass(object, metaclass=metaclass):
+     pass
+-''')
+-else:
+-    class use_metaclass(object):
+-        __metaclass__ = metaclass
+ 
+ 
+ # Test classes for reduce_ex
+--- a/test/support/__init__.py
++++ b/test/support/__init__.py
+@@ -8,7 +8,11 @@
+ import functools
+ import inspect
+ import logging
+-import _opcode
++import builtins
++try:
++    import _opcode
++except ImportError:
++    _opcode = None
+ import os
+ import re
+ import shlex
+@@ -846,13 +850,13 @@
+     ns = {}
+     if extra_names:
+         ns.update(extra_names)
+-    exec(textwrap.dedent(code), ns)
++    builtins.exec(textwrap.dedent(code), ns)
+     return ns
+ 
+ 
+ def check_syntax_error(testcase, statement, errtext='', *, lineno=None, offset=None):
+     with testcase.assertRaisesRegex(SyntaxError, errtext) as cm:
+-        compile(statement, '<test string>', 'exec')
++        builtins.compile(statement, '<test string>', 'exec')
+     err = cm.exception
+     testcase.assertIsNotNone(err.lineno)
+     if lineno is not None:
+@@ -1536,7 +1540,7 @@
+ 
+ def requires_specialization(test):
+     return unittest.skipUnless(
+-        _opcode.ENABLE_SPECIALIZATION, "requires specialization")(test)
++        _opcode is not None and _opcode.ENABLE_SPECIALIZATION, "requires specialization")(test)
+ 
+ 
+ def reset_code(f: types.FunctionType) -> types.FunctionType:
+@@ -2997,7 +3001,7 @@
+ 
+ Py_TRACE_REFS = hasattr(sys, 'getobjects')
+ 
+-_JIT_ENABLED = sys._jit.is_enabled()
++_JIT_ENABLED = hasattr(sys, '_jit') and sys._jit.is_enabled()
+ requires_jit_enabled = unittest.skipUnless(_JIT_ENABLED, "requires JIT enabled")
+ requires_jit_disabled = unittest.skipIf(_JIT_ENABLED, "requires JIT disabled")
+ 
+--- a/test/support/import_helper.py
++++ b/test/support/import_helper.py
+@@ -1,10 +1,16 @@
+ import contextlib
+-import _imp
++try:
++    import _imp
++except ImportError:
++    _imp = None
+ import importlib
+ import importlib.machinery
+ import importlib.util
+ import os
+-import py_compile
++try:
++    import py_compile
++except ImportError:
++    py_compile = None
+ import shutil
+ import sys
+ import textwrap
+@@ -116,6 +122,9 @@
+     This only applies to modules that haven't been imported yet.
+     Also, some essential modules will always be imported frozen.
+     """
++    if _imp is None:
++        yield
++        return
+     _imp._override_frozen_modules_for_tests(1 if enabled else -1)
+     try:
+         yield
+--- a/test/support/script_helper.py
++++ b/test/support/script_helper.py
+@@ -7,9 +7,15 @@
+ import os
+ import os.path
+ import subprocess
+-import py_compile
+-
+-from importlib.util import source_from_cache
++try:
++    import py_compile
++except ImportError:
++    py_compile = None
++
++try:
++    from importlib.util import source_from_cache
++except ImportError:
++    source_from_cache = None
+ from test import support
+ from test.support.import_helper import make_legacy_pyc
+ 
+@@ -36,6 +42,9 @@
+     variables that might impact whether or not the interpreter can start.
+     """
+     global __cached_interp_requires_environment
++    # sys.executable is a statically linked application, not a Python CLI.
++    if sys.implementation.name == 'pyaot':
++        return False
+     if __cached_interp_requires_environment is None:
+         # If PYTHONHOME is set, assume that we need it
+         if 'PYTHONHOME' in os.environ:
+@@ -169,6 +178,9 @@
+ 
+ 
+ def assert_python_ok(*args, **env_vars):
++    if sys.implementation.name != 'cpython':
++        import unittest
++        raise unittest.SkipTest('requires the CPython command line')
+     """
+     Assert that running the interpreter with `args` and optional environment
+     variables `env_vars` succeeds (rc == 0) and return a (return code, stdout,
+@@ -183,6 +195,9 @@
+ 
+ 
+ def assert_python_failure(*args, **env_vars):
++    if sys.implementation.name != 'cpython':
++        import unittest
++        raise unittest.SkipTest('requires the CPython command line')
+     """
+     Assert that running the interpreter with `args` and optional environment
+     variables `env_vars` fails (rc != 0) and return a (return code, stdout,
+--- a/test/support/strace_helper.py
++++ b/test/support/strace_helper.py
+@@ -178,6 +178,8 @@
+ # Moderately expensive (spawns a subprocess), so share results when possible.
+ @cache
+ def _can_strace():
++    if sys.implementation.name != 'cpython':
++        return False
+     res = strace_python("import sys; sys.exit(0)",
+                         # --trace option needs strace 5.5 (gh-133741)
+                         ["--trace=%process"],
+--- a/test/support/threading_helper.py
++++ b/test/support/threading_helper.py
+@@ -241,7 +241,7 @@
+         # assume all other platforms have working thread support.
+         return True
+ 
+-can_start_thread = _can_start_thread()
++can_start_thread = _can_start_thread() and hasattr(_thread, "start_new_thread")
+ 
+ def requires_working_threading(*, module=False, globals=None):
+     """Skip tests or modules that require working threading.
+--- a/test/support/venv.py
++++ b/test/support/venv.py
+@@ -6,12 +6,12 @@
+ import sys
+ import sysconfig
+ import tempfile
+-import venv
+ 
+ 
+ class VirtualEnvironment:
+     def __init__(self, prefix, **venv_create_args):
+         self._logger = logging.getLogger(self.__class__.__name__)
++        import venv
+         venv.create(prefix, **venv_create_args)
+         self._prefix = prefix
+         self._paths = sysconfig.get_paths(
+--- a/test/support/warnings_helper.py
++++ b/test/support/warnings_helper.py
+@@ -19,7 +19,8 @@
+     from test.support import check_syntax_error
+     with warnings.catch_warnings(record=True) as warns:
+         warnings.simplefilter('always', SyntaxWarning)
+-        compile(statement, '<testcase>', 'exec')
++        import builtins
++        builtins.compile(statement, '<testcase>', 'exec')
+     testcase.assertEqual(len(warns), 1, warns)
+ 
+     warn, = warns
+--- a/test/test_bytes.py
++++ b/test/test_bytes.py
+@@ -1434,7 +1434,9 @@
+ class ByteArrayTest(BaseBytesTest, unittest.TestCase):
+     type2test = bytearray
+ 
+-    _testlimitedcapi = import_helper.import_module('_testlimitedcapi')
++    @property
++    def _testlimitedcapi(self):
++        return import_helper.import_module('_testlimitedcapi')
+ 
+     def test_getitem_error(self):
+         b = bytearray(b'python')
+--- a/test/test_class.py
++++ b/test/test_class.py
+@@ -128,12 +128,19 @@
+     pass
+ """
+ 
+-d = {}
+-exec(statictests, globals(), d)
+-for method in testmeths:
+-    exec(method_template % method, globals(), d)
++import sys
++if '--linked-snippets' in sys.argv:
++    from test._linked_cases.class_methods import build
++    d = build(trackCall)
++    del build
++else:
++    d = {}
++    exec(statictests, globals(), d)
++    for method in testmeths:
++        exec(method_template % method, globals(), d)
++    del method
+ AllTests = type("AllTests", (object,), d)
+-del d, statictests, method, method_template
++del d, statictests, method_template
+ 
+ @support.thread_unsafe("callLst is shared between threads")
+ class ClassTests(unittest.TestCase):
+@@ -857,7 +864,10 @@
+                 pass
+ 
+ 
+-from _testinternalcapi import has_inline_values
++try:
++    from _testinternalcapi import has_inline_values
++except ImportError:
++    has_inline_values = None
+ 
+ Py_TPFLAGS_INLINE_VALUES = (1 << 2)
+ Py_TPFLAGS_MANAGED_DICT = (1 << 4)
+@@ -883,6 +893,7 @@
+     pass
+ 
+ 
++@unittest.skipIf(has_inline_values is None, "requires CPython internal object layout")
+ class TestInlineValues(unittest.TestCase):
+ 
+     def test_no_flags_for_slots_class(self):
+--- a/test/test_concurrent_futures/__init__.py
++++ b/test/test_concurrent_futures/__init__.py
+@@ -4,8 +4,9 @@
+ from test.support import threading_helper
+ 
+ 
+-# Adjust if we ever have a platform with processes but not threads.
+-threading_helper.requires_working_threading(module=True)
++# PyAOT has processes without shared-object threads. The suite's
++# selection file excludes methods that require starting such threads.
++support.verbose = 0
+ 
+ 
+ if support.check_sanitizer(address=True, memory=True):
+--- a/test/test_concurrent_futures/util.py
++++ b/test/test_concurrent_futures/util.py
+@@ -86,7 +86,8 @@
+ 
+ @support.skip_if_sanitizer("gh-129824: data races in InterpreterPool tests", thread=True)
+ class InterpreterPoolMixin(ExecutorMixin):
+-    executor_type = futures.InterpreterPoolExecutor
++    # Preserve discovery and IDs even when subinterpreters are unavailable.
++    executor_type = getattr(futures, "InterpreterPoolExecutor", None)
+ 
+     def create_event(self):
+         self.skipTest("InterpreterPoolExecutor doesn't support events")
+--- a/test/test_fcntl.py
++++ b/test/test_fcntl.py
+@@ -1,7 +1,10 @@
+ """Test program for the fcntl C module.
+ """
+ import errno
+-import multiprocessing
++try:
++    import multiprocessing
++except ImportError:
++    multiprocessing = None  # used only by the excluded spawn tests
+ import platform
+ import os
+ import struct
+--- a/test/test_importlib/util.py
++++ b/test/test_importlib/util.py
+@@ -15,8 +15,8 @@
+ import tempfile
+ import types
+ 
+-# gh-116303: Skip test module dependent tests if test modules are unavailable
+-import_helper.import_module("_testmultiphase")
++# Only the pure Python uncache helper is needed by the selected mock tests.
++# The importlib C extension tests are outside this suite.
+ 
+ 
+ BUILTINS = types.SimpleNamespace()
+--- a/test/test_ntpath.py
++++ b/test/test_ntpath.py
+@@ -56,9 +56,31 @@
+     return path
+ 
+ 
++def _pathcall(source):
++    # The upstream helper builds str and bytes examples as source. Unpack
++    # literal arguments and the two repeated path forms without eval.
++    import ast
++    node = ast.parse(source, mode='eval').body
++    assert isinstance(node.func, ast.Attribute) and node.func.value.id == 'ntpath'
++    def argument(n):
++        if isinstance(n, ast.Name):
++            return {'ALLOW_MISSING': ALLOW_MISSING, 'ALL_BUT_LAST': ALL_BUT_LAST}[n.id]
++        if isinstance(n, ast.Call):
++            if n.func.attr == 'abspath':
++                return ntpath.abspath(ast.literal_eval(n.args[0]))
++            assert n.func.attr == 'join' and len(n.args) == 1
++            repeat = n.args[0]
++            assert isinstance(repeat.op, ast.Mult)
++            return ast.literal_eval(n.func.value).join(
++                ast.literal_eval(repeat.left) * ast.literal_eval(repeat.right))
++        return ast.literal_eval(n)
++    return getattr(ntpath, node.func.attr)(*(argument(a) for a in node.args),
++        **{k.arg: argument(k.value) for k in node.keywords})
++
++
+ def tester(fn, wantResult):
+     fn = fn.replace("\\", "\\\\")
+-    gotResult = eval(fn)
++    gotResult = _pathcall(fn)
+     if wantResult != gotResult and _norm(wantResult) != _norm(gotResult):
+         raise support.TestFailed("%s should return: %s but returned: %s" \
+               %(str(fn), str(wantResult), str(gotResult)))
+@@ -74,7 +96,7 @@
+     fn = fn.encode('ascii', 'backslashreplace').decode('ascii')
+     with warnings.catch_warnings():
+         warnings.simplefilter("ignore", DeprecationWarning)
+-        gotResult = eval(fn)
++        gotResult = _pathcall(fn)
+     if _norm(wantResult) != _norm(gotResult):
+         raise support.TestFailed("%s should return: %s but returned: %s" \
+               %(str(fn), str(wantResult), repr(gotResult)))
+--- a/test/test_pathlib/__init__.py
++++ b/test/test_pathlib/__init__.py
+@@ -1,4 +1,7 @@
+ import os
++# This harness imports each module alone. Full package discovery imports
++# pathlib.types via the other test modules before checking path docstrings.
++import pathlib.types
+ from test.support import load_package_tests
+ 
+ def load_tests(*args):
+--- a/test/test_pickle.py
++++ b/test/test_pickle.py
+@@ -32,7 +32,8 @@
+ 
+ try:
+     import _pickle
+-    has_c_implementation = True
++    # The selected backend is the portable pickle implementation.
++    has_c_implementation = False
+ except ImportError:
+     has_c_implementation = False
+ 
+--- a/test/test_shutil.py
++++ b/test/test_shutil.py
+@@ -3484,7 +3484,8 @@
+                 raise OSError(errno.EBADF, "yo")
+ 
+         flag = []
+-        orig_syscall = eval(self.PATCHPOINT)
++        module, name = self.PATCHPOINT.split('.')
++        orig_syscall = getattr(sys.modules[module], name)
+         with unittest.mock.patch(self.PATCHPOINT, create=True,
+                                  side_effect=syscall):
+             with self.get_files() as (src, dst):
+--- a/test/test_webbrowser.py
++++ b/test/test_webbrowser.py
+@@ -16,8 +16,8 @@
+ from test.support import threading_helper
+ from unittest import mock
+ 
+-# The webbrowser module uses threading locks
+-threading_helper.requires_working_threading(module=True)
++# webbrowser uses RLock but starts no Python threads.
++from threading import RLock
+ 
+ URL = 'https://www.example.com'
+ CMD_NAME = 'test'
+--- a/test/test_with.py
++++ b/test/test_with.py
+@@ -10,7 +10,11 @@
+ import unittest
+ from collections import deque
+ from contextlib import _GeneratorContextManager, contextmanager, nullcontext
+-from _testinternalcapi import SelfInterruptingContextManager
++try:
++    from _testinternalcapi import SelfInterruptingContextManager
++except ImportError:
++    # Only InterruptDuringEnter needs this internal C fixture.
++    pass
+ 
+ 
+ def do_with(obj):

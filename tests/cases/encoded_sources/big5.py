@@ -1,0 +1,3 @@
+# coding: big5
+value = '¤¤¤å'
+print('big5', value)

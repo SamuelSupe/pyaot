@@ -1,0 +1,321 @@
+{
+  "format": 1,
+  "suite_sha256": "3adde905157b48392786056230931b674c0b3df3be35fe014e62d2c30c50fcc0",
+  "oracle": true,
+  "selected": [],
+  "version": "Python 3.15.3",
+  "oracle_sha256": "2a94e421f5084a58df940ae6084c03d49827714c3403d8db1f23119f583c19aa",
+  "passed": 22,
+  "total": 22,
+  "restricted": 0,
+  "results": {
+    "abstract_numbers": {
+      "case_sha256": "3803252b159ab6b12f6c78242b795681495da1ce906a14e0cb755454eb84a7e4",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_abstract_numbers 7 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "augassign": {
+      "case_sha256": "0737cbf203a479a7af642cd17e0592d56a68aa49f0b99905278aeb17bba33aea",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_augassign 8 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "baseexception": {
+      "case_sha256": "bebd3b043ee676601add6c2b25f535739ec4063c39ee66688ffa5326de2cd89f",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_baseexception 11 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "codeccallbacks": {
+      "case_sha256": "de30eae2c954e9140858e6d90148d225370d0060ae961b981e574ed9fa250a39",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_codeccallbacks 44 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "colorsys": {
+      "case_sha256": "2f380c29a47104c319b656cc2ac9977bfc61ff8ef168a73015c935503a492cc9",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_colorsys 8 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "dynamicclassattribute": {
+      "case_sha256": "0585dcff95e8f2c2a27dd56243eeda8fd1af2c015a2eb4f089590d321ca8500a",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_dynamicclassattribute 12 1 0\nSKIP test_dynamicclassattribute.PropertySubclassTests.test_slots_docstring_copy_exception __doc__ is already present, __slots__ will have no effect\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "errno": {
+      "case_sha256": "0df021b27ad57c41aa1a17fceb6f2f8f0eca2181a4950cf9bd843e5c136d611f",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_errno 3 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "exception_hierarchy": {
+      "case_sha256": "8a26cc4d9b3b5a7ce4e2cf5400f629f05ee7a351be79988012caa23232951205",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_exception_hierarchy 16 1 0\nSKIP test_exception_hierarchy.AttributesTest.test_errno_translation Windows-specific test\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "exception_variations": {
+      "case_sha256": "8a4fe80baa4c44c05f152d143c4eca39eb7ed58ff2cf38e48fc92a8b113fba05",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_exception_variations 30 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "fnmatch": {
+      "case_sha256": "c7f7615120921a3cda92b3d51dbcede1677a0bfd59b1c695e0caac8fb10b1a20",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_fnmatch 24 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "generator_stop": {
+      "case_sha256": "d9ba1cb0648778c9c89f45fb302907822a7186abe381cb4015d741888b8b654b",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_generator_stop 2 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "html": {
+      "case_sha256": "83e44f7abef5b8cc60d90ff255e1c9775ddbde93dfcbe34bd36a23be0365056c",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_html 2 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "int_literal": {
+      "case_sha256": "d00478f853936f08c6d1fe26eba28b8d53d01522bcdd081925a0060a07482744",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_int_literal 6 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "iterlen": {
+      "case_sha256": "022b1268331c0a751f0432afcbb5fed4ddf80294a9360cd9cfe772ca5e304872",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_iterlen 22 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "numeric_tower": {
+      "case_sha256": "aff9ee7d9db924ca9f5e1fccec992eb8839052bd849f5ad77ab02c3a19a8f9d5",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_numeric_tower 9 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "pow": {
+      "case_sha256": "eed1273a76225a6b7b50fae168578cd82c7d4a02c079e1a175d48c54e7e8922d",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_pow 7 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "secrets": {
+      "case_sha256": "fcac3a00ae4d0a0e831dd73d6aebb93656690c0a0adfb4840f0650f6e493317c",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_secrets 11 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "subclassinit": {
+      "case_sha256": "f15969054b6c6c44ce20613b6c969c75c1463aa91e25e0574e3da4d84c31b667",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_subclassinit 17 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "textwrap": {
+      "case_sha256": "5a06fbb33aa59bec0c3e215f83042c3cf05a143206e3697f74e9159a5d5c77fc",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_textwrap 68 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "typechecks": {
+      "case_sha256": "ea720652c7789ae2c73c769dca16347a262797444ddba1cdbe8cde0589c668e8",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_typechecks 6 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "xml": {
+      "case_sha256": "80bf505d6833f7d6302ac7c6ff4c08a869cc62591f0fc9ad8fb12ff8c9ce0657",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_xml 2 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "xml_dom_minicompat": {
+      "case_sha256": "2f1c678383f353a713b410f8fbdda5722cc0c6097a5addd358120036cfb76a71",
+      "source_sha256": "ffbfdd84a6781e4201774c2271fa1014efbe849af71ff1dd5a26b72a174d44eb",
+      "input": "run.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "test_xml_dom_minicompat 11 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    }
+  }
+}

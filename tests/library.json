@@ -1,0 +1,1532 @@
+{
+  "base": "cases",
+  "cases": [
+    {
+      "id": "arithmetic",
+      "input": "lib_arithmetic.py"
+    },
+    {
+      "id": "stats",
+      "input": "lib_stats.py"
+    },
+    {
+      "id": "dates",
+      "input": "lib_dates.py"
+    },
+    {
+      "id": "config",
+      "input": "lib_config.py"
+    },
+    {
+      "id": "cli",
+      "input": "lib_cli.py"
+    },
+    {
+      "id": "subcommands",
+      "input": "lib_subcommands.py"
+    },
+    {
+      "id": "display",
+      "input": "lib_display.py"
+    },
+    {
+      "id": "strings",
+      "input": "lib_strings.py"
+    },
+    {
+      "id": "algorithms",
+      "input": "lib_algorithms.py"
+    },
+    {
+      "id": "netaddr",
+      "input": "lib_netaddr.py"
+    },
+    {
+      "id": "contexts",
+      "input": "lib_contexts.py"
+    },
+    {
+      "id": "abc",
+      "input": "lib_abc.py"
+    },
+    {
+      "id": "formats",
+      "input": "lib_formats.py"
+    },
+    {
+      "id": "calendar",
+      "input": "lib_calendar.py"
+    },
+    {
+      "id": "dateparse",
+      "input": "lib_dateparse.py"
+    },
+    {
+      "id": "differential",
+      "input": "lib_differential.py"
+    },
+    {
+      "id": "packet",
+      "input": "lib_packet.py"
+    },
+    {
+      "id": "url",
+      "input": "lib_url.py"
+    },
+    {
+      "id": "digests",
+      "input": "lib_digests.py"
+    },
+    {
+      "id": "uuids",
+      "input": "lib_uuids.py"
+    },
+    {
+      "id": "frame_warning",
+      "input": "lib_frame_warning.py"
+    },
+    {
+      "id": "tuple_slots",
+      "input": "lib_tuple_slots.py"
+    },
+    {
+      "id": "radix",
+      "input": "lib_radix.py"
+    },
+    {
+      "id": "quoted",
+      "input": "lib_quoted.py"
+    },
+    {
+      "id": "csv_rows",
+      "input": "lib_csv_rows.py"
+    },
+    {
+      "id": "csv_dialect",
+      "input": "lib_csv_dialect.py"
+    },
+    {
+      "id": "compression",
+      "input": "lib_compression.py"
+    },
+    {
+      "id": "streams",
+      "input": "lib_streams.py"
+    },
+    {
+      "id": "incremental",
+      "input": "lib_incremental.py"
+    },
+    {
+      "id": "gzip_data",
+      "input": "lib_gzip_data.py"
+    },
+    {
+      "id": "io_layers",
+      "input": "lib_io_layers.py"
+    },
+    {
+      "id": "descriptors",
+      "input": "lib_descriptors.py"
+    },
+    {
+      "id": "directory",
+      "input": "lib_directory.py"
+    },
+    {
+      "id": "temporary",
+      "input": "lib_temporary.py"
+    },
+    {
+      "id": "binary_regex",
+      "input": "lib_binary_regex.py"
+    },
+    {
+      "id": "empty_regex",
+      "input": "lib_empty_regex.py"
+    },
+    {
+      "id": "wildcards",
+      "input": "lib_wildcards.py"
+    },
+    {
+      "id": "brace_fields",
+      "input": "lib_brace_fields.py"
+    },
+    {
+      "id": "archive_zip",
+      "input": "lib_archive_zip.py"
+    },
+    {
+      "id": "archive_tar",
+      "input": "lib_archive_tar.py"
+    },
+    {
+      "id": "abc_mixins",
+      "input": "lib_abc_mixins.py"
+    },
+    {
+      "id": "singlebyte",
+      "input": "lib_singlebyte.py"
+    },
+    {
+      "id": "eastasian",
+      "input": "lib_eastasian.py"
+    },
+    {
+      "id": "encoded_files",
+      "input": "lib_encoded_files.py"
+    },
+    {
+      "id": "resources",
+      "input": "lib_resources.py",
+      "include": [
+        "assets_pack.formats",
+        "assets_pack.formats.csv",
+        "assets_pack.reader"
+      ],
+      "resources": [
+        "assets_pack/locale/zh.txt",
+        "assets_pack/locale/en.txt",
+        "assets_pack/map.json"
+      ]
+    },
+    {
+      "id": "path_objects",
+      "input": "lib_path_objects.py"
+    },
+    {
+      "id": "path_ops",
+      "input": "lib_path_ops.py"
+    },
+    {
+      "id": "operator_methods",
+      "input": "lib_operator_methods.py"
+    },
+    {
+      "id": "local_url",
+      "input": "lib_local_url.py"
+    },
+    {
+      "id": "tracebacks",
+      "input": "lib_tracebacks.py"
+    },
+    {
+      "id": "log_stream",
+      "input": "lib_log_stream.py"
+    },
+    {
+      "id": "log_file",
+      "input": "lib_log_file.py"
+    },
+    {
+      "id": "process_basic",
+      "input": "lib_process_basic.py"
+    },
+    {
+      "id": "process_pipes",
+      "input": "lib_process_pipes.py"
+    },
+    {
+      "id": "process_time",
+      "input": "lib_process_time.py"
+    },
+    {
+      "id": "polling",
+      "input": "lib_polling.py"
+    },
+    {
+      "id": "literal",
+      "input": "lib_literal.py"
+    },
+    {
+      "id": "socket_pair",
+      "input": "lib_socket_pair.py"
+    },
+    {
+      "id": "socket_tcp",
+      "input": "lib_socket_tcp.py"
+    },
+    {
+      "id": "socket_udp",
+      "input": "lib_socket_udp.py"
+    },
+    {
+      "id": "socket_names",
+      "input": "lib_socket_names.py"
+    },
+    {
+      "id": "async_timeout",
+      "input": "lib_async_timeout.py"
+    },
+    {
+      "id": "async_context",
+      "input": "lib_async_context.py"
+    },
+    {
+      "id": "async_barrier",
+      "input": "lib_async_barrier.py"
+    },
+    {
+      "id": "async_order",
+      "input": "lib_async_order.py"
+    },
+    {
+      "id": "async_comprehension",
+      "input": "lib_async_comprehension.py"
+    },
+    {
+      "id": "async_pair",
+      "input": "lib_async_pair.py"
+    },
+    {
+      "id": "async_stream",
+      "input": "lib_async_stream.py"
+    },
+    {
+      "id": "async_local",
+      "input": "lib_async_local.py"
+    },
+    {
+      "id": "async_buffer",
+      "input": "lib_async_buffer.py"
+    },
+    {
+      "id": "unit_checks",
+      "input": "lib_unit_checks.py"
+    },
+    {
+      "id": "mock_call",
+      "input": "lib_mock_call.py"
+    },
+    {
+      "id": "mock_spec",
+      "input": "lib_mock_spec.py"
+    },
+    {
+      "id": "unit_async",
+      "input": "lib_unit_async.py"
+    },
+    {
+      "id": "method_call",
+      "input": "lib_method_call.py"
+    },
+    {
+      "id": "mock_async",
+      "input": "lib_mock_async.py"
+    },
+    {
+      "id": "rng_replay",
+      "input": "lib_rng_replay.py"
+    },
+    {
+      "id": "distribution",
+      "input": "lib_distribution.py"
+    },
+    {
+      "id": "json_extended",
+      "input": "lib_json_extended.py"
+    },
+    {
+      "id": "json_binary",
+      "input": "lib_json_binary.py"
+    },
+    {
+      "id": "json_boundary",
+      "input": "lib_json_boundary.py"
+    },
+    {
+      "id": "type_unions",
+      "input": "lib_type_unions.py"
+    },
+    {
+      "id": "type_hints",
+      "input": "lib_type_hints.py"
+    },
+    {
+      "id": "type_apply",
+      "input": "lib_type_apply.py"
+    },
+    {
+      "id": "type_protocol",
+      "input": "lib_type_protocol.py"
+    },
+    {
+      "id": "type_aliases",
+      "input": "lib_type_aliases.py"
+    },
+    {
+      "id": "pickle_plain",
+      "input": "lib_pickle_plain.py"
+    },
+    {
+      "id": "pickle_class",
+      "input": "lib_pickle_class.py"
+    },
+    {
+      "id": "pickle_protocol",
+      "input": "lib_pickle_protocol.py"
+    },
+    {
+      "id": "logging_rotate",
+      "input": "lib_logging_rotate.py"
+    },
+    {
+      "id": "codec_escape",
+      "input": "lib_codec_escape.py"
+    },
+    {
+      "id": "log_dict",
+      "input": "lib_log_dict.py"
+    },
+    {
+      "id": "surrogate_text",
+      "input": "lib_surrogate_text.py"
+    },
+    {
+      "id": "surrogate_codecs",
+      "input": "lib_surrogate_codecs.py"
+    },
+    {
+      "id": "surrogate_path",
+      "input": "lib_surrogate_path.py"
+    },
+    {
+      "id": "surrogate_json",
+      "input": "lib_surrogate_json.py"
+    },
+    {
+      "id": "email_message",
+      "input": "lib_email_message.py"
+    },
+    {
+      "id": "email_mime",
+      "input": "lib_email_mime.py"
+    },
+    {
+      "id": "http_server",
+      "input": "lib_http_server.py"
+    },
+    {
+      "id": "http_response",
+      "input": "lib_http_response.py"
+    },
+    {
+      "id": "http_cookies",
+      "input": "lib_http_cookies.py"
+    },
+    {
+      "id": "html_parser",
+      "input": "lib_html_parser.py"
+    },
+    {
+      "id": "surrogate_io",
+      "input": "lib_surrogate_io.py"
+    },
+    {
+      "id": "log_ini",
+      "input": "lib_log_ini.py"
+    },
+    {
+      "id": "xml_etree",
+      "input": "lib_xml_etree.py"
+    },
+    {
+      "id": "xml_pull",
+      "input": "lib_xml_pull.py"
+    },
+    {
+      "id": "xml_dtd",
+      "input": "lib_xml_dtd.py"
+    },
+    {
+      "id": "xml_dom",
+      "input": "lib_xml_dom.py"
+    },
+    {
+      "id": "xml_sax",
+      "input": "lib_xml_sax.py"
+    },
+    {
+      "id": "plist_roundtrip",
+      "input": "lib_plist_roundtrip.py"
+    },
+    {
+      "id": "xml_rpc",
+      "input": "lib_xml_rpc.py"
+    },
+    {
+      "id": "sql_basic",
+      "input": "lib_sql_basic.py"
+    },
+    {
+      "id": "sql_transaction",
+      "input": "lib_sql_transaction.py"
+    },
+    {
+      "id": "sql_types",
+      "input": "lib_sql_types.py"
+    },
+    {
+      "id": "sql_errors",
+      "input": "lib_sql_errors.py"
+    },
+    {
+      "id": "sql_dump",
+      "input": "lib_sql_dump.py"
+    },
+    {
+      "id": "sql_blob",
+      "input": "lib_sql_blob.py"
+    },
+    {
+      "id": "sql_backup",
+      "input": "lib_sql_backup.py"
+    },
+    {
+      "id": "sql_functions",
+      "input": "lib_sql_functions.py"
+    },
+    {
+      "id": "sql_aggregate",
+      "input": "lib_sql_aggregate.py"
+    },
+    {
+      "id": "sql_hooks",
+      "input": "lib_sql_hooks.py"
+    },
+    {
+      "id": "sql_cached",
+      "input": "lib_sql_cached.py"
+    },
+    {
+      "id": "async_loops",
+      "input": "lib_async_loops.py"
+    },
+    {
+      "id": "async_runner",
+      "input": "lib_async_runner.py"
+    },
+    {
+      "id": "async_gather",
+      "input": "lib_async_gather.py"
+    },
+    {
+      "id": "async_shutdown",
+      "input": "lib_async_shutdown.py"
+    },
+    {
+      "id": "async_boundaries",
+      "input": "lib_async_boundaries.py"
+    },
+    {
+      "id": "async_process",
+      "input": "lib_async_process.py"
+    },
+    {
+      "id": "async_kill",
+      "input": "lib_async_kill.py"
+    },
+    {
+      "id": "async_fd",
+      "input": "lib_async_fd.py"
+    },
+    {
+      "id": "async_selfcancel",
+      "input": "lib_async_selfcancel.py"
+    },
+    {
+      "id": "codec_handlers",
+      "input": "lib_codec_handlers.py"
+    },
+    {
+      "id": "codec_search",
+      "input": "lib_codec_search.py"
+    },
+    {
+      "id": "codec_bad_recovery",
+      "input": "lib_codec_bad_recovery.py"
+    },
+    {
+      "id": "codec_files",
+      "input": "lib_codec_files.py"
+    },
+    {
+      "id": "cmath_vectors",
+      "input": "lib_cmath_vectors.py",
+      "resources": [
+        "cmath_testcases.txt"
+      ]
+    },
+    {
+      "id": "cmath_protocol",
+      "input": "lib_cmath_protocol.py"
+    },
+    {
+      "id": "codec_utf7",
+      "input": "lib_codec_utf7.py"
+    },
+    {
+      "id": "codec_variable",
+      "input": "lib_codec_variable.py"
+    },
+    {
+      "id": "source_lines",
+      "input": "lib_source_lines.py"
+    },
+    {
+      "id": "tokens",
+      "input": "lib_tokens.py"
+    },
+    {
+      "id": "ast_nodes",
+      "input": "lib_ast_nodes.py"
+    },
+    {
+      "id": "ast_control",
+      "input": "lib_ast_control.py"
+    },
+    {
+      "id": "ast_literals",
+      "input": "lib_ast_literals.py"
+    },
+    {
+      "id": "ast_effects",
+      "input": "lib_ast_effects.py"
+    },
+    {
+      "id": "resources_linux",
+      "input": "lib_resources_linux.py"
+    },
+    {
+      "id": "doctest_data",
+      "input": "lib_doctest_data.py"
+    },
+    {
+      "id": "pack_stream",
+      "input": "lib_pack_stream.py"
+    },
+    {
+      "id": "pack_filters",
+      "input": "lib_pack_filters.py"
+    },
+    {
+      "id": "pack_files",
+      "input": "lib_pack_files.py"
+    },
+    {
+      "id": "pack_archive",
+      "input": "lib_pack_archive.py"
+    },
+    {
+      "id": "pack_zstd",
+      "input": "lib_pack_zstd.py"
+    },
+    {
+      "id": "pack_buffers",
+      "input": "lib_pack_buffers.py"
+    },
+    {
+      "id": "pack_faults",
+      "input": "lib_pack_faults.py"
+    },
+    {
+      "id": "reflection_closure",
+      "input": "lib_reflection_closure.py"
+    },
+    {
+      "id": "reflection_frame",
+      "input": "lib_reflection_frame.py"
+    },
+    {
+      "id": "reflection_trace",
+      "input": "lib_reflection_trace.py"
+    },
+    {
+      "id": "reflection_generator",
+      "input": "lib_reflection_generator.py"
+    },
+    {
+      "id": "reflection_source",
+      "input": "lib_reflection_source.py"
+    },
+    {
+      "id": "reflection_members",
+      "input": "lib_reflection_members.py"
+    },
+    {
+      "id": "domainlabels",
+      "input": "lib_domainlabels.py"
+    },
+    {
+      "id": "domaincodec",
+      "input": "lib_domaincodec.py"
+    },
+    {
+      "id": "ucdlegacy",
+      "input": "lib_ucdlegacy.py"
+    },
+    {
+      "id": "deepcall",
+      "input": "lib_deepcall.py"
+    },
+    {
+      "id": "dispatchtype",
+      "input": "lib_dispatchtype.py"
+    },
+    {
+      "id": "partialstate",
+      "input": "lib_partialstate.py"
+    },
+    {
+      "id": "builtininfo",
+      "input": "lib_builtininfo.py"
+    },
+    {
+      "id": "textidentity",
+      "input": "lib_textidentity.py"
+    },
+    {
+      "id": "bufferpickle",
+      "input": "lib_bufferpickle.py"
+    },
+    {
+      "id": "groupdisplay",
+      "input": "lib_groupdisplay.py"
+    },
+    {
+      "id": "patternattr",
+      "input": "lib_patternattr.py"
+    },
+    {
+      "id": "lazywild",
+      "input": "lib_lazywild.py"
+    },
+    {
+      "id": "protocolmatch",
+      "input": "lib_protocolmatch.py"
+    },
+    {
+      "id": "teeshared",
+      "input": "lib_teeshared.py"
+    },
+    {
+      "id": "tools_eager",
+      "input": "lib_tools_eager.py"
+    },
+    {
+      "id": "cursor_reentry",
+      "input": "lib_cursor_reentry.py"
+    },
+    {
+      "id": "poolcursors",
+      "input": "lib_poolcursors.py"
+    },
+    {
+      "id": "throwargs",
+      "input": "lib_throwargs.py"
+    },
+    {
+      "id": "awaitprotocol",
+      "input": "lib_awaitprotocol.py"
+    },
+    {
+      "id": "asyncbusy",
+      "input": "lib_asyncbusy.py"
+    },
+    {
+      "id": "lineevents",
+      "input": "lib_lineevents.py"
+    },
+    {
+      "id": "tracequit",
+      "input": "lib_tracequit.py"
+    },
+    {
+      "id": "tracegenerators",
+      "input": "lib_tracegenerators.py"
+    },
+    {
+      "id": "profileevents",
+      "input": "lib_profileevents.py"
+    },
+    {
+      "id": "branchsites",
+      "input": "lib_branchsites.py"
+    },
+    {
+      "id": "contextreset",
+      "input": "lib_contextreset.py"
+    },
+    {
+      "id": "liveviews",
+      "input": "lib_liveviews.py"
+    },
+    {
+      "id": "dictowner",
+      "input": "lib_dictowner.py"
+    },
+    {
+      "id": "dictatomic",
+      "input": "lib_dictatomic.py"
+    },
+    {
+      "id": "floatbounds",
+      "input": "lib_floatbounds.py"
+    },
+    {
+      "id": "gcwatch",
+      "input": "lib_gcwatch.py"
+    },
+    {
+      "id": "asyncframes",
+      "input": "lib_asyncframes.py"
+    },
+    {
+      "id": "marshaldata",
+      "input": "lib_marshaldata.py"
+    },
+    {
+      "id": "marshalgraphs",
+      "input": "lib_marshalgraphs.py"
+    },
+    {
+      "id": "zonesdst",
+      "input": "lib_zonesdst.py"
+    },
+    {
+      "id": "zonesfile",
+      "input": "lib_zonesfile.py"
+    },
+    {
+      "id": "weakclasses",
+      "input": "lib_weakclasses.py"
+    },
+    {
+      "id": "nspaces",
+      "input": "lib_nspaces.py"
+    },
+    {
+      "id": "methodtypes",
+      "input": "lib_methodtypes.py"
+    },
+    {
+      "id": "typeexpressions",
+      "input": "lib_typeexpressions.py"
+    },
+    {
+      "id": "localecases",
+      "input": "lib_localecases.py"
+    },
+    {
+      "id": "envsync",
+      "input": "lib_envsync.py"
+    },
+    {
+      "id": "bufferlife",
+      "input": "lib_bufferlife.py"
+    },
+    {
+      "id": "recordviews",
+      "input": "lib_recordviews.py"
+    },
+    {
+      "id": "radixerrors",
+      "input": "lib_radixerrors.py"
+    },
+    {
+      "id": "enuminspect",
+      "input": "lib_enuminspect.py"
+    },
+    {
+      "id": "encoded_shift",
+      "input": "lib_encoded_shift.py"
+    },
+    {
+      "id": "encoded_stream",
+      "input": "lib_encoded_stream.py"
+    },
+    {
+      "id": "encoded_error",
+      "input": "lib_encoded_error.py"
+    },
+    {
+      "id": "source_legacy",
+      "input": "lib_source_legacy.py"
+    },
+    {
+      "id": "array_binary",
+      "input": "lib_array_binary.py"
+    },
+    {
+      "id": "io_restore",
+      "input": "lib_io_restore.py"
+    },
+    {
+      "id": "json_errors",
+      "input": "lib_json_errors.py"
+    },
+    {
+      "id": "data_signatures",
+      "input": "lib_data_signatures.py"
+    },
+    {
+      "id": "repr_cycles",
+      "input": "lib_repr_cycles.py"
+    },
+    {
+      "id": "sre_engine",
+      "input": "lib_sre_engine.py"
+    },
+    {
+      "id": "sre_templates",
+      "input": "lib_sre_templates.py"
+    },
+    {
+      "id": "builtin_scopes",
+      "input": "lib_builtin_scopes.py"
+    },
+    {
+      "id": "dbm_data",
+      "input": "lib_dbm_data.py"
+    },
+    {
+      "id": "static_binding",
+      "input": "lib_static_binding.py"
+    },
+    {
+      "id": "collection_state",
+      "input": "lib_collection_state.py"
+    },
+    {
+      "id": "type_header",
+      "input": "lib_type_header.py"
+    },
+    {
+      "id": "annotation_formats",
+      "input": "lib_annotation_formats.py"
+    },
+    {
+      "id": "generic_serialize",
+      "input": "lib_generic_serialize.py"
+    },
+    {
+      "id": "typing_meta",
+      "input": "lib_typing_meta.py"
+    },
+    {
+      "id": "order_pickle",
+      "input": "lib_order_pickle.py"
+    },
+    {
+      "id": "token_details",
+      "input": "lib_token_details.py"
+    },
+    {
+      "id": "future_callbacks",
+      "input": "lib_future_callbacks.py"
+    },
+    {
+      "id": "file_groups",
+      "input": "lib_file_groups.py"
+    },
+    {
+      "id": "ssl_context",
+      "input": "lib_ssl_context.py",
+      "text_fixtures": [
+        "certdata/pycacert.pem",
+        "certdata/keycert3.pem"
+      ]
+    },
+    {
+      "id": "ssl_bio",
+      "input": "lib_ssl_bio.py",
+      "text_fixtures": [
+        "certdata/pycacert.pem",
+        "certdata/keycert3.pem"
+      ]
+    },
+    {
+      "id": "ssl_socket",
+      "input": "lib_ssl_socket.py",
+      "text_fixtures": [
+        "certdata/pycacert.pem",
+        "certdata/keycert3.pem"
+      ]
+    },
+    {
+      "id": "ssl_async",
+      "input": "lib_ssl_async.py",
+      "text_fixtures": [
+        "certdata/pycacert.pem",
+        "certdata/keycert3.pem"
+      ]
+    },
+    {
+      "id": "mutable_metaclass",
+      "input": "lib_mutable_metaclass.py"
+    },
+    {
+      "id": "module_class",
+      "input": "lib_module_class.py"
+    },
+    {
+      "id": "import_finders",
+      "input": "lib_import_finders.py"
+    },
+    {
+      "id": "loader_clone",
+      "input": "lib_loader_clone.py"
+    },
+    {
+      "id": "numbers_dunder",
+      "input": "lib_numbers_dunder.py"
+    },
+    {
+      "id": "stat_normal",
+      "input": "lib_stat_normal.py"
+    },
+    {
+      "id": "os_fifo",
+      "input": "lib_os_fifo.py"
+    },
+    {
+      "id": "debug_hooks",
+      "input": "lib_debug_hooks.py"
+    },
+    {
+      "id": "ssl_post_auth",
+      "input": "lib_ssl_post_auth.py",
+      "text_fixtures": [
+        "certdata/pycacert.pem",
+        "certdata/keycert3.pem",
+        "certdata/keycert4.pem"
+      ]
+    },
+    {
+      "id": "gc_graph",
+      "input": "lib_gc_graph.py"
+    },
+    {
+      "id": "allocation_hooks",
+      "input": "lib_allocation_hooks.py"
+    },
+    {
+      "id": "gc_generations",
+      "input": "lib_gc_generations.py"
+    },
+    {
+      "id": "future_comparison",
+      "input": "lib_future_comparison.py"
+    },
+    {
+      "id": "interpolation_spelling",
+      "input": "lib_interpolation_spelling.py"
+    },
+    {
+      "id": "ssl_session",
+      "input": "lib_ssl_session.py",
+      "text_fixtures": [
+        "certdata/keycert3.pem",
+        "certdata/pycacert.pem"
+      ]
+    },
+    {
+      "id": "ssl_sni",
+      "input": "lib_ssl_sni.py",
+      "text_fixtures": [
+        "certdata/keycert3.pem",
+        "certdata/keycert4.pem",
+        "certdata/pycacert.pem"
+      ]
+    },
+    {
+      "id": "docstrings",
+      "input": "lib_docstrings.py"
+    },
+    {
+      "id": "terminal",
+      "input": "lib_terminal.py"
+    },
+    {
+      "id": "run_linked",
+      "input": "lib_run_linked.py",
+      "text_fixtures": [
+        "runpkg/standalone.py"
+      ]
+    },
+    {
+      "id": "deflate_trailer",
+      "input": "lib_deflate_trailer.py"
+    },
+    {
+      "id": "file_controls",
+      "input": "lib_file_controls.py"
+    },
+    {
+      "id": "file_transfer",
+      "input": "lib_file_transfer.py"
+    },
+    {
+      "id": "file_metadata",
+      "input": "lib_file_metadata.py"
+    },
+    {
+      "id": "vectored_io",
+      "input": "lib_vectored_io.py"
+    },
+    {
+      "id": "event_clocks",
+      "input": "lib_event_clocks.py"
+    },
+    {
+      "id": "walk_statx",
+      "input": "lib_walk_statx.py"
+    },
+    {
+      "id": "sql_callback_errors",
+      "input": "lib_sql_callback_errors.py"
+    },
+    {
+      "id": "sql_reinit",
+      "input": "lib_sql_reinit.py"
+    },
+    {
+      "id": "wait_child",
+      "input": "lib_wait_child.py"
+    },
+    {
+      "id": "posix_spawn",
+      "input": "lib_posix_spawn.py"
+    },
+    {
+      "id": "exec_variants",
+      "input": "lib_exec_variants.py",
+      "runs": [
+        {
+          "args": [
+            "path"
+          ],
+          "status": 7
+        },
+        {
+          "args": [
+            "fd"
+          ],
+          "status": 7
+        },
+        {
+          "args": [
+            "inherit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legacy_spawn",
+      "input": "lib_legacy_spawn.py"
+    },
+    {
+      "id": "reflect_slots",
+      "input": "lib_reflect_slots.py"
+    },
+    {
+      "id": "signals",
+      "input": "lib_signals.py"
+    },
+    {
+      "id": "signal_wait",
+      "input": "lib_signal_wait.py"
+    },
+    {
+      "id": "signal_timer",
+      "input": "lib_signal_timer.py"
+    },
+    {
+      "id": "async_signals",
+      "input": "lib_async_signals.py"
+    },
+    {
+      "id": "signal_child",
+      "input": "lib_signal_child.py"
+    },
+    {
+      "id": "fault_dump",
+      "input": "lib_fault_dump.py"
+    },
+    {
+      "id": "heap_traces",
+      "input": "lib_heap_traces.py"
+    },
+    {
+      "id": "symbols",
+      "input": "lib_symbols.py"
+    },
+    {
+      "id": "native_signatures",
+      "input": "lib_native_signatures.py"
+    },
+    {
+      "id": "call_expansion",
+      "input": "lib_call_expansion.py"
+    },
+    {
+      "id": "frame_chain",
+      "input": "lib_frame_chain.py"
+    },
+    {
+      "id": "syntax_metadata",
+      "input": "lib_syntax_metadata.py"
+    },
+    {
+      "id": "reload",
+      "input": "lib_reload.py"
+    },
+    {
+      "id": "method_binding",
+      "input": "lib_method_binding.py"
+    },
+    {
+      "id": "asyncgen_hooks",
+      "input": "lib_asyncgen_hooks.py"
+    },
+    {
+      "id": "spawn_errors",
+      "input": "lib_spawn_errors.py"
+    },
+    {
+      "id": "async_dns",
+      "input": "lib_async_dns.py"
+    },
+    {
+      "id": "gc_temporary",
+      "input": "lib_gc_temporary.py"
+    },
+    {
+      "id": "async_udp",
+      "input": "lib_async_udp.py"
+    },
+    {
+      "id": "async_sendfile",
+      "input": "lib_async_sendfile.py",
+      "text_fixtures": [
+        "certdata/pycacert.pem",
+        "certdata/keycert3.pem"
+      ]
+    },
+    {
+      "id": "epoll",
+      "input": "lib_epoll.py"
+    },
+    {
+      "id": "int_wire",
+      "input": "lib_int_wire.py"
+    },
+    {
+      "id": "buffer_reentry",
+      "input": "lib_buffer_reentry.py"
+    },
+    {
+      "id": "trace_links",
+      "input": "lib_trace_links.py"
+    },
+    {
+      "id": "annotation_receivers",
+      "input": "lib_annotation_receivers.py"
+    },
+    {
+      "id": "socket_messages",
+      "input": "lib_socket_messages.py"
+    },
+    {
+      "id": "socket_datagrams",
+      "input": "lib_socket_datagrams.py"
+    },
+    {
+      "id": "exception_exit",
+      "input": "lib_exception_exit.py",
+      "runs": [
+        {
+          "args": [
+            "normal"
+          ],
+          "status": 1
+        },
+        {
+          "args": [
+            "exit"
+          ],
+          "status": 9
+        },
+        {
+          "args": [
+            "silence"
+          ],
+          "status": 1
+        },
+        {
+          "args": [
+            "warn"
+          ],
+          "status": 1
+        }
+      ]
+    },
+    {
+      "id": "atexit_protocol",
+      "input": "lib_atexit_protocol.py"
+    },
+    {
+      "id": "display_protocol",
+      "input": "lib_display_protocol.py"
+    },
+    {
+      "id": "socket_exports",
+      "input": "lib_socket_exports.py"
+    },
+    {
+      "id": "socket_services",
+      "input": "lib_socket_services.py"
+    },
+    {
+      "id": "slot_invalidation",
+      "input": "lib_slot_invalidation.py"
+    },
+    {
+      "id": "lazy_loader",
+      "input": "lib_lazy_loader.py"
+    },
+    {
+      "id": "file_loader",
+      "input": "lib_file_loader.py",
+      "include": [
+        "refreshable.renew"
+      ]
+    },
+    {
+      "id": "pkg_metadata",
+      "input": "lib_pkg_metadata.py",
+      "distributions": [
+        "PyAOT-Fixture"
+      ],
+      "entry_points": [
+        "pyaot.demo=title"
+      ],
+      "collect_data": [
+        "assets_pack"
+      ]
+    },
+    {
+      "id": "pty_spawn",
+      "input": "lib_pty_spawn.py"
+    },
+    {
+      "id": "source_tools",
+      "input": "lib_source_tools.py"
+    },
+    {
+      "id": "mapped_io",
+      "input": "lib_mapped_io.py"
+    },
+    {
+      "id": "exception_finalizer",
+      "input": "lib_exception_finalizer.py"
+    },
+    {
+      "id": "fork_callbacks",
+      "input": "lib_fork_callbacks.py"
+    },
+    {
+      "id": "path_hook",
+      "input": "lib_path_hook.py"
+    },
+    {
+      "id": "zip_reader",
+      "input": "lib_zip_reader.py"
+    },
+    {
+      "id": "mp_pipe",
+      "input": "lib_mp_pipe.py"
+    },
+    {
+      "id": "mp_synchronization",
+      "input": "lib_mp_synchronization.py"
+    },
+    {
+      "id": "mp_queue",
+      "input": "lib_mp_queue.py"
+    },
+    {
+      "id": "mp_values",
+      "input": "lib_mp_values.py"
+    },
+    {
+      "id": "mp_shared_memory",
+      "input": "lib_mp_shared_memory.py"
+    },
+    {
+      "id": "mp_pool",
+      "input": "lib_mp_pool.py"
+    },
+    {
+      "id": "mp_manager",
+      "input": "lib_mp_manager.py"
+    },
+    {
+      "id": "mp_executor",
+      "input": "lib_mp_executor.py"
+    },
+    {
+      "id": "mp_spawn",
+      "input": "lib_mp_spawn.py"
+    },
+    {
+      "id": "mp_spawn_pool",
+      "input": "lib_mp_spawn_pool.py"
+    },
+    {
+      "id": "mp_spawn_manager",
+      "input": "lib_mp_spawn_manager.py"
+    },
+    {
+      "id": "mp_manager_rpc",
+      "input": "lib_mp_manager_rpc.py"
+    },
+    {
+      "id": "mp_forkserver",
+      "input": "lib_mp_forkserver.py"
+    },
+    {
+      "id": "mp_forkserver_pool",
+      "input": "lib_mp_forkserver_pool.py"
+    },
+    {
+      "id": "mp_default",
+      "input": "lib_mp_default.py"
+    },
+    {
+      "id": "mp_descriptor_transfer",
+      "input": "lib_mp_descriptor_transfer.py"
+    },
+    {
+      "id": "mp_manager_nested",
+      "input": "lib_mp_manager_nested.py"
+    },
+    {
+      "id": "slot_formatting",
+      "input": "lib_slot_formatting.py"
+    },
+    {
+      "id": "sysconfig_paths",
+      "input": "lib_sysconfig_paths.py"
+    },
+    {
+      "id": "with_protocol",
+      "input": "lib_with_protocol.py"
+    },
+    {
+      "id": "imp_controls",
+      "input": "lib_imp_controls.py"
+    },
+    {
+      "id": "hash_streams",
+      "input": "lib_hash_streams.py"
+    },
+    {
+      "id": "preexec",
+      "input": "lib_preexec.py"
+    },
+    {
+      "id": "async_child_watch",
+      "input": "lib_async_child_watch.py"
+    },
+    {
+      "id": "site_paths",
+      "input": "lib_site_paths.py"
+    },
+    {
+      "id": "syslog",
+      "input": "lib_syslog.py"
+    },
+    {
+      "id": "process_environment",
+      "input": "lib_process_environment.py"
+    },
+    {
+      "id": "digest_options",
+      "input": "lib_digest_options.py"
+    },
+    {
+      "id": "digest_provider",
+      "input": "lib_digest_provider.py"
+    },
+    {
+      "id": "monitoring",
+      "input": "lib_monitoring.py"
+    },
+    {
+      "id": "profile_stats",
+      "input": "lib_profile_stats.py"
+    },
+    {
+      "id": "trace_functions",
+      "input": "lib_trace_functions.py"
+    },
+    {
+      "id": "debugger_step",
+      "input": "lib_debugger_step.py"
+    },
+    {
+      "id": "module_annotations",
+      "input": "lib_module_annotations.py"
+    },
+    {
+      "id": "spawn_reentry",
+      "input": "lib_spawn_reentry.py"
+    },
+    {
+      "id": "queue_states",
+      "input": "lib_queue_states.py"
+    },
+    {
+      "id": "mp_pickle_recovery",
+      "input": "lib_mp_pickle_recovery.py"
+    },
+    {
+      "id": "annotation_hooks",
+      "input": "lib_annotation_hooks.py"
+    },
+    {
+      "id": "reverse_descriptors",
+      "input": "lib_reverse_descriptors.py"
+    },
+    {
+      "id": "interrupt_io",
+      "input": "lib_interrupt_io.py"
+    },
+    {
+      "id": "descriptor_binding",
+      "input": "lib_descriptor_binding.py"
+    },
+    {
+      "id": "allocation_limits",
+      "input": "lib_allocation_limits.py"
+    },
+    {
+      "id": "mp_timeout_defaults",
+      "input": "lib_mp_timeout_defaults.py"
+    },
+    {
+      "id": "signal_generator",
+      "input": "lib_signal_generator.py"
+    },
+    {
+      "id": "signal_origins",
+      "input": "lib_signal_origins.py"
+    },
+    {
+      "id": "threading",
+      "input": "lib_threading.py"
+    }
+  ]
+}

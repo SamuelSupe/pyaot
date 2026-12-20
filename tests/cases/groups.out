@@ -1,0 +1,3 @@
+many ['a']
+ExceptionGroup 2 nested
+['LookupError', 'ExceptionGroup']

@@ -1,0 +1,3 @@
+# coding: gb2312
+value = 'жпнд'
+print('gb2312', value)

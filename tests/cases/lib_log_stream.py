@@ -1,0 +1,25 @@
+import io, logging
+s=io.StringIO()
+logging.basicConfig(stream=s,format='%(levelname)s:%(name)s:%(funcName)s:%(lineno)d:%(message)s',level=logging.INFO,force=True)
+log=logging.getLogger('app.tasks')
+def run():
+    log.debug('hidden')
+    log.info('job %d: %s',3,'运行')
+    log.warning('retry %s', {'x':1})
+run()
+print(s.getvalue().splitlines())
+extra=io.StringIO()
+h=logging.StreamHandler(extra)
+h.setFormatter(logging.Formatter('{request_id} {levelname} {message}',style='{',defaults={'request_id':'-'}))
+log.addHandler(h)
+log.propagate=False
+log.error('error')
+adapter=logging.LoggerAdapter(log,{'request_id':'AB'})
+adapter.info('ok')
+print(extra.getvalue().splitlines())
+try: raise ValueError('failure')
+except ValueError: log.exception('failed')
+print(extra.getvalue().splitlines()[-1])
+print(log.isEnabledFor(logging.DEBUG),log.parent is logging.root,log.hasHandlers())
+logging.shutdown()
+

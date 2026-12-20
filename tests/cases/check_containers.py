@@ -1,0 +1,18 @@
+from collections import Counter, defaultdict, deque
+from array import array
+d = deque([1,2,3,4], maxlen=3)
+d.rotate(-1)
+d.appendleft(9)
+print(list(d), d.pop(), d.popleft(), len(d))
+c = Counter('abbccc')
+c.update('ac')
+print(c.most_common(2), c.total(), sorted(c.elements()), c['missing'])
+a = defaultdict(list)
+a[1].append('a')
+a[1].append('b')
+print(dict(a))
+nums = array('h', [-1, 2, -300])
+print(nums, nums.tobytes().hex(), array('h', nums.tobytes()).tolist())
+print(int.from_bytes(b'\xff\x01', signed=True), bytes.fromhex('AB 12 CD'))
+print(dict.fromkeys(['a', 'b'], 4))
+print('a1b2'.translate(str.maketrans('ab', 'AB', '2')))

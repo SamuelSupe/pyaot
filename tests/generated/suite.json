@@ -1,0 +1,53 @@
+{
+  "base": ".",
+  "cases": [
+    {
+      "id": "generated_000",
+      "input": "generated_000.py"
+    },
+    {
+      "id": "generated_001",
+      "input": "generated_001.py"
+    },
+    {
+      "id": "generated_002",
+      "input": "generated_002.py"
+    },
+    {
+      "id": "generated_003",
+      "input": "generated_003.py"
+    },
+    {
+      "id": "generated_004",
+      "input": "generated_004.py"
+    },
+    {
+      "id": "generated_005",
+      "input": "generated_005.py"
+    },
+    {
+      "id": "generated_006",
+      "input": "generated_006.py"
+    },
+    {
+      "id": "generated_007",
+      "input": "generated_007.py"
+    },
+    {
+      "id": "generated_008",
+      "input": "generated_008.py"
+    },
+    {
+      "id": "generated_009",
+      "input": "generated_009.py"
+    },
+    {
+      "id": "generated_010",
+      "input": "generated_010.py"
+    },
+    {
+      "id": "generated_011",
+      "input": "generated_011.py"
+    }
+  ]
+}

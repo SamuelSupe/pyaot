@@ -1,0 +1,498 @@
+{
+  "format": 1,
+  "suite_sha256": "e4e9a64ed51a73ac32d7c3f63562fda387c83fc362a78de2a2b103c925035f62",
+  "oracle": true,
+  "selected": [],
+  "version": "Python 3.15.3",
+  "oracle_sha256": "2a94e421f5084a58df940ae6084c03d49827714c3403d8db1f23119f583c19aa",
+  "passed": 30,
+  "total": 30,
+  "results": {
+    "C01": {
+      "case_sha256": "a4d9593d259a060d915015f57b338c2df909b8e0c3ae8cc92df57f31706457ad",
+      "source_sha256": "bafda2f812b35c9ad08f3cbafe6770a6129bf853414ec616e9bbcdf83c3a9236",
+      "input": "Python/conversions/binary_to_gray.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Enter a binary number: ✅ The Gray code for binary 1101011 is: 1011110\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        },
+        {
+          "stdout": "Enter a binary number: ❌ Invalid input! Please enter only 0s and 1s.\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "C02": {
+      "case_sha256": "7c88b3696af14500a67b726434793c1a1bd4316248bb581aaa1b37c5872ec866",
+      "source_sha256": "e844589a5505736ab8a8ee6aee2494f124a7c56c28d92ab860fb817993f0e433",
+      "input": "Python/dynamic_programming/edit_distance.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "****************** Testing Edit Distance DP Algorithm ******************\n\nEnter the first string: Enter the second string: \nThe minimum edit distance is: 3\nThe minimum edit distance is: 3\n\n*************** End of Testing Edit Distance DP Algorithm ***************\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        },
+        {
+          "stdout": "****************** Testing Edit Distance DP Algorithm ******************\n\nEnter the first string: Enter the second string: \nThe minimum edit distance is: 1\nThe minimum edit distance is: 1\n\n*************** End of Testing Edit Distance DP Algorithm ***************\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "C03": {
+      "case_sha256": "aa4285bc9d3dc8adff50b187f02975c5b813be1af613feb54cc5585ac6ef3305",
+      "source_sha256": "333af712bd7d2206606ab710d1e17d2d82cb50ae6f9cfb6b98fcf79f631638e3",
+      "input": "Python/dynamic_programming/egg_dropping.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "\n********* Egg Dropping Problem Using Dynamic Programming ************\n\n\n*** Enter -1 at any time to quit ***\n\nEnter the number of eggs and floors separated by a space: The minimum number of attempts required with 2 eggs and 12 floors is:\n5\nTry another combination of eggs and floors: The minimum number of attempts required with 3 eggs and 20 floors is:\n5\nTry another combination of eggs and floors: \n********* Goodbye!! ************\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        },
+        {
+          "stdout": "\n********* Egg Dropping Problem Using Dynamic Programming ************\n\n\n*** Enter -1 at any time to quit ***\n\nEnter the number of eggs and floors separated by a space: \n********* Invalid input, goodbye! ************\n\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "C04": {
+      "case_sha256": "f572860f2b3a01b2ecc6dd2ed81655484d9642dfe1f1d86ec682b02f444f5bd8",
+      "source_sha256": "7e32485bf2ad4e12984f6f44f22e2b9179be6e0c43283d488ba1fcb908550d27",
+      "input": "Python/dynamic_programming/integer_partition.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Enter a number: 792\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        },
+        {
+          "stdout": "204226\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        },
+        {
+          "stdout": "Please pass a number.\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "C05": {
+      "case_sha256": "695d0afdf8e15b26cfa34fd783cba350942257fbe80c0f0f10578a809fa52e24",
+      "source_sha256": "46d6162f7415a85b81d1ee56abf52b222b6ed942446414ed9e4bf0c2195b93fb",
+      "input": "Python/financial/straight_line_depreciation.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Please Enter Useful Years:\n > Please Enter Purchase Value:\n > Please Enter Residual Value:\n > [9000.0, 9000.0, 9000.0, 9000.0, 9000.0]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        },
+        {
+          "stdout": "Please Enter Useful Years:\n > Please Enter Purchase Value:\n > Please Enter Residual Value:\n > [6.666666666666667, 6.666666666666667, 6.666666666666666]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "C06": {
+      "case_sha256": "9e3ce3ece25e65e330c89e983841d5d4810f7dad3e3ae2ca6bfe337490f4dcbe",
+      "source_sha256": "c9b11d7bf05beb6c48348002c6ff2c8fe12da252da80dd3345b6b32b83221e5d",
+      "input": "Python/maths/greatest_common_divisor.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Enter two integers separated by comma (,): greatest_common_divisor(-160, 24) = 8\nBy iterative gcd(-160, 24) = 8\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        },
+        {
+          "stdout": "Enter two integers separated by comma (,): Wrong input\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "C07": {
+      "case_sha256": "d8ae6bb9b0ab4232fd0c20e104af98fb7589a0b54faef7c1cdff2b8a2cf1ae71",
+      "source_sha256": "1336d1906f4a77f0eaf8f8a49d2395bde1517d67deb3e6d94af67c4f9f9405d4",
+      "input": "Python/searches/linear_search.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Enter numbers separated by comma:\nEnter a single number to be found in the list:\nlinear_search([1, 5, 6, 3, -6], 6) = 2\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        },
+        {
+          "stdout": "Enter numbers separated by comma:\nEnter a single number to be found in the list:\n1 was not found in [2, 2, 0]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "C08": {
+      "case_sha256": "4240348f7f7c2499cd7b35b6003a8ead476ca5295f16f391d6d72f0a6443cb40",
+      "source_sha256": "2cdf0918efd16829cd4ac63a11b675e73b61ec77cf58f9d470f5c0730ec301c4",
+      "input": "Python/sorts/quick_sort.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Enter numbers separated by a comma:\n[-1, 0, 1, 2, 2, 3, 3, 4, 11]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        },
+        {
+          "stdout": "Enter numbers separated by a comma:\n[5]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "C09": {
+      "case_sha256": "2c42f0f8cb109965b0ed9e09c8b28d2c01290e577ceb402f1913c853ec551c92",
+      "source_sha256": "86dbdf68e7269875a57ad52e047a9530bccd674bf96536a2b665881af0384d86",
+      "input": "Python/project_euler/problem_018/solution.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "1074\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "C10": {
+      "case_sha256": "bdd763cf0e07e6a5b4e032b6d9a267953b6cb5f17f764141578eb328143dadfa",
+      "source_sha256": "5fa0eba91ecd77be1f34af22b1118ba8b53316db6ee4ca628234b283dad67875",
+      "input": "Python/project_euler/problem_022/sol1.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "871198282\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "M01": {
+      "case_sha256": "c4fbeac197f9eb6c9798577b37d28f00be6c63c6b5fe2aaf95c01a9ff219e6c2",
+      "source_sha256": "776612bcb08f0384e4f05ccb1231f61b95f189c0ad1d33fe36ea62f32e5433e4",
+      "input": "Python/data_structures/suffix_tree/example/example_usage.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Pattern 'ana' found: True\nPattern 'ban' found: True\nPattern 'na' found: True\nPattern 'xyz' found: False\nPattern 'mon' found: True\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "M02": {
+      "case_sha256": "324b7bc62528b0147e707307ac8c5473b8ffd195ed014876b25b117e529bf59c",
+      "source_sha256": "da547b8137e6d6f05d53564e4194bdff2a832819c4bc709a259d6e92f699ff28",
+      "input": "Python/project_euler/problem_005/sol2.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "solution() = 232792560\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "M03": {
+      "case_sha256": "bdd46802fb73c473673d8629a3f2acdcb28818ac4d361c67d4a8766433ea1533",
+      "source_sha256": "8521eb8414579ad914f3a6eb21bb153cf286eededa589e8eb49427cd55c81043",
+      "input": "algorithms/algorithms/tree/max_height.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "10\n12\n25\n100\n30\n15\n36\nheight: 4\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "M04": {
+      "case_sha256": "37f7e38287751291ff072d815d8f9a2494bd5086f3e3b6fbd94310d9b63556ac",
+      "source_sha256": "8209adb453988d92325a9e843f9021549659e3f413773a3333ea20d57127ca9e",
+      "input": "algorithms/algorithms/tree/min_height.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "10\n12\n25\n100\n30\n15\n36\nheight: 3\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "M05": {
+      "case_sha256": "0db2506bd38de5bc7f426b6b23c698b009959287a2a3e2535320255583eafa82",
+      "source_sha256": "4d470b17b0887c77278085fe596d8ebb38e0cbd9a8eb256f232be603ce5df6e9",
+      "input": "Project-Euler-solutions/python/p007.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "104743\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "M06": {
+      "case_sha256": "bda0f11851180a04758f71ce07062cf8d02a301568a7250e5a2045a35f29b976",
+      "source_sha256": "e07c7d0c30fc6751edb5c3cb1a37e38f66544316a1ad8f8c093888973ad3cd68",
+      "input": "Project-Euler-solutions/python/p046.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "5777\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "M07": {
+      "case_sha256": "4853d54a892e593da3192c81d5654aab3f77c1803a6f4741a2f5203cc14fff7e",
+      "source_sha256": "048d5cc1d465672575f6a8748928350280c3b025dc797425be155acc0962a13e",
+      "input": "Project-Euler-solutions/python/p077.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "71\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "M08": {
+      "case_sha256": "96fda50465f6b089c8f3510e077b17bf5a21b3871102148b5c92e4cc62186217",
+      "source_sha256": "da6909ce4a0f033065965bc55ad3b4bf896cbcb0b76966cfaf1e29fa57d58125",
+      "input": "asciichart/test.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "    7.00  ┼──╮                                       ╭────╮                                       ╭─\n    6.00  ┤  ╰─╮                                   ╭─╯    ╰─╮                                   ╭─╯\n    5.00  ┤    ╰─╮                               ╭─╯        ╰─╮                               ╭─╯\n    4.00  ┤      ╰╮                             ╭╯            ╰╮                             ╭╯\n    3.00  ┤       ╰╮                           ╭╯              ╰╮                           ╭╯\n    2.00  ┤        ╰╮                         ╭╯                ╰╮                         ╭╯\n    1.00  ┤         ╰╮                       ╭╯                  ╰╮                       ╭╯\n    0.00  ┼          ╰╮                     ╭╯                    ╰╮                     ╭╯\n   -1.00  ┤           ╰╮                   ╭╯                      ╰╮                   ╭╯\n   -2.00  ┤            ╰╮                 ╭╯                        ╰╮                 ╭╯\n   -3.00  ┤             ╰╮               ╭╯                          ╰╮               ╭╯\n   -4.00  ┤              ╰─╮           ╭─╯                            ╰─╮           ╭─╯\n   -5.00  ┤                ╰╮         ╭╯                                ╰╮         ╭╯\n   -6.00  ┤                 ╰─╮     ╭─╯                                  ╰─╮     ╭─╯\n   -7.00  ┤                   ╰─────╯                                      ╰─────╯\n    2.00  ┼─────────────────────────────────────────────────────────────────────────────────────────\n    2.00  ┼─────────────────────────────────────────────────────────────────────────────────────────\n    0.00  ┼─────────────────────────────────────────────────────────────────────────────────────────\n    0.00  ┼─────────────────────────────────────────────────────────────────────────────────────────\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "M09": {
+      "case_sha256": "dae78b09a0e70257edb0b0f6bc7079d081941a429d165b5eee5c921addf5ace4",
+      "source_sha256": "9ae84dbfcf74a3a22b8604782627ce94ad927df8ae4a1f0c5e9678ecbca52384",
+      "input": "colorama/demos/demo01.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "        \u001b[30mblack  \u001b[31mred    \u001b[32mgreen  \u001b[33myellow \u001b[34mblue   \u001b[35mmagenta\u001b[36mcyan   \u001b[37mwhite  \n\u001b[40mblack  \u001b[49m \u001b[40m\u001b[30m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[40m\u001b[31m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[40m\u001b[32m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[40m\u001b[33m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[40m\u001b[34m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[40m\u001b[35m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[40m\u001b[36m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[40m\u001b[37m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[40m\u001b[0m\n\u001b[41mred    \u001b[49m \u001b[41m\u001b[30m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[41m\u001b[31m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[41m\u001b[32m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[41m\u001b[33m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[41m\u001b[34m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[41m\u001b[35m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[41m\u001b[36m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[41m\u001b[37m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[41m\u001b[0m\n\u001b[42mgreen  \u001b[49m \u001b[42m\u001b[30m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[42m\u001b[31m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[42m\u001b[32m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[42m\u001b[33m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[42m\u001b[34m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[42m\u001b[35m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[42m\u001b[36m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[42m\u001b[37m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[42m\u001b[0m\n\u001b[43myellow \u001b[49m \u001b[43m\u001b[30m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[43m\u001b[31m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[43m\u001b[32m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[43m\u001b[33m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[43m\u001b[34m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[43m\u001b[35m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[43m\u001b[36m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[43m\u001b[37m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[43m\u001b[0m\n\u001b[44mblue   \u001b[49m \u001b[44m\u001b[30m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[44m\u001b[31m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[44m\u001b[32m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[44m\u001b[33m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[44m\u001b[34m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[44m\u001b[35m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[44m\u001b[36m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[44m\u001b[37m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[44m\u001b[0m\n\u001b[45mmagenta\u001b[49m \u001b[45m\u001b[30m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[45m\u001b[31m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[45m\u001b[32m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[45m\u001b[33m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[45m\u001b[34m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[45m\u001b[35m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[45m\u001b[36m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[45m\u001b[37m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[45m\u001b[0m\n\u001b[46mcyan   \u001b[49m \u001b[46m\u001b[30m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[46m\u001b[31m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[46m\u001b[32m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[46m\u001b[33m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[46m\u001b[34m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[46m\u001b[35m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[46m\u001b[36m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[46m\u001b[37m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[46m\u001b[0m\n\u001b[47mwhite  \u001b[49m \u001b[47m\u001b[30m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[47m\u001b[31m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[47m\u001b[32m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[47m\u001b[33m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[47m\u001b[34m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[47m\u001b[35m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[47m\u001b[36m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[47m\u001b[37m\u001b[2mX \u001b[22mX \u001b[1mX \u001b[0m \u001b[47m\u001b[0m\n\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "M10": {
+      "case_sha256": "9895d25da5e9865d320568f54014d0bf78dc10653ac9cb830189b072f2f20a4b",
+      "source_sha256": "ebb07f45cf15fcc19eeb728703cfc9a04bb1e6b02f4f8adb5d1433d97bfcd96a",
+      "input": "colorama/demos/demo02.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "\u001b[32mgreen, \u001b[31mred, \u001b[39mnormal, \u001b[42mgreen, \u001b[41mred, \u001b[49mnormal, \u001b[2mdim, \u001b[1mbright, \u001b[22mnormal \n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "O01": {
+      "case_sha256": "13a713bfc2b99ddebb88783582db2e7cffc6fb5959974026ddad84d652802365",
+      "source_sha256": "958f773b069a2c88af23d24f44da64203369f65fe2deccbedc268f7469b1d9ab",
+      "input": "Python/data_structures/linked_list/has_loop.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "False\nTrue\nFalse\nFalse\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "O02": {
+      "case_sha256": "5f0788a2ef1cc2e9702e67637c14b78b69b3f7cc2df29a887d6ee4a93eaeadc7",
+      "source_sha256": "fed8a0e28eeda64418424ff6859cae5542baf4722d8cda6d16f2af8cd5a1ae74",
+      "input": "Python/data_structures/linked_list/sorted_linked_list.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Enter\n1.  Insert\n2.  Display\n3.  Delete\n4.  Exit\nEnter your choice: Enter a number: Enter\n1.  Insert\n2.  Display\n3.  Delete\n4.  Exit\nEnter your choice: Enter a number: Enter\n1.  Insert\n2.  Display\n3.  Delete\n4.  Exit\nEnter your choice: Enter a number: Enter\n1.  Insert\n2.  Display\n3.  Delete\n4.  Exit\nEnter your choice: Enter the data to delete: Node with data 4 deleted successfully\nEnter\n1.  Insert\n2.  Display\n3.  Delete\n4.  Exit\nEnter your choice: Enter the data to delete: Node with data 77 not found in the list\nEnter\n1.  Insert\n2.  Display\n3.  Delete\n4.  Exit\nEnter your choice: Wrong input\nEnter\n1.  Insert\n2.  Display\n3.  Delete\n4.  Exit\nEnter your choice: ",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "O03": {
+      "case_sha256": "789c30ec3cc20909be96e6379dab22d7d76e759d8be184d85ae158d3732af71b",
+      "source_sha256": "af99397676610ef663d518c392f608846f9bf76e7677bb1c5af554381349d8d4",
+      "input": "Python/data_structures/binary_tree/segment_tree.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "7\n14\n15\n111\n[111, 111, 111, 7, 3, -5, 235, 235, -20, 9, 14, 15, 5, 2, -8]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "O04": {
+      "case_sha256": "51e612b93eec8f65e5d71548ba75f304d0e6551e3c53c84325fdabfeeda83b69",
+      "source_sha256": "4bea028d02e10a9cee6a94b68b824ead0464b8f7c7b227b4bb5b521cbb07163a",
+      "input": "Python/data_structures/binary_tree/lazy_segment_tree.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "7\n14\n15\n111\n[111, 111, 111, 7, 3, -5, 235, 235, -20, 9, 14, 15, 5, 2, -8]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "O05": {
+      "case_sha256": "4ab2e5eea88338934d1ffb39f389670ca2bdf6debcfc6406dd8472aeb7caf273",
+      "source_sha256": "ed8bdb654032105cd8392ebe1fb425beb7d3d93aca391bb769c87855b82cabb8",
+      "input": "Python/strings/booths_algorithm.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "abc\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "O06": {
+      "case_sha256": "1059190dfc87cb68c06eceddd05727fc6efef979fd1ba1afa4f325b6a6f9d8a9",
+      "source_sha256": "3a216674009ff34dbfe21c18e264878ebedf648cfcf7088931c5de86dfaf56a9",
+      "input": "Python/data_structures/trie/trie.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Testing trie functionality works!\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "O07": {
+      "case_sha256": "7e28535ea949faacc9b244524f5f20ca45a9ea1b2f78f5cb52856baed92ff4c7",
+      "source_sha256": "0d3586728251af0c28d95ff2380bb8a0ac34eeb143a40b1a5e6fac6c685d6ff1",
+      "input": "Python/maths/collatz_sequence.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Your number: (27, 82, 41, 124, 62, 31, 94, 47, 142, 71, 214, 107, 322, 161, 484, 242, 121, 364, 182, 91, 274, 137, 412, 206, 103, 310, 155, 466, 233, 700, 350, 175, 526, 263, 790, 395, 1186, 593, 1780, 890, 445, 1336, 668, 334, 167, 502, 251, 754, 377, 1132, 566, 283, 850, 425, 1276, 638, 319, 958, 479, 1438, 719, 2158, 1079, 3238, 1619, 4858, 2429, 7288, 3644, 1822, 911, 2734, 1367, 4102, 2051, 6154, 3077, 9232, 4616, 2308, 1154, 577, 1732, 866, 433, 1300, 650, 325, 976, 488, 244, 122, 61, 184, 92, 46, 23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1)\nCollatz sequence from 27 took 112 steps.\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        },
+        {
+          "stdout": "Your number: (1,)\nCollatz sequence from 1 took 1 steps.\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "O08": {
+      "case_sha256": "9ea4d72d7d5f37434eef72338b3f1be64e23d7c6476e7f8a0e4d38b67c8623c0",
+      "source_sha256": "9c4c1aa3a96a5ea7f1baadd6cd6938d44b30e044a93d4142d5f69254bc0d263a",
+      "input": "Python/project_euler/problem_025/sol2.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "45\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        },
+        {
+          "stdout": "572\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "O09": {
+      "case_sha256": "86981dfd506282ac16083cb9120881d5e68a0aeb230bcc8a35fdbb02c27697f7",
+      "source_sha256": "c4934a876aa8c402782f9e5b17ccf1b15b27fccf9b5e27ef3e4017f19137520e",
+      "input": "algorithms/algorithms/tree/red_black_tree/red_black_tree.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "11\n2\n14\n1\n7\n15\n5\n8\n4\n[{'val': 1, 'color': 0}, {'val': 2, 'color': 1}, {'val': 4, 'color': 1}, {'val': 5, 'color': 0}, {'val': 7, 'color': 0}, {'val': 8, 'color': 0}, {'val': 11, 'color': 1}, {'val': 14, 'color': 0}, {'val': 15, 'color': 1}]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "O10": {
+      "case_sha256": "61f053e89e1078e1131050c635c9c047e7cc57c13128b7be0b5f4ec86142f849",
+      "source_sha256": "5e90cc48dbee63453a725e5d697ed282ce8296d9d99bda2c49977b26de8d0b37",
+      "input": "algorithms/algorithms/queues/moving_average.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    }
+  }
+}

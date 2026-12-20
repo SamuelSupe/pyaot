@@ -1,0 +1,1 @@
+type TA1[A] = lambda A: A

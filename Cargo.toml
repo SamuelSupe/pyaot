@@ -1,0 +1,25 @@
+[workspace]
+members = ["compiler", "runtime", "abi", "verify", "unicode"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+
+[workspace.dependencies]
+pyaot-abi = { path = "abi" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order"] }
+sha2 = "0.10"
+indexmap = "2"
+num-bigint = "0.4"
+num-traits = "0.2"
+
+[profile.dev]
+debug = 1
+
+[profile.release]
+codegen-units = 8
+panic = "abort"
+

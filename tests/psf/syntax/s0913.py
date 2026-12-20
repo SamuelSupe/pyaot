@@ -1,0 +1,1 @@
+x = continue if 1 else 1

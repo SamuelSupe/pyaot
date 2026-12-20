@@ -1,0 +1,210 @@
+{
+  "base": "ecosystem",
+  "cases": [
+    {
+      "id": "legacy_six",
+      "input": "legacy_six.py",
+      "roots": [
+        "optional",
+        "wheels"
+      ],
+      "adapters": [
+        "six"
+      ]
+    },
+    {
+      "id": "attrs_define",
+      "input": "attrs_define.py",
+      "roots": [
+        "optional",
+        "wheels"
+      ],
+      "adapters": [
+        "attrs"
+      ]
+    },
+    {
+      "id": "models",
+      "input": "port_models.py",
+      "roots": [
+        "optional",
+        "wheels"
+      ],
+      "adapters": [
+        "attrs"
+      ]
+    },
+    {
+      "id": "validators",
+      "input": "port_validators.py",
+      "roots": [
+        "optional",
+        "wheels"
+      ],
+      "adapters": [
+        "attrs"
+      ]
+    },
+    {
+      "id": "inheritance",
+      "input": "port_inheritance.py",
+      "roots": [
+        "optional",
+        "wheels"
+      ],
+      "adapters": [
+        "attrs"
+      ]
+    },
+    {
+      "id": "six_moves",
+      "input": "port_six_moves.py",
+      "roots": [
+        "optional",
+        "wheels"
+      ],
+      "adapters": [
+        "six"
+      ]
+    },
+    {
+      "id": "calendar",
+      "input": "port_calendar.py",
+      "roots": [
+        "optional",
+        "wheels"
+      ],
+      "adapters": [
+        "six"
+      ]
+    },
+    {
+      "id": "combined",
+      "input": "port_combined.py",
+      "roots": [
+        "optional",
+        "wheels"
+      ],
+      "adapters": [
+        "attrs",
+        "six"
+      ]
+    },
+    {
+      "id": "http_events",
+      "input": "http_events.py",
+      "roots": [
+        "wheels"
+      ],
+      "adapters": [
+        "typing-extensions"
+      ]
+    },
+    {
+      "id": "socket_frames",
+      "input": "socket_frames.py",
+      "roots": [
+        "wheels"
+      ],
+      "adapters": [
+        "typing-extensions"
+      ]
+    },
+    {
+      "id": "structured_async",
+      "input": "structured_async.py",
+      "roots": [
+        "wheels"
+      ],
+      "include": [
+        "anyio._backends._asyncio"
+      ],
+      "adapters": [
+        "typing-extensions"
+      ]
+    },
+    {
+      "id": "http_clients",
+      "input": "http_clients.py",
+      "roots": [
+        "wheels"
+      ],
+      "adapters": [
+        "typing-extensions",
+        "pygments"
+      ]
+    },
+    {
+      "id": "pretty_console",
+      "input": "pretty_console.py",
+      "roots": [
+        "wheels"
+      ],
+      "adapters": [
+        "pygments"
+      ]
+    },
+    {
+      "id": "highlight_code",
+      "input": "highlight_code.py",
+      "roots": [
+        "wheels"
+      ],
+      "include": [
+        "pygments.lexers.python",
+        "pygments.formatters.html",
+        "pygments.styles.default"
+      ],
+      "adapters": [
+        "pygments"
+      ]
+    },
+    {
+      "id": "markdown_render",
+      "input": "markdown_render.py",
+      "roots": [
+        "wheels"
+      ],
+      "distributions": [
+        "Markdown"
+      ],
+      "entry_points": [
+        "markdown.extensions"
+      ],
+      "adapters": [
+        "pygments"
+      ]
+    },
+    {
+      "id": "typed_aliases",
+      "input": "port_typed_aliases.py",
+      "roots": [
+        "wheels"
+      ],
+      "adapters": [
+        "typing-extensions"
+      ]
+    },
+    {
+      "id": "plugin_styles",
+      "input": "port_plugin_styles.py",
+      "roots": [
+        "ports",
+        "wheels"
+      ],
+      "distributions": [
+        "local-paint"
+      ],
+      "entry_points": [
+        "pygments.lexers",
+        "pygments.formatters"
+      ],
+      "include": [
+        "pygments.styles.default"
+      ],
+      "adapters": [
+        "pygments"
+      ]
+    }
+  ]
+}

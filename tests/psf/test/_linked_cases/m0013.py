@@ -1,0 +1,3 @@
+
+def func[A, B](a: dict[A, B]):
+    ...

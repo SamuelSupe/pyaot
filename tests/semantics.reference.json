@@ -1,0 +1,346 @@
+{
+  "format": 1,
+  "suite_sha256": "f0169ad8874a964bd0ecc16f364653075909b8c2fb0947c2db8505f140e896e3",
+  "oracle": true,
+  "selected": [],
+  "version": "Python 3.15.3",
+  "oracle_sha256": "2a94e421f5084a58df940ae6084c03d49827714c3403d8db1f23119f583c19aa",
+  "passed": 23,
+  "total": 23,
+  "results": {
+    "async": {
+      "case_sha256": "6705866540307e25f38d29adf7df9795d3e0fd804d3dffccfa492042978e0c18",
+      "source_sha256": "c3dd034ba7b6341b73b05ea99db3b97cc61509058b983564bb89879145406c74",
+      "input": "async.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "[9, 16]\nstream closed\n[0, 1, 4]\n0\nstream closed\nsquare 25 True 25\nok None\ntimeout\n1\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "calls": {
+      "case_sha256": "fdb3199ddfb19d4c8e94f38c76c99b77e9714788e694e3c6ed16ef11d9727ac3",
+      "source_sha256": "10168e83eff25a365f0a795b33c8e4f34808e5b20dd6ee9cafc54d5ef54a32db",
+      "input": "calls.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "args\n(1, 3, (), 2, 4, {'x': 7})\nargs\n(1, 2, (3,), 8, 7, {})\nduplicate\n[(1, 0), (3, 0), (3, 1), (3, 2)]\n{0: 0, 1: 1, 2: 4} [0, 1, 2, 3]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "groups": {
+      "case_sha256": "6a95e0ff9fcb74c747bc006ceca96508302248f123e9c774c5e02079649e7638",
+      "source_sha256": "99def9c3dc81da1873eefb68a88fd8f04eeb7fc1b8dec5797edca540fe44338e",
+      "input": "groups.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "many ['a']\nExceptionGroup 2 nested\n['LookupError', 'ExceptionGroup']\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "objects": {
+      "case_sha256": "b95aac70c306672908ab53de6bcb3e6bcb5b6d7133eb018c25db03855b383f75",
+      "source_sha256": "18b065a5a9f8b6819498fca06c6b0bc1290e20d6857a5a8887b830ba0eabef58",
+      "input": "objects.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "['left', 'right', 'root'] 7 14 Both OK\n15 ['Both', 'Left', 'Right', 'Root', 'object']\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "pattern": {
+      "case_sha256": "cd13fc3fd49bd97fc45f66a202040a9f11f01414fcd140f759ea4473abfe6aa9",
+      "source_sha256": "fa23bc3122433c849178f3be13a9c803b327d2d511fdbba295cc7e1ed892c310",
+      "input": "pattern.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "guard 1\n1 2\nguard -1\nother\na {'n': 42}\n1 [2, 3] 4\nother\nsmall 3\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s01": {
+      "case_sha256": "f40fe460d443255806e7b94c15e0954b848c4c4cf7ec666ce32c0df85d62b06c",
+      "source_sha256": "cd3cb0090f9da44eb5a5da1ad5897064c286ee10c52c795871fa1c252f504718",
+      "input": "s01.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "9223372036854775808\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        },
+        {
+          "stdout": "-11\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        },
+        {
+          "stdout": "92233720368547758920459\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s02": {
+      "case_sha256": "446f4fbce9dd16e426d9b4b8d5078e715598bcb465373d5b6e7441c996d9d1fa",
+      "source_sha256": "c0d678732e123a27af4bd6ab45ad8a401cee3952b9b7e47390fc7ae922661a15",
+      "input": "s02.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "-3 2 (-3, 2)\n-3 -2 (-3, -2)\n2 -1 (2, -1)\n9223372036854775808 0 (9223372036854775808, 0)\n4611686018427387904 0 (4611686018427387904, 0)\nZeroDivisionError 4\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s03": {
+      "case_sha256": "9181cc46fee778e7afc4265e3f69bd237ca771e8fb5b48d5a46bcacf5c7a1e73",
+      "source_sha256": "30b388d5836da839d7363920151cb7c5dc3f7f492c973fc72d3c1fee3b9f2746",
+      "input": "s03.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "eval 3\neval 2\nFalse\neval 3\neval 4\neval 5\nTrue\neval yes\nyes\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s04": {
+      "case_sha256": "df1740776889e9c5241315a316d49b4eb59c82a8d4f9e344a2f1659c8d800b7e",
+      "source_sha256": "e7074707e8f7ea9da1dae8e0f7266dfa317b56f0156b7f92c5b18bb2ba1c7942",
+      "input": "s04.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "3\n3.5\naβ\nTypeError\n7\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s05": {
+      "case_sha256": "9c05aa346140a0eefb554fb14702778361718c92b30f315d997cba042048225e",
+      "source_sha256": "53313a8efd2481c2fb7237df07fde7d3fabd1362862d34035b46639c8ab7cc6c",
+      "input": "s05.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "1 c [True]\n1 True\nFalse 2\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s06": {
+      "case_sha256": "b934c24e53fa67a1cce4e97db585a989806368ad0e147e976769e435062a9a70",
+      "source_sha256": "276d01644d78652b196c810a0aed41677334b03c6c9dd030b123ca058ef4062b",
+      "input": "s06.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True [[...], 'alive']\nTrue\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s07": {
+      "case_sha256": "a39f9009e9fd1f24bbbc4a9b34068acb972fe5898167d4546934bd9f11da3eea",
+      "source_sha256": "922bab1f4cb034fdbe2ba0b3a5ace622d646468acde42f60ba7e7b57c2a989e8",
+      "input": "s07.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "[2, 2, 2]\n[0, 1, 2]\n1 3 4\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s08": {
+      "case_sha256": "027531db17b18fe41e2ee70689c19f8301c99fb272379b501fe70d513a013a17",
+      "source_sha256": "10a6b2a44953f109542fa2858febb82177bf006007c19cb4f6f33b483b1de73a",
+      "input": "s08.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "UnboundLocalError 10\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s09": {
+      "case_sha256": "e55322c39ba39ba13e6edfbe280591f0690572b2205e0b58b8afef69c6db20e9",
+      "source_sha256": "a1ba3f6ab34b07e1489dc87943229dccf962d90029b5f1699d837f104e21f9db",
+      "input": "s09.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "inner 0\ninner 1\nouter\nresult 42\ninner 0\ninner 1\nnested\nouter\nKeyError ValueError raise\ninner 0\ninner 1\nouter\nresult 1\n99\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s10": {
+      "case_sha256": "ecb43e7b6317259d5526a5e4f5623c680a3489523d3787bc4c8c6a056b68f14f",
+      "source_sha256": "bbe6110d74a9757ad8ad255cd40f86a5802876ceeb0aef8ee19d76ef99d982c6",
+      "input": "s10.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "package\nb\na 1\nretry False True\na 2\n42\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s11": {
+      "case_sha256": "ce87ddc59a0bf490af07025883cbd996bf4c63cf5b966327ad02feb372a47ed6",
+      "source_sha256": "9967d27c99fae9c15b030a0bf2490a9486aab2a2728639376dccbfac5055a912",
+      "input": "s11.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "B\nnew\nA\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s12": {
+      "case_sha256": "a798e9f3b4c46955a527b608789d51790b72f809d425c40520a815194fb139b2",
+      "source_sha256": "2b51b5bf5a39fdaca591ec05147b6665857e38db8fe463ee932dcba869c08353",
+      "input": "s12.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "entered\nexit ValueError True\ncaught\nentered\nexit ValueError True\nok\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s13": {
+      "case_sha256": "510fc35bba127aa361e024be5d5cc922dc460eed0f4ae718551f9f9cd8aeee10",
+      "source_sha256": "3a4e13c0efe4d8b26f54eb42794fd92c832f7d731711bf4e658e5e74660ea50a",
+      "input": "s13.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True\nclosed\nTrue\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s13a": {
+      "case_sha256": "e4a118686a73c29cd75c43a047544dcce6bcf41b766dd3e5bc6522d09df8d3c9",
+      "source_sha256": "af5f7396ccf5cb7ca0617fb5f57f13a07e662ff7788dc491a8a1b94ce2747c3f",
+      "input": "s13a.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "paused\ninner inner\nouter 'outer'\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s14": {
+      "case_sha256": "b86d45b33e1ec2a25f0969ea87e88809e25d3516e3e130cb50dedd5ae0163ed8",
+      "source_sha256": "934b8580eeb61a0a3c07ee72a8b8ad047a91414047d1a9a9ba34e9d3b4a3806f",
+      "input": "s14.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "entered\nwaiting\ncancel True\nbegin CancelledError\nend\ncancelled True True\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s14a": {
+      "case_sha256": "26d6468d2ff5b6ef536a632e88aa490aee5ce7eb70fcd51c2b37ef2e71231419",
+      "source_sha256": "f3af70d4f6920718ccd6218aa3781283bca49e93c7f5dc159f48abe2d5c4a702",
+      "input": "s14a.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "unresolved\nModuleNotFoundError 6\nModuleNotFoundError 6\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "s15": {
+      "case_sha256": "122bda79a59194516b540fbfb117cb5432d4fcecb80e0d9db8ba4233c312b204",
+      "source_sha256": "6eed1f9a6e5f551b4dfa87fe52a2283542f58a1839faa3fc4a016331387bb1a4",
+      "input": "s15.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "5\n[2, 3]\n4611686018427387904\n[4611686018427387903, 1]\n1208925819614629174706178\n[1208925819614629174706176, 2]\n3.25\n[1.25, 2]\nab\n['a', 'b']\ncaught\n[[], 0]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "send": {
+      "case_sha256": "90a18c60d4958ab41b68d3140329acd8d5b5d5bf7c43385042a6d82e860e46c5",
+      "source_sha256": "dc79ce2444c6e11c0c249b08db878b04955be960988d18561dbdc4ac366d4ac9",
+      "input": "send.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "1 13\nhandled ('why',)\ninner\ndone\nouter\nreturn: 123\n1\ninner\nouter\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    }
+  }
+}

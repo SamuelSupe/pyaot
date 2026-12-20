@@ -1,0 +1,2 @@
+[pyaot.demo]
+title = assets_pack:title

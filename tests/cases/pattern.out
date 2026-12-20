@@ -1,0 +1,8 @@
+guard 1
+1 2
+guard -1
+other
+a {'n': 42}
+1 [2, 3] 4
+other
+small 3

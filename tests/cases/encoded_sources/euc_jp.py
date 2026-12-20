@@ -1,0 +1,3 @@
+# coding: euc_jp
+value = '√Ê ∏'
+print('euc_jp', value)

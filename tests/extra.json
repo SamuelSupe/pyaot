@@ -1,0 +1,396 @@
+{
+  "base": "cases",
+  "cases": [
+    {
+      "id": "json",
+      "input": "json_roundtrip.py"
+    },
+    {
+      "id": "files",
+      "input": "files.py"
+    },
+    {
+      "id": "annotations",
+      "input": "check_annotations.py"
+    },
+    {
+      "id": "containers",
+      "input": "check_containers.py"
+    },
+    {
+      "id": "dataclasses",
+      "input": "check_dataclasses.py"
+    },
+    {
+      "id": "iterators",
+      "input": "check_iterators.py"
+    },
+    {
+      "id": "contexts",
+      "input": "check_contexts.py"
+    },
+    {
+      "id": "math",
+      "input": "check_math.py"
+    },
+    {
+      "id": "random",
+      "input": "check_random.py"
+    },
+    {
+      "id": "regex",
+      "input": "check_regex.py"
+    },
+    {
+      "id": "hash_keys",
+      "input": "check_hash_keys.py"
+    },
+    {
+      "id": "reenter",
+      "input": "check_reenter.py"
+    },
+    {
+      "id": "strict",
+      "input": "check_strict.py"
+    },
+    {
+      "id": "futures",
+      "input": "check_futures.py"
+    },
+    {
+      "id": "scalar_exit",
+      "input": "check_scalar_exit.py"
+    },
+    {
+      "id": "scalar_effects",
+      "input": "check_scalar_effects.py"
+    },
+    {
+      "id": "readiness",
+      "input": "check_readiness.py"
+    },
+    {
+      "id": "pipe_cleanup",
+      "input": "check_pipe_cleanup.py"
+    },
+    {
+      "id": "queues",
+      "input": "check_queues.py"
+    },
+    {
+      "id": "sync",
+      "input": "check_sync.py"
+    },
+    {
+      "id": "task_group",
+      "input": "check_task_group.py"
+    },
+    {
+      "id": "templates",
+      "input": "check_templates.py"
+    },
+    {
+      "id": "features315",
+      "input": "check_features315.py"
+    },
+    {
+      "id": "string",
+      "input": "check_string.py"
+    },
+    {
+      "id": "text_streams",
+      "input": "check_text_streams.py"
+    },
+    {
+      "id": "binary_io",
+      "input": "check_binary_io.py"
+    },
+    {
+      "id": "codecs",
+      "input": "check_codecs.py"
+    },
+    {
+      "id": "base_mutation",
+      "input": "check_base_mutation.py"
+    },
+    {
+      "id": "redirect",
+      "input": "check_redirect.py"
+    },
+    {
+      "id": "private_names",
+      "input": "check_private_names.py"
+    },
+    {
+      "id": "locals_snapshot",
+      "input": "check_locals_snapshot.py"
+    },
+    {
+      "id": "exc_identity",
+      "input": "check_exc_identity.py"
+    },
+    {
+      "id": "metaclass",
+      "input": "check_metaclass.py"
+    },
+    {
+      "id": "class_hooks",
+      "input": "check_class_hooks.py"
+    },
+    {
+      "id": "slots",
+      "input": "check_slots.py"
+    },
+    {
+      "id": "abstract",
+      "input": "check_abstract.py"
+    },
+    {
+      "id": "mapping_proxy",
+      "input": "check_mapping_proxy.py"
+    },
+    {
+      "id": "merge_protocol",
+      "input": "check_merge_protocol.py"
+    },
+    {
+      "id": "dataclass_slots",
+      "input": "check_dataclass_slots.py"
+    },
+    {
+      "id": "functions",
+      "input": "check_functions.py"
+    },
+    {
+      "id": "copy_graph",
+      "input": "check_copy_graph.py"
+    },
+    {
+      "id": "builtin_subclasses",
+      "input": "check_builtin_subclasses.py"
+    },
+    {
+      "id": "namedtuple",
+      "input": "check_namedtuple.py"
+    },
+    {
+      "id": "typing_factories",
+      "input": "check_typing_factories.py"
+    },
+    {
+      "id": "signatures",
+      "input": "check_signatures.py"
+    },
+    {
+      "id": "enums",
+      "input": "check_enums.py"
+    },
+    {
+      "id": "lazy_annotations",
+      "input": "check_lazy_annotations.py"
+    },
+    {
+      "id": "partial_dispatch",
+      "input": "check_partial_dispatch.py"
+    },
+    {
+      "id": "package_roots",
+      "input": "packages/entry/main.py",
+      "roots": [
+        "packages/one",
+        "packages/two"
+      ],
+      "include": [
+        "shared.three"
+      ]
+    },
+    {
+      "id": "finalize",
+      "input": "check_finalize.py"
+    },
+    {
+      "id": "weakrefs",
+      "input": "check_weakrefs.py"
+    },
+    {
+      "id": "resurrection",
+      "input": "check_resurrection.py"
+    },
+    {
+      "id": "discarded_generator",
+      "input": "check_discarded_generator.py"
+    },
+    {
+      "id": "weak_containers",
+      "input": "check_weak_containers.py"
+    },
+    {
+      "id": "cell_lifetime",
+      "input": "check_cell_lifetime.py"
+    },
+    {
+      "id": "closure_cells",
+      "input": "check_closure_cells.py"
+    },
+    {
+      "id": "cell_control",
+      "input": "check_cell_control.py"
+    },
+    {
+      "id": "class_cells",
+      "input": "check_class_cells.py"
+    },
+    {
+      "id": "cleanup_edges",
+      "input": "check_cleanup_edges.py"
+    },
+    {
+      "id": "unicode_props",
+      "input": "check_unicode_props.py"
+    },
+    {
+      "id": "unicode_forms",
+      "input": "check_unicode_forms.py"
+    },
+    {
+      "id": "graphemes",
+      "input": "check_graphemes.py"
+    },
+    {
+      "id": "numbers_text",
+      "input": "check_numbers_text.py"
+    },
+    {
+      "id": "complex_math",
+      "input": "check_complex_math.py"
+    },
+    {
+      "id": "numeric_protocols",
+      "input": "check_numeric_protocols.py"
+    },
+    {
+      "id": "rounding",
+      "input": "check_rounding.py"
+    },
+    {
+      "id": "digit_limits",
+      "input": "check_digit_limits.py"
+    },
+    {
+      "id": "exception_protocol",
+      "input": "check_exception_protocol.py"
+    },
+    {
+      "id": "group_methods",
+      "input": "check_group_methods.py"
+    },
+    {
+      "id": "star_merge",
+      "input": "check_star_merge.py"
+    },
+    {
+      "id": "byte_ops",
+      "input": "check_byte_ops.py"
+    },
+    {
+      "id": "slicing",
+      "input": "check_slicing.py"
+    },
+    {
+      "id": "buffer_views",
+      "input": "check_buffer_views.py"
+    },
+    {
+      "id": "view_cast",
+      "input": "check_view_cast.py"
+    },
+    {
+      "id": "arrays",
+      "input": "check_arrays.py"
+    },
+    {
+      "id": "dict_views",
+      "input": "check_dict_views.py"
+    },
+    {
+      "id": "literal_pool",
+      "input": "check_literal_pool.py"
+    },
+    {
+      "id": "prepared_dict",
+      "input": "check_prepared_dict.py"
+    },
+    {
+      "id": "prepared_mapping",
+      "input": "check_prepared_mapping.py"
+    },
+    {
+      "id": "prepared_anno",
+      "input": "check_prepared_anno.py"
+    },
+    {
+      "id": "metadata_class",
+      "input": "check_metadata_class.py"
+    },
+    {
+      "id": "class_replace",
+      "input": "check_class_replace.py"
+    },
+    {
+      "id": "instance_state",
+      "input": "check_instance_state.py"
+    },
+    {
+      "id": "class_reentry",
+      "input": "check_class_reentry.py"
+    },
+    {
+      "id": "weakproxy",
+      "input": "check_weakproxy.py"
+    },
+    {
+      "id": "proxy_reenter",
+      "input": "check_proxy_reenter.py"
+    },
+    {
+      "id": "function_code",
+      "input": "check_function_code.py"
+    },
+    {
+      "id": "generator_metadata",
+      "input": "check_generator_metadata.py"
+    },
+    {
+      "id": "numeric_factories",
+      "input": "check_numeric_factories.py"
+    },
+    {
+      "id": "lazy_policy",
+      "input": "check_lazy_policy.py"
+    },
+    {
+      "id": "import_hooks",
+      "input": "check_import_hooks.py"
+    },
+    {
+      "id": "iterator_state",
+      "input": "check_iterator_state.py"
+    },
+    {
+      "id": "sort_reentry",
+      "input": "check_sort_reentry.py"
+    },
+    {
+      "id": "source_ranges",
+      "input": "check_source_ranges.py"
+    },
+    {
+      "id": "partial_state",
+      "input": "check_partial_state.py"
+    },
+    {
+      "id": "math_precision",
+      "input": "check_math_precision.py"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+type T[__classdict__] = tuple[__classdict__]

@@ -1,0 +1,1373 @@
+{
+  "format": 1,
+  "suite_sha256": "d98eac394cbd1f280ae3d52c55aee4053eed9204ea70ee0122ca927a50d3360c",
+  "oracle": true,
+  "selected": [],
+  "version": "Python 3.15.3",
+  "oracle_sha256": "2a94e421f5084a58df940ae6084c03d49827714c3403d8db1f23119f583c19aa",
+  "passed": 96,
+  "total": 96,
+  "restricted": 0,
+  "results": {
+    "abstract": {
+      "case_sha256": "1ed36146073924815f7a05ffe2af71601c5b465c1ee926e5971bde925acc393f",
+      "source_sha256": "1bbe704d780d8c9c569f07d5bac9fe63dd5c9c904f5c519a1dfb5e0a930b5d84",
+      "input": "check_abstract.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True ['build']\nabstract Source\nabstract Child\n42\nok\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "annotations": {
+      "case_sha256": "ed7ebc702f70613f5d6107115ac71ead8f76e7bc550e48726d6813cdf5c871f9",
+      "source_sha256": "50c8e6cd11295bdacce95abb4c88a997c24abfe692b717177f0bee84f9d4817d",
+      "input": "check_annotations.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "declared []\nnot yet ['a']\n['a', 'args', 'flag', 'kw', 'return'] True True ['a', 'a']\nTrue ['a', 'a']\n{'x': <class 'str'>, 'return': list[int]}\nT <class 'int'> True True\nTrue\nBag T\ndict[str, list[T]] True True\nTrue True int | None\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "arrays": {
+      "case_sha256": "18cb152a2549e74234d8900b3e4ca45b4ec548a46777d3c52c93a98c16882c68",
+      "source_sha256": "093a439644c77492598c870f9f4f87afeb9b381e1576b045d8eaba7224c2cb67",
+      "input": "check_arrays.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "h 2 6 [-1, 0, 256] True\narray('h', [-1, -7, 129]) [-1, -7, 129] fffff9ff8100\nfixed\nfffffff900810002fff7\narray('h', [-9, 2, 129, -7, -1]) [-1, -7, 129, 2, -9] -9\nTrue [-1, -7, 129, 2] fffff9ff81000200\n中ab🙂\narray('e', [1.5, -2.25]) 2 003e80c0\narray('f', [1.5, -2.25]) 4 0000c03f000010c0\narray('d', [1.5, -2.25]) 8 000000000000f83f00000000000002c0\narray('Zf', [(1.5+0j), (-2.25+0j)]) 8 0000c03f00000000000010c000000000\narray('Zd', [(1.5+0j), (-2.25+0j)]) 16 000000000000f83f000000000000000000000000000002c00000000000000000\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "base_mutation": {
+      "case_sha256": "04ed09e0eeb066dd2c7e7b89f7639388fec8f788d771f622effe4f6f95da7cc7",
+      "source_sha256": "57ef211ff941db3352f8b2e64632a4ffc365c5dcaf59699b81def654f7a02313",
+      "input": "check_base_mutation.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "child-original ['D', 'C', 'A', 'object']\nchild-new child-new False True\n['D', 'C', 'B', 'object']\nFalse True\noverride\nnew\ncycle rejected new\nduplicate rejected new\n['Left', 'P', 'object']\n['Leaf', 'Left', 'Right', 'Q', 'P', 'object']\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "binary_io": {
+      "case_sha256": "764afb006387fc6d1c8b3599761b10e459d62a42a69e8553064cc02f3715b0b7",
+      "source_sha256": "e9781fb403cd0da8a5392fc8b3bfd9218941e29c44235123c089a23cc1494ce5",
+      "input": "check_binary_io.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "6 1\n3 bytearray(b'bcd')\n2\n3 b'dXY'\n5 0 b'abcdX'\nb'a' b'bcdX'\n3 b'aabcX'\n3 b'aab'\nTrue True\nb'abcdX'\n",
+          "stderr": "",
+          "files": {
+            "buffer.bin": "abcdX"
+          },
+          "status": 0
+        }
+      ]
+    },
+    "buffer_views": {
+      "case_sha256": "a5c9aafc163b46fcabadf89d8a18171988c95fa4ef8a7fd62cbd455368cf73c2",
+      "source_sha256": "660800a858badebd26e941cf62ca263c0f26112a6458f7395678d5413771f1b8",
+      "input": "check_buffer_views.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True False (8,) (1,) 8 True\n[1, 87, 5, 7] bytearray(b'\\x00\\x01\\x02W\\x04\\x05\\x06\\x07') 0001:0257:0405:0607 b'\\x01W\\x05\\x07' (2,)\npinned\nreleased\nbytearray(b'\\x00Z\\x02Y\\x04X\\x06W') [90, 89, 88, 87]\nchild keeps pin\nbytearray(b'\\x00Z\\x02Y\\x04X\\x06W!')\n3 6 True True\nb94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9\nb'new'\nTrue\n2 bytearray(b'\\x00Zxy\\x04X\\x06W!')\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "builtin_subclasses": {
+      "case_sha256": "044cf43e3b8c832890c41f811f9d33ec58109331216b121271ce95a0f42cbc5e",
+      "source_sha256": "22886d2298fb5533b2dafe49686140c7eec988abcb805b455d422988032fc518",
+      "input": "check_builtin_subclasses.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "8 -2 ['z'] 4 None\n8 2 ['x', 'extra'] True\n{'x': 4, 'extra': 8, 'tag': False} {\"extra\": 8, \"tag\": false, \"x\": 4} True\n[10, 3, 6] [6, 3, 10] True [10, 3, 6] True (10, 3, 6)\nFalse True\nTrue [8, 9] True\n6m 6 19 9 30 3 True 6 [0, 0, 0, 0, 0, 0]\nhi True\nHI hi HI! 2 H True 3 True\n(1, 2) 3 True True [1, 2] False\n1 2\nconflict\ninvalid\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "byte_ops": {
+      "case_sha256": "68421f1b4196a9e844321705c9b7682424ac723013174396d941b571ed498b95",
+      "source_sha256": "0dbb32e382d849f7ac08c04eaa78f55c39da91036bc5ae46ac3e6c5c1008381d",
+      "input": "check_byte_ops.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "bytearray(b'hDYC!B') bytearray(b'hDYC!B') True False True\nTrue 99 bytearray(b'hDCBxyhDCBxy') None bytearray(b'yxBCDhyxBCDh')\nbytearray(b'yxB\\x00\\x00\\x00') 7978:4200:0000 (bytearray(b'yxB\\x00\\x00'), bytearray(b'\\x00'), bytearray(b''))\nab-0921\n0077ff\nb'hELLo bnn'\nb'0f' True False\n[b'\\x85\\xff', b'XYZ7', b'New', b'\\x1cTwo'] b'\\x85\\xff XYZ7\\nNew\\t\\x1cTwo' [b' \\x85\\xff XYZ7\\nNew', b'\\x1cTwo'] [b' \\x85\\xff XYZ7', b'New\\t\\x1cTwo', b' ']\nb' \\x85\\xff xyz7\\nnew\\t\\x1ctwo\\r\\n ' b' \\x85\\xff Xyz7\\nNew\\t\\x1cTwo\\r\\n ' b' \\x85\\xff xyz7\\nnEW\\t\\x1ctWO\\r\\n ' b' \\x85\\xff XYZ7\\nNEW\\t\\x1cTWO\\r\\n '\n(b' \\x85\\xff ', b'XYZ', b'7\\nNew\\t\\x1cTwo\\r\\n ') 15 3\nb'0007' b'***ae**' b'a-B'\nTrue True\n[bytearray(b'\\x85\\xff'), bytearray(b'XYZ7'), bytearray(b'New'), bytearray(b'\\x1cTwo')] bytearray(b'\\x85\\xff XYZ7\\nNew\\t\\x1cTwo') [bytearray(b' \\x85\\xff XYZ7\\nNew'), bytearray(b'\\x1cTwo')] [bytearray(b' \\x85\\xff XYZ7'), bytearray(b'New\\t\\x1cTwo'), bytearray(b' ')]\nbytearray(b' \\x85\\xff xyz7\\nnew\\t\\x1ctwo\\r\\n ') bytearray(b' \\x85\\xff Xyz7\\nNew\\t\\x1cTwo\\r\\n ') bytearray(b' \\x85\\xff xyz7\\nnEW\\t\\x1ctWO\\r\\n ') bytearray(b' \\x85\\xff XYZ7\\nNEW\\t\\x1cTWO\\r\\n ')\n(bytearray(b' \\x85\\xff '), bytearray(b'XYZ'), bytearray(b'7\\nNew\\t\\x1cTwo\\r\\n ')) 15 3\nbytearray(b'0007') bytearray(b'***ae**') bytearray(b'a-B')\nTrue True\nwrong length\nb'hi'\nNone b'hello' bytearray(b'')\n0 b'' bytearray(b'hello')\n-1 b'hell' bytearray(b'o')\n2 b'he' bytearray(b'llo')\noutside bytearray(b'hello')\noutside bytearray(b'hello')\noutside bytearray(b'hello')\nexported b'held'\nb'held' bytearray(b'')\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "cell_control": {
+      "case_sha256": "d336d9ce62b6abdc5d8965d4c75eef2f3e496592ad8f6ddaad5bcdce7ef8fb7a",
+      "source_sha256": "5e0298475cf38d8f50cc6be0f3643d96b052836c15897f7149443ca312cab445",
+      "input": "check_cell_control.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "[0, 2, 4, 6] 6 [6, 7, 8] 8 (7, [('start', 7), ('value', 2)])\n[2, 2, 2]\n3\nmissing\n11\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "cell_lifetime": {
+      "case_sha256": "9e94e04dc714e67c401b6ef5cf53e25d44e27c906daa3b02f7ff3dfb8f2013f7",
+      "source_sha256": "54684431b7bb93b980d074bd54ec7a48d76a4dd5606c7b5edbde1451126dad93",
+      "input": "check_cell_lifetime.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "['local'] True left right\n['local', 'right']\n['local', 'right', 'left']\n120 True\nTrue\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "class_cells": {
+      "case_sha256": "5d49b26bdc2dc0789ae6bef3120892829f39bcb1e3e98e8e6bbfa52dd09f82b9",
+      "source_sha256": "b299d9894e4ab331c4517ca0b65b9e7b19e55d089601a6cc4234fb0699f8a6e5",
+      "input": "check_class_cells.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "['base', 'Second', 'decorated'] True\nTrue\n('__class__',)\nTrue\nmissing class cell\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "class_hooks": {
+      "case_sha256": "4896661cdbc8e9b51269d3dfdc3c5d52321e8c254a1ad69192c592229cbbfba5",
+      "source_sha256": "980d9ae690f911a9f17a41414459f1fba52d4a550e16d97de8cf0e1a987a1da8",
+      "input": "check_class_hooks.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "['Result', 'ok', 7]\nbases 1 True\nTrue True demo ('Target', 80)\n4 dynamic New\nnew Made\n7\nrejected\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "class_reentry": {
+      "case_sha256": "575dffcb2ab09a2aed72a1f700cc28b201e15cd19c15431224a2499eb7ce3658",
+      "source_sha256": "28e2d456f111bbaa89e853934899c7fc7e8eee80d0ed53859b0e8a922c651e40",
+      "input": "check_class_reentry.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "16 Alt alternate\n12 base\n15\n25 5\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "class_replace": {
+      "case_sha256": "e39ea142582567bbf8b228b687ec286195cfcf6e66f141db23bd81b4cfa3cd18",
+      "source_sha256": "ea048baa99096d08d2abd31815a514bf3f9ab387af67d8a7f1800d96c828d576",
+      "input": "check_class_replace.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Second 4 second first True False True\nblocked Second\nblocked Second\nblocked Second\n1 2 Y\nslots 1 2\nLL [1, 2, 3, 4]\n['second'] True\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "cleanup_edges": {
+      "case_sha256": "52ffdcefe61ca284d7757f5f979a9966af0b8a0a7b9fbc20d811fc84157078fc",
+      "source_sha256": "58d790d3d7ad830179910404ab18a9610faa0bc6c5cca30b15350141584b3253",
+      "input": "check_cleanup_edges.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "['drop arg', 'handler', 'drop list', 'nested', 'finally']\n['drop arg', 'handler', 'drop list', 'nested', 'finally', 1, 'close break', 'after', 'cleanup', 'close nested']\n['drop arg', 'handler', 'drop list', 'nested', 'finally', 1, 'close break', 'after', 'cleanup', 'close nested', 'drop iter']\n['drop arg', 'handler', 'drop list', 'nested', 'finally', 1, 'close break', 'after', 'cleanup', 'close nested', 'drop iter', 'close counter']\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "closure_cells": {
+      "case_sha256": "2db4bc8ef577bf1d2e32692310e86687c2c578fa054769dc773947ac3e2b7354",
+      "source_sha256": "21c0bf9c8edd1b43f7a0d50e57efc853d4059fe7bf60da0e2247553522932924",
+      "input": "check_closure_cells.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "('z', 'a', 'inner', 'x', 'y') ('a', 'x', 'y', 'z')\n(6, 4, 3, 5) (6, 4, 7, 5) [6, 4, 7, 5]\nTrue\nTrue\nNameError\nempty\n(6, 20, 7, 5)\nTrue\n8\nempty\n7.0 True\n10\nok 21\n42 42\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "codecs": {
+      "case_sha256": "598ddbf4e4cef242f896f965a85171083cb6945ecb1fb8ec77c07b68bde459b5",
+      "source_sha256": "562f0ebb8d02e35db979e1a869b5b6f6cd175938b26da9d56d96bae35d7a9b66",
+      "input": "check_codecs.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "utf-8 c3a6e6b189f09f9982 True\nutf_8_sig efbbbfc3a6e6b189f09f9982 True\nutf-16 fffee600496c3dd842de True\nutf-16-be 00e66c49d83dde42 True\nutf-16-le e600496c3dd842de True\nutf-32 fffe0000e6000000496c000042f60100 True\nutf-32-be 000000e600006c490001f642 True\nascii ignore b''\nascii replace b'???'\nascii backslashreplace b'\\\\xe6\\\\u6c49\\\\U0001f642'\nascii xmlcharrefreplace b'&#230;&#27721;&#128578;'\nascii æ汉🙂 0 3 ordinal not in range(128)\nlatin-1 ignore b'\\xe6'\nlatin-1 replace b'\\xe6??'\nlatin-1 backslashreplace b'\\xe6\\\\u6c49\\\\U0001f642'\nlatin-1 xmlcharrefreplace b'\\xe6&#27721;&#128578;'\nlatin-1 æ汉🙂 1 3 ordinal not in range(256)\na��\na\na\\xff\\xea\\x80\nutf-8 b'a\\xff\\xea\\x80' 1 2 invalid start byte\nb'\\xe6??' æ??\n",
+          "stderr": "",
+          "files": {
+            "latin.txt": {
+              "bytes": [
+                230,
+                63,
+                63
+              ]
+            }
+          },
+          "status": 0
+        }
+      ]
+    },
+    "complex_math": {
+      "case_sha256": "fa5b109499b0bca41fbe72cf5a0bd2400b4403fa6e1f1c3e85b570c56f4c225b",
+      "source_sha256": "0204a4cd4ef055562584c85d5e199bc669f8568a4f64b09451e531c72a59abc1",
+      "input": "check_complex_math.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "-6 (-1-0j) (0.0004216035894521619+0.0001715419027353268j)\n-5 -1j (0.00032858147069834336+0.0016078945738271391j)\n-4 (1+0j) (-0.004166520780084731+0.004201533559749309j)\n-3 (-0+1j) (-0.020937642239417388-0.004096495220755576j)\n-2 (-1-0j) (-0.029585798816568046-0.07100591715976332j)\n-1 -1j (0.15384615384615385-0.23076923076923078j)\n0 (1+0j) (1+0j)\n1 1j (2+3j)\n2 (-1+0j) (-5+12j)\n3 (-0-1j) (-46+9j)\n4 (1+0j) (-119-120j)\n5 1j (122-597j)\n6 (-1+0j) (2035-828j)\n7 (-0-1j) (6554+4449j)\n(-0-0j) (-0+0j) (1-0j) (4-0j)\n0.5j -2j (0.08+0.44j) 3j (2-1j) 2j\n(1+4j)\nTrue\nFalse\nFalse\nTrue\nFalse True True\nZeroDivisionError\nZeroDivisionError\nOverflowError\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "containers": {
+      "case_sha256": "de63535a17e7ee44248b9160f29e9c7fa5786518cd72cd095f189f24c24e816f",
+      "source_sha256": "b9ab17d195b57882483e471c429c1de27b26f206cb153547f6e2ee5b73575256",
+      "input": "check_containers.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "[9, 3, 4] 4 9 1\n[('c', 4), ('a', 2)] 8 ['a', 'a', 'b', 'b', 'c', 'c', 'c', 'c'] 0\n{1: ['a', 'b']}\narray('h', [-1, 2, -300]) ffff0200d4fe [-1, 2, -300]\n-255 b'\\xab\\x12\\xcd'\n{'a': 4, 'b': 4}\nA1B\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "contexts": {
+      "case_sha256": "9439144110ee97fb37557fa3b9cd5b11a8594941b2907a92099aa01f94ef790d",
+      "source_sha256": "61db9eb88133e6f69b61c55a0548e1dd45888ba7921827084504a8e4df6bb05d",
+      "input": "check_contexts.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "enter 1\nenter 2\ncatch 'missing'\nleave 2\ncallback\nleave 1\nhello\nfinished\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "copy_graph": {
+      "case_sha256": "08927d7c7eee73cbfee1e1784f5df167d1c75581182a7849d3379a1aba7f3ff4",
+      "source_sha256": "f6aea03ea506256327fb4927bfcc082243cd5edefbe6e74b920eb59261045d2a",
+      "input": "check_copy_graph.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "False True\nFalse True True\na False\nTrue True\n7 8\nItem(name='a', weight=4) Item(name='a', weight=2)\nunsupported type\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "dataclass_slots": {
+      "case_sha256": "b95277d65a9c793eaf9ce5800f28a360b8a44966d7d3d8a8e9e8e870d4227b2c",
+      "source_sha256": "890fbc8100663a3ae9c0bf03228de351d8b54f4adbcccda3a60195fbf8347463",
+      "input": "check_dataclass_slots.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Job(id=3, status='ready', seen=[]) False {'status': None, 'seen': 'observations'} ('id', 'active')\n[('id', False, {}, None), ('status', False, {}, None), ('seen', True, {'m': 1}, 'observations')]\n{'id': 3, 'status': 'ready', 'seen': []} (3, 'ready', [])\nrequires active\nJob(id=5, status='waiting', seen=[])\nkeyword only\nFrozen(x=7, y=9) Frozen(x=7, y=2) True True\nFrozenInstanceError\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "dataclasses": {
+      "case_sha256": "8eb20b1c198e45c49ec707b2cac3ce23a319df182c3c5ef290f734120842671a",
+      "source_sha256": "ea6f888ddd32f4d70d224521f0df9e3c981001a242d3257816566fe722d93f82",
+      "input": "check_dataclasses.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Item(key=1, name='new', labels=[]) Item(key=2, name='new', labels=['b']) True True\n{'key': 2, 'name': 'new', 'labels': ['b']} (1, 'new', []) ['key', 'name', 'labels']\nFalse\nfrozen\nmatch\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "dict_views": {
+      "case_sha256": "761ab32fcfc6acd27b0a4dae4b5616ef810556d4f76e7818d7fe15d337182128",
+      "source_sha256": "2eca766ce07b0c979f9ea65946c99b3a0f58e2ecdf13e5542f3da6d8e52d98d5",
+      "input": "check_dict_views.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True False True True True\n['b'] ['a', 'b', 'x', 'y', 'z'] ['c'] ['b', 'c']\n[('a', 1)] True\n['a', 'b', 'c'] [('a', 1), ('b', 2), ('c', 9)] 9 True\nTrue False [('b', 2)]\nTrue False\nFalse False\ndict_items\ndict_keys\nTypeError\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "digit_limits": {
+      "case_sha256": "cf5f5e29b9f3dde1b2983a975e71fd34b2f902aea02c1e3efc01e2ea049811ea",
+      "source_sha256": "ee4cab17a0d0983c923d13f9a852b0fa49dfba40a66eaf100ff4fbe21ecc90f2",
+      "input": "check_digit_limits.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "4300 4300 640\ntoo small\nlimit\nlimit\nlimit\nlimit\nlimit\nlimit\n640 534 3202\n641 641\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "discarded_generator": {
+      "case_sha256": "b177d2d66f8df84aff7f1da5fb5242034b7babfcd6a6956a54e9eb1a5c46084b",
+      "source_sha256": "e142e5f6aa79ca0d9cf6765ba567105eebb46c549a5c9bc2a6024481f5da6da4",
+      "input": "check_discarded_generator.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "1\n[1]\n[1]\n3\n[1, 3]\n[1, 3]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "enums": {
+      "case_sha256": "06cb8c5e4cb5e198c29dddae5f5489b36b23f51bc7b72f52de86bed6d976c1ca",
+      "source_sha256": "f4f9beca6ce4b93f6829b9f6c5d01af7cbfbac62085c363f63d8517bdd76b911",
+      "input": "check_enums.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "<enum 'Color'> 3 <Color.RED: 1> Color.BLUE 3\nTrue True ['RED', 'BLUE', 'AZURE', 'GREEN'] ['RED', 'BLUE', 'GREEN']\nTrue True False\nValueError\nValueError\nAttributeError\nAttributeError\n2 <Rank.GOOD: 1> True 2 True 7\nread_only w READ_ONLY True\nBits.R|X <Bits.R|X: 5> True False [<Bits.R: 1>, <Bits.X: 4>] Bits.W\nFalse 2 True\n3 <Permission.R|W: 3> R\n2 Dynamic.THREE Dynamic\nbad (200, 'ok')\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "exc_identity": {
+      "case_sha256": "52260d61448da01f2b65e6c0555787bae9330605cc68c4eb3e3183eefe09c348",
+      "source_sha256": "8c6f9058fec4bdf120ac860252c7303e42eec07ee37d8316df87c652d2755bfd",
+      "input": "check_exc_identity.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "[] 42\nspecific (2,)\nFalse\nFalse\nUnsupported 4\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "exception_protocol": {
+      "case_sha256": "299a9f1f3e06e9af8e578dad2e6726340dac4f46e877f0222c42e586a51b4384",
+      "source_sha256": "e840cd1d9dac811fff3f1f32a925cf10be3c582ffa91d1546adeef0e60a16172",
+      "input": "check_exception_protocol.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "[403] denied ApiError('[403] denied') ('[403] denied',) 403\n['local', 'two'] 7\nTrue <module>\nTrue True\n('changed', 5) ('changed', 5) RuntimeError('changed', 5)\nTrue True\nTrue True\nnotes must be text\ngetset_descriptor BaseException args\nwrong receiver\ngetset_descriptor BaseException __cause__\nwrong receiver\nmember_descriptor OSError errno\nwrong receiver\nmember_descriptor SyntaxError lineno\nwrong receiver\nmember_descriptor StopIteration value\nwrong receiver\nmember_descriptor ImportError name\nwrong receiver\nexample (2, 'missing') {'filename': 'shadow', 'args': ('wrong',)}\nother {'filename': 'shadow', 'args': ('wrong',)}\nNone {'filename': 'shadow', 'args': ('wrong',)}\ncharacters_written TypeError\ncharacters_written missing\ncharacters_written ValueError\ncharacters_written 1\ncharacters_written missing\ncharacters_written AttributeError\nstart TypeError\nstart -1\nstart OverflowError\nstart 1\nstart TypeError\nstart TypeError\n32 kept\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "features315": {
+      "case_sha256": "4b80d22c54a087201a398e3673fc7ce675d255be0e4676b3cb08b279822c0c52",
+      "source_sha256": "e787f976d435d2dbeb136efe32aa0330c24907b2207b7631f32f1ded1bcb6bd4",
+      "input": "check_features315.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "sentinel <empty> MISSING __main__ True\nFalse\nfrozendict({'a': 1}) frozendict() True frozendict({'a': 1, 'b': 2}) {'q': 4, 'a': 1}\nfrozendict({'a': 9, 'b': 9, 'c': 9})\n7\nfrozen\n[1, 2, 3, 1]\n[1, 2, 3]\n[1, 2, 3, 1]\n{'a': 3, 'b': 2}\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "files": {
+      "case_sha256": "1979429e50d9b940c3a37ec044652434280e39471bb1177b2843c1caba721e57",
+      "source_sha256": "de84e17e16c8bde4310ae04f39095b2818d681b1478f138fd28697364058182c",
+      "input": "files.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "data/test.a.json data test.a.json test.a ['.a', '.json']\n9\n['你好', 'alpha'] True 13\n13 ['test.a.json']\n('data/test.a', '.json') /z/file\ntest.a.json data/test.a.txt\n0001 14 0e0f\nTrue\n['data/test.a.json']\n",
+          "stderr": "",
+          "files": {
+            "data/": null,
+            "data/binary": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f",
+            "data/test.a.json": "你好\nalpha\n"
+          },
+          "status": 0
+        }
+      ]
+    },
+    "finalize": {
+      "case_sha256": "2f31bd7ad9f57964a48285b54b863456b8060eb2dcd40536e2c55d922a657d57",
+      "source_sha256": "164b6a4333d1b34e80453a89d8bf70fd09472ea105b50f77c10724104a248f0a",
+      "input": "check_finalize.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "False\n['bare']\n['bare', 'cycle'] True True\n['bare', 'cycle']\n['bare', 'cycle', 'added']\nTrue\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "function_code": {
+      "case_sha256": "72dda25f8c0319158e3f5a49f3a6626c99c644964ffb239ed3d87868f05fe79b",
+      "source_sha256": "3cd5d8ad21ef4a529a0a1e1375cfdca8222c55ea1c41cd6a004cb16cfc6383cd",
+      "input": "check_function_code.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "go add lib 23 True\nother sample.py 7\n35 7 True\n12\n60\n12\nincompatible\ninvalid\nbad cell\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "functions": {
+      "case_sha256": "e31141e6ea186c18c54cd7a6357dabcb011a80786c2e20641be1059d5700abfc",
+      "source_sha256": "c9d47a174b67235bc02f038857d1f6d991e8950ae413e589bbbdf04df45607e3",
+      "input": "check_functions.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "{'tag': 'yes'} (2,) {'c': 3} True\nTrue f 3 2 1 1 ('a', 'b', 'c', 'args', 'kw')\n(5, 6, (), 7, {}) (8, 9, (10,), 0, {'a': 2})\n(4, 9, (), 7, {}) (1, 8, (), 7, {})\nTrue f the doc True yes (5, 6, (), 7, {})\nrequired\ndefaults type\n4 4 x\n6 C\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "futures": {
+      "case_sha256": "c74091fc60fcb37dfecb4e902bba44791e91ad5532f002da2860a1139572b86d",
+      "source_sha256": "c149277c39033f341b2232eb66eb1b29960afef9fd69e58df99fd4f7dbd4bed3",
+      "input": "check_futures.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "_Feature((3, 7, 0, 'beta', 1), None, 16777216) (3, 0, 0, 'alpha', 0)\n{'a': 'Something'}\n{'x': 'A', 'return': 'list[A]'}\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "generator_metadata": {
+      "case_sha256": "bef57a355818aef073c7a9b1ce1a9bb9b562ba526540842788e30f4d9fbd3962",
+      "source_sha256": "f841d1fde5797401ea1b9fb060fff3b621c82461015956447e73134b2cf4591e",
+      "input": "check_generator_metadata.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True GEN_CREATED {'n': 7}\n41 GEN_SUSPENDED True\nTrue 8\n8 None [-7]\nGEN_CLOSED {} None\nCORO_CREATED foo\n123 CORO_SUSPENDED True\n10 CORO_CLOSED\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "graphemes": {
+      "case_sha256": "e45fae8059f36bd9c8ab28ac3a1bd871128ef1c31c95f231a5ead3249ca7860d",
+      "source_sha256": "0047769e8d017ef2fee9b20b65ecef50cfc45c87f379c8207605e8a1768ee193",
+      "input": "check_graphemes.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "GraphemeBreakIterator True\nSegment <Segment 0:2> '🇨🇳' 0 2 True\nSegment <Segment 2:3> '⚡' 2 3 True\nSegment <Segment 3:7> '👩🏽\\u200d🔬' 3 7 True\nSegment <Segment 7:9> 'é' 7 9 True\nSegment <Segment 9:13> 'क्\\u200dष' 9 13 True\nSegment <Segment 13:15> '\\r\\n' 13 15 True\nSegment <Segment 15:16> 'X' 15 16 True\n[] GraphemeBreakIterator\n[(3, 4, 'd'), (4, 6, 'é')]\n'🇨' Regional_Indicator None False\n'🇳' Regional_Indicator None False\n'⚡' Other None True\n'👩' Other None True\n'🏽' Extend Extend False\n'\\u200d' ZWJ Extend False\n'🔬' Other None True\n'e' Other None False\n'́' Extend Extend False\n'क' Other Consonant False\n'्' Extend Linker False\n'\\u200d' ZWJ Extend False\n'ष' Other Consonant False\n'\\r' CR None False\n'\\n' LF None False\n'X' Other None False\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "group_methods": {
+      "case_sha256": "1e5c0f4b959a60a0f44b996e6ec283e3bb0420adbd6c3caef0ba871db4c24c65",
+      "source_sha256": "19434c0216aa8e703df1ed58bc2e99e91201d8dbfb6e6f3387c3862954a43de4",
+      "input": "check_group_methods.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "('x', [ValueError(1), ExceptionGroup('n', [TypeError(), KeyError('a')])]) ExceptionGroup('x', [ValueError(1), ExceptionGroup('n', [TypeError(), KeyError('a')])]) x (2 sub-exceptions) (ValueError(1), ExceptionGroup('n', [TypeError(), KeyError('a')]))\nTrue (ExceptionGroup('x', [ValueError(1)]), ExceptionGroup('x', [ExceptionGroup('n', [TypeError(), KeyError('a')])])) x (1 sub-exception)\n('x', [ValueError(1)]) ('x', [ExceptionGroup('n', [TypeError(), KeyError('a')])]) False ['note']\nExceptionGroup('x', [ValueError(1), ExceptionGroup('n', [KeyError('a')])]) None\nExceptionGroup('x', [IndexError()])\nBaseExceptionGroup ['ExceptionGroup', 'BaseExceptionGroup']\n['Special', 'Special']\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "hash_keys": {
+      "case_sha256": "4cefb0a7b158c45173c528c4cae2f2950e9903873892f6def0a9c2343766970a",
+      "source_sha256": "683caa5842b0974603e8147c78501b9e9650a54dd5f347d8307eb5c59f660986",
+      "input": "check_hash_keys.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "0\n0\n-2\n1152921504606846976\n-288230376151711744\n2266965721169862959\n2170758078822671208\n461168601842738689\n16777216\n465278570183583362\n314159\n-314159\n2000007\n-1614090106041984518\n-550893221233808430\n1 third third third 1 two 1\n0\n1 third third third 1 two 1\n0\n1 third third third 1 two 1\n0\n1 third third third 1 two 1\n0\n1 third third third 1 two 1\n0\n1 third third third 1 two 1\n0\nTrue\nTypeError\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "import_hooks": {
+      "case_sha256": "492f8c83a7456c42bb4a64daab97ea6195bf4c70704bcaa00f5fb4c03057f071",
+      "source_sha256": "7c696a6ce4f13011b790a4dfe6efe2195c304c4044bbda44f6e0da2daa6dd804",
+      "input": "check_import_hooks.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True True time 7.0\n[('math', True, None, 0), ('math', True, ('pi', 'sqrt'), 0), ('lazy', 'time', None), ('math', False, None, 0)]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "instance_state": {
+      "case_sha256": "c1cebdf5eb1f0ee8ecc6d2763045d51e3ff2f1b399c5cc23bf649c0d099d5c68",
+      "source_sha256": "f1cce09dedb91afa862eb45274682b096ace1b616870ffda9f7af7e54e97464a",
+      "input": "check_instance_state.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True False 4 {'x': 3}\n{'z': 9}\n3 True\ndictionary only\n{} {'x': 3}\n8 True\n{'test': 10}\nTrue\nslots\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "iterator_state": {
+      "case_sha256": "f7d516886d4b641747258262fc936da0134c722cbfc53152f8f0e5a88a5435f9",
+      "source_sha256": "f831929db8ea999c99829d13feaf74db473ecc2c197ddcec8b26386199bf3a2f",
+      "input": "check_iterator_state.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "list_iterator 3 [4, 5] [4, 5] list_iterator\ntuple_iterator 1 [2] [2] tuple_iterator\nbytes_iterator 97 [98, 99] [98, 99] bytes_iterator\nstr_iterator 艺 ['术', '👋'] ['术', '👋'] str_iterator\nrange_iterator 0 [3, 6] [3, 6] range_iterator\nlongrange_iterator 9223372036854775806 [] [] longrange_iterator\nlongrange_iterator 36893488147419103232 [36893488147419103233, 36893488147419103234, 36893488147419103235, 36893488147419103236, 36893488147419103237] [36893488147419103233, 36893488147419103234, 36893488147419103235, 36893488147419103236, 36893488147419103237] longrange_iterator\n7 [8, 9, 10, 11]\nTrue ('',) []\nTrue None\nTrue\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "iterators": {
+      "case_sha256": "2445e96a3b88a790848a2a5385e9a602d3fb501e74ab000782032401ae92d4a4",
+      "source_sha256": "ea0ef7a628bb50c072bf8ad5284f19f662e1f0571ed39418daf82df344db495c",
+      "input": "check_iterators.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "[11, 17, 23, 29]\n[1, 2, 3, 7, 7]\n[('A', 'AAA'), ('B', 'BB'), ('A', 'A')]\n[(0, 1), (2, 3), (4,)] [0, 1, 3, 6, 10]\n[('a', '1'), ('b', '2'), ('?', '3')]\n[(1, 2), (1, 3), (2, 1), (2, 3), (3, 1), (3, 2)] [('a', 'b'), ('a', 'c'), ('b', 'c')]\n[('a', 'a'), ('a', 'b'), ('b', 'a'), ('b', 'b')] ['a', 'b', 'a', 'b', 'a']\n0 [0, 1, 2, 3] [1, 2, 3]\n16\n64\n[4, 3, 1]\n55 CacheInfo(hits=8, misses=11, maxsize=8, currsize=8)\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "json": {
+      "case_sha256": "240824fe4ead08b86a619e802fc806e40942cfc03f8ddb3b4f1c7ec6fd86f862",
+      "source_sha256": "ad4e6a7c6bcc7171ff4d72e6f3d52d4067b11350137cd3a04979d3ae905551fd",
+      "input": "json_roundtrip.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "{\"s\": \"ok\\ud83d\\ude80\\n\\t\\\"\\\\\", \"\\u4e2d\": [1, -3, 1e-09, null, true, false, 1237940039285380274899124224]}\n{\n  \"中\": [\n    1,\n    -3,\n    1e-09,\n    null,\n    true,\n    false,\n    1237940039285380274899124224\n  ],\n  \"s\": \"ok🚀\\n\\t\\\"\\\\\"\n}\nTrue\n[('a', 1), ('a', 2)]\n['123', '1.25']\n[NaN, Infinity, -Infinity]\n{\"false\":1,\"null\":3}\n{\"kept\": 7}\nTrue\nExpecting value 5 1 6\nExpecting property name enclosed in double quotes 1 1 2\nExpecting value 8 2 2\nIllegal trailing comma before end of array 2 1 3\nIllegal trailing comma before end of object 9 1 10\nExtra data 5 1 6\nUnterminated string starting at 0 1 1\nExpecting value 0 1 1\ncycle\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "lazy_annotations": {
+      "case_sha256": "b28a38c46fe8a087860cd8fbba67b71aa554f885b43901ecd2a63238911b11c6",
+      "source_sha256": "9bc167f4c21ffd5118a7f4e617b45863037fa084da3483036ea18e7c3fdb50b1",
+      "input": "check_lazy_annotations.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True fetch\nForwardRef True\n{'x': 'Later', 'n': 'int', 'return': 'list[Later]'}\ndeferred\nTrue\nTrue\nformat\nTrue\ncustom 1\n{'x': <class 'bool'>} {'x': <class 'bool'>}\n{'count': <class 'int'>} {'count': 'int'}\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "lazy_policy": {
+      "case_sha256": "b8a7553e5538bdd09f2cf311df78658315ba163304c0055522828ce9259d833a",
+      "source_sha256": "8fb4a89a5277a7893db3a4954f31272faf582ee0d6c25d096cc750ce8716c2b8",
+      "input": "check_lazy_policy.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "normal None\nfrozenset True\nTrue True time\n[('sys', None), ('time', None), ('fractions', None), ('fractions', ('Fraction',))]\nTrue <lazy_import 'fractions.Fraction'>\nTrue True\nfractions True\nTrue\n1/2 True\nFalse False\nTrue True [('time', None), ('math', None)]\n[('sys', None), ('math', ('pi', 'sqrt'))] True 3.0\nTypeError mode must be a string: 'normal' or 'all'\nValueError mode must be 'normal' or 'all'\nValueError filter provided but is not callable\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "literal_pool": {
+      "case_sha256": "998f1476a1c89629dcfa17b28ad51dbfdce0dfbfb350fe2e27a63a62049e6d53",
+      "source_sha256": "b137dbf7513bf265152d8ab18e6b77f8c0a889d65c21d9455574bf66c1cfb3f2",
+      "input": "check_literal_pool.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "[(10, 1), (20, 2), (30, 3)] {0: 'd', True: 'c'} [1, 2, 3, 4] False False False\n(None, True, False, Ellipsis, 0, -123, 2.5, -0.0, 2j, (-0-3j), 295147905179352825855, -4503599627370495, ('λ', b'test')) True\n1\n3\n1\n2\n[1, 2, 3] {1: 2, 3: 4, 5: 6}\n([5],) ([],) False\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "locals_snapshot": {
+      "case_sha256": "f1f6141eee33e701e95da5ba0f2443e55669608f2e298eab742f600396d9f8bc",
+      "source_sha256": "d52dcfb709acfc6018944072d13b40f17d38fb195f24f606ac9b49db9483d0be",
+      "input": "check_locals_snapshot.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "3 ['first', 'last', 'second'] False\n9 6\nTrue\n8\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "mapping_proxy": {
+      "case_sha256": "30a8cf4389a0f006f2581312031195a3fe676fdbb2154c4ed9190e5ee882e260",
+      "source_sha256": "0dba7f235fc777a98669d5952d5487a25f5c9e872e517579acf3af881849cfd2",
+      "input": "check_mapping_proxy.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "mappingproxy 4\n8 True\nAttributeError\nTypeError\n8\n{'a': 1, 'b': 2, 'c': 3} mappingproxy({'a': 1, 'b': 2, 'c': 3}) 3 True False\n['a', 'b', 'c'] {'a': 1, 'b': 2, 'c': 3, 'd': 4} 2\n{'a': 1, 'b': 2, 'c': 3} {'a': 1, 'b': 2, 'c': 3} {'a': 1, 'b': 2, 'c': 3}\n1 {'b': 2, 'c': 3}\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "math": {
+      "case_sha256": "21f3ff8783830b3d4ca08b420e796754a27b61786a1f44fe18385da7f4ff9842",
+      "source_sha256": "798c69a7e1006ed36580485113e9d9c4400e39daf4039ebd183c92d8160a999a",
+      "input": "check_math.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "263130836933693530167218012160000000 145422675 1320 9 6\n1427247692705959881058285969449495136382746624 1100.0\n3.25 24\n2 -2 -1 (0.75, -1) 0.375\n5.0 5.0 True\nTrue True 1.0000000000000002 2.220446049250313e-16\nValueError\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "math_precision": {
+      "case_sha256": "cf594439b66f431e5586044eb2f699cc437ded8fe1c235d88c3eb8fa984bf67f",
+      "source_sha256": "ce5f3dd11b63ac975ca96bd87663476dc882028eecfa7a8f1a75febd7fd6ad4d",
+      "input": "check_math_precision.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "2048.0 1.5 4\n2.179449471770337 2.179449471770337\n1e-323 1.4142135623730951e+308\nTrue False False\nFalse False False\nTrue True False\nFalse False False\nFalse False True\n-0.0 0.0 1.0\nexpected a positive input\nexpected a positive input, got -1.5\nexpected a nonnegative input, got -2.0\nexpected a number between -1 and 1, got 1.0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "merge_protocol": {
+      "case_sha256": "a343799c2d6afcd3c5e96a8f9f2d517447efef71e58edbfe8af178fc49b24452",
+      "source_sha256": "cd4e90a1bf8e3b6cb9c56f828374688a6df3700ab44305bbc182979b7435bcc3",
+      "input": "check_merge_protocol.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "{'a': 'aa', 'b': 'bb'}\n{'a': 'aa', 'b': 'bb', 'x': 1}\n['keys', 'a', 'b', 'keys', 'a', 'b']\n{'k': 1}\nmapping required\n['keys', 'a', 'b', 'keys', 'a', 'b', 'keys']\nkeywords\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "metaclass": {
+      "case_sha256": "ada577a05268780978cc995500591c041a343b8bb7b81315233d83e09a8933e9",
+      "source_sha256": "6ad8773d3701e897777f6e878e58c9474735f4a7b12a3eb651b0311cf0c642a3",
+      "input": "check_metaclass.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Meta (3, 'C') CC ('D', 'test') 49\nTrue False True False\n[('prepare', 'C', {'index': 3}), ('body', 6), ('new', 'C', 12), ('set_name', 'C', 'field'), ('base', 'C', 3), ('init', 'C', 3), ('prepare', 'D', {'index': 5}), ('new', 'D', 7), ('base', 'D', 5), ('init', 'D', 5), ('call', 'D', (7,))]\nconflict\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "metadata_class": {
+      "case_sha256": "3307edce2298403a245ecfe73361046c1798c37a34b2771aa22515798a752802",
+      "source_sha256": "355b5ed0325671eeb73ca0c704ef0442f29924029ccd40e9502b5d43fc0f0a82",
+      "input": "check_metadata_class.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "2 ('w', 'x', 'y', 'z') ('inner',)\nFalse customized\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "namedtuple": {
+      "case_sha256": "05e2f8d6054c64d93ce9f00d0b1a98fd223533b9fd11f0961692b0bba1253b2f",
+      "source_sha256": "cae5ea072d49c7f7cd27934ff6421014c2610b2c25a79301d434d3cee3a1b4b6",
+      "input": "check_namedtuple.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Point(x=3, y=7) 3 7 ('x', 'y') {'y': 7}\n{'x': 3, 'y': 7} Point(x=4, y=5) Point(x=3, y=2) Point(x=8, y=7)\n(3, 7) True True False\n3 7\n('foo', '_1', '_2', '_3') R(foo=1, _1=2, _2=3, _3=4)\nbad\nbad\nbad\nChainMap({'x': 2}, {'x': 4, 'z': 3}) {'x': 2, 'z': 3} ['x', 'z'] {'x': 1, 'z': 3, 'y': 8}\nChainMap({'x': 4, 'z': 3}) 3 False\nCounter({'b': 5, 'a': 2}) True True Counter({'a': 2})\nTrue defaultdict(<class 'list'>, {'name': ['hi']}) True\nOrderedDict({'a': 2}) False ('b', 3)\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "numbers_text": {
+      "case_sha256": "fab779a3debd5457400b22c620e731a04efdfe6bddee00c86d5087763746ba0f",
+      "source_sha256": "35357716c8f66a23b7a2da0cd8d0e8cc100073f033e0a530fff1082d2054b6d2",
+      "input": "check_numbers_text.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "123\n12\n0\nValueError\nValueError\nValueError\n-12\n50\nValueError\n12.3\n-inf\n120.0\n-0.0\nValueError\nValueError\nValueError\nValueError\nValueError\nValueError\n2.75\n0.1\n(0.01+12j)\n-3.2j\n-1j\nValueError\nValueError\nValueError\nValueError\n(1+9j)\n(-0-0j)\n255\n1\nbad\n0\n-57\nbad\n35\n(1, 1) 1 1 1\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "numeric_factories": {
+      "case_sha256": "6efe6804802041381c55e5643f09a2c900b562b43fe47596afc6ff13edf2165f",
+      "source_sha256": "63268d5056575233c55f2a693db7476e70a5e92e7997f2b224e846bd54eda008",
+      "input": "check_numeric_factories.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "IEEE, little-endian IEEE, little-endian\n2.0 (2+0j) (4+1j)\ntype\ntype\nformat\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "numeric_protocols": {
+      "case_sha256": "bcc176c474c9fd76ba82358008e97cd741426594eeee1166d6b4c1799893dff8",
+      "source_sha256": "f5df041d9d3d6e8414a085915a3023f8089b667bacbf7d2d17561de5bc144845",
+      "input": "check_numeric_protocols.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "3 3.0 (3+0j) 0x3 0b11 [0, 1, 2]\n-2.5 (3+4j) (0, 'rounded') (4, 'rounded')\n(9, 17) (7, 5)\n('pow', 4, None) ('pow', 3, 5) ('reversed', 10, 13)\n11 4 -5 0 -2\nduplicate or invalid\nduplicate or invalid\nduplicate or invalid\nduplicate or invalid\nduplicate or invalid\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "package_roots": {
+      "case_sha256": "9a117f1d9bc8d70881989440ac9414632b2c907d8e0c919318d6ef1f9aa33e97",
+      "source_sha256": "5c2d716aefe2ce5c559bd32c469a94357a355d4ef66b286a75cce27989b1ea1b",
+      "input": "packages/entry/main.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "first first and second True selected\nblocked owner.unrelated\nselected\nTrue\n3\nshared owner shared\nTypeError\nImportError\nValueError\nunused\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "partial_dispatch": {
+      "case_sha256": "86671fa5fabc68bee41086fc4059d4081717784c7580ccdeda03871a3fe5274d",
+      "source_sha256": "2d05d7a1acb281e8dd04b96b767768aac0b4a272a2f074d1cf1e08d3a931fe42",
+      "input": "check_partial_dispatch.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "((3, 1, 4, 2, 5), {'name': 'alice'}) ((9, 1, 8, 2, 7), {'name': 'alice'}) True (9, 1, Placeholder, 2, 7)\n((1, 1, 2, 2), {'name': 'bob'}) True\nbad partial\nbad partial\nbad partial\n8 5\nTrue\n['number', 'text', 'container', 'container', 'default'] True\n5 default\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "partial_state": {
+      "case_sha256": "bc4513786915adf9845e456ad45f58e19e8fca8e33878a92d33fc21af61ca808",
+      "source_sha256": "944405955eacdfe29b8de0a67487ac9ffaaa843672d7840d51e4d64d32234f5c",
+      "input": "check_partial_state.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "27 True True {'base': 16}\n27 True True {'base': 16}\n27 True True {'base': 16}\n27 True True {'base': 16}\n27 True True {'base': 16}\n27 True True {'base': 16}\n64\n8 27\nTypeError\nTypeError\nTypeError\nTypeError\n7 1\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "pipe_cleanup": {
+      "case_sha256": "3d367ba651ffec9949c0b4e873c534b55db3cc8b17ac784085080f1f2d006af1",
+      "source_sha256": "ee0c787dbf3c9d5a49c317bf77a14f444af64e89fdd66b7675b607c8872272f0",
+      "input": "check_pipe_cleanup.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True\nremoved True\ncancelled\nb'A'\nbroken\n1\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "prepared_anno": {
+      "case_sha256": "eb6441b86defc40acb819653902ce7cbf424d07c3cba9caa1571489514021fa7",
+      "source_sha256": "90faef77e5d5a2706d5a4be3c30bfb1a80530bd9387fd5c91e972a85ad83076c",
+      "input": "check_prepared_anno.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "A ['__module__', '__qualname__', '__firstlineno__', 'label', 'f', '__annotate_func__', '__static_attributes__', '__classdictcell__']\nTrue\n{'x': <class 'str'>}\n{'x': <class 'str'>} {'a': <class 'str'>, 'return': <class 'int'>}\n{'a': <class 'str'>} {'return': <class 'str'>}\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "prepared_dict": {
+      "case_sha256": "53084c44395dc4c4f25853522560c090850ffb3cb49486b547bbbef2fd28f0b5",
+      "source_sha256": "ded0c3ce066d6e07b5419d19ae16bfee556601f36d5f4820da1e2184eeabe055",
+      "input": "check_prepared_dict.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Trace ['__module__', '__qualname__', '__firstlineno__', '__doc__', 'count', 'seen', 'get', '__static_attributes__', '__classdictcell__', '__classcell__'] 25\n[('get', '__name__'), ('put', '__module__'), ('put', '__qualname__'), ('put', '__firstlineno__'), ('put', '__doc__'), ('get', 'config'), ('put', 'count'), ('get', 'count'), ('put', 'seen'), ('put', 'x'), ('del', 'x'), ('put', 'get'), ('put', '__static_attributes__'), ('put', '__classdictcell__'), ('put', '__classcell__'), ('get', 'count')]\n25 25 example 20 ('a', 'z')\nTrue\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "prepared_mapping": {
+      "case_sha256": "b0fced0509270dcb35e464198edaac3a489020254ebf566c67a820afd7114b37",
+      "source_sha256": "b9e8c5bcbaca6f8b817569a31b80b9fba680e93b8da43006d0b87aad71e06fce",
+      "input": "check_prepared_mapping.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "C ['__module__', '__qualname__', '__firstlineno__', 'a', 'b', 'saved', '__static_attributes__']\n10 100 False 10\nbad read\nreserved\nmissing\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "private_names": {
+      "case_sha256": "f7745f188eb6d937b9d9b5810a3e0fb2b0e2244a46ec0905918ddd14a81242b3",
+      "source_sha256": "9b187ed87f5008a8913c96ab9e73234b3aaf356c7141920c8793615458eada3c",
+      "input": "check_private_names.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "(21, [0, 7, 14]) (6, [0, 2, 4])\n21 4 False\n['_Private__text'] ['_Private__value']\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "proxy_reenter": {
+      "case_sha256": "837a59663bf567898191283474e8b24f2900ae204f36317b121b0e1893ef2a6a",
+      "source_sha256": "b4940dc3ec346dc7784d3268df5dcdb3da7eb449bd92480d27fa886c0b2337a3",
+      "input": "check_proxy_reenter.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "17\n['gone']\nexpired\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "queues": {
+      "case_sha256": "fbcc293895c810ffda87573dc3d7b4d98a310bd4787b7bf52ccf5fdf468995cc",
+      "source_sha256": "342bd3a1525f20725013fce9c626c0a626a23dc6e7e735a92560291fc73e22c8",
+      "input": "check_queues.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True False 2 [0, 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121]\nQueueShutDown\nQueueFull\n3 [8, 2, 5]\nQueueFull\n3 [5, 2, 8]\nQueueFull\n3 [2, 5, 8]\ncancelled\n17\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "random": {
+      "case_sha256": "8afac05dd28b88b8e692d495900b4a5d8af9e4fac591fef432696f635ee99217",
+      "source_sha256": "bf7dac3229a3dbc0b9129bf1697aab4db7b78298b55bb6f126bfc81916fb12a6",
+      "input": "check_random.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "0.827170565342314 74 1 822452735622736220378542475426422425029\n[0, 9, 7, 8, 5, 1, 4, 6, 3, 2] [5, 4, 8, 3, 1] 1\nc44847bf16170a505a99d2b0 0.32916483395702123\nc44847bf16170a505a99d2b0 0.32916483395702123\n['b', 'b', 'b', 'b', 'b', 'a', 'b', 'b', 'b']\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "readiness": {
+      "case_sha256": "8afbf61372e5a107397f22735f3614d6944fc34c0637f8c42e94f06cddf834be",
+      "source_sha256": "da02f7d8a9f6e067d567fd00163f2ffb9cf85a1462845760df020e549a40ab69",
+      "input": "check_readiness.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "False True\nempty 11\nwritable True\nreadable True\nb'ready'\nFalse False\nb'delaye'\nb'd'\nclosed 9\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "redirect": {
+      "case_sha256": "e972a16bf8b9bd4909063870219d360ce03649f1bfc41d435c0072cf6b6d18b6",
+      "source_sha256": "d5ad6a419eaf886f55c6b847d92671162ba826ad25414131a436a70fb32885ea",
+      "input": "check_redirect.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "[('write', 'start'), ('write', '-'), 'str', ('write', 'x'), ('write', '-'), ('write', '17'), ('write', '!'), 'flush']\ndone\nprefix->caught\n['truth', 'lookup', ('write', 'a'), 'lookup', 'separator', ('write', 'S'), 'lookup', 'str', ('write', 'x'), 'lookup', 'separator', ('write', 'E'), 'flush']\n['truth', ('attempt', 'first')]\n['truth']\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "reenter": {
+      "case_sha256": "9edb8143fe85b24094544a3e2933a8537838dbff0bb5968be72bbb8df173f10d",
+      "source_sha256": "acd67c0b6d5a4956b85a7062b0764f3099efd564fc4b1659ca2f0ed2e99c3832",
+      "input": "check_reenter.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "missing 0\n[2]\n[node0, node1, node2, [...]]\nend\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "regex": {
+      "case_sha256": "db354b53a9be6742dee9a4a5be53a185363f53f82e04c60b799171baac7bf01c",
+      "source_sha256": "6f4e86c7872c2429cda0358a6cea0f65697f7ffe4467218fbec674d0083ea55b",
+      "input": "check_regex.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "value=17 ('value', '17') {'key': 'value'} (3, 11) (9, 11)\n[('value', '17'), ('段', '93')]\n[(3, 11, ('value', '17')), (12, 16, ('段', '93'))]\n['a', ',', 'b', ';', 'c']\n记录 value:17，段:93\n('记录 18，段=93', 1)\na ab\n('unused', 'bb')\ninvalid\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "resurrection": {
+      "case_sha256": "9e66493968fba4e23468f25e9aee9ff8ac9562b4c4c4eb240ba610406c8827b4",
+      "source_sha256": "b61045a135a3754ebad280ab348bff513880892bf0aa16e6f4443a8c3b5dc590",
+      "input": "check_resurrection.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "['del rc'] True True\n['del rc', 'weak'] None\n['del rc', 'weak', 'weak', 'del cycle'] None True\n['del rc', 'weak', 'weak', 'del cycle', 'weak'] None\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "rounding": {
+      "case_sha256": "0c2e639cde9ed1d74dfb1b09bd24ef62f677d476b2bcd190509db3938e275ef9",
+      "source_sha256": "2f07999e24836309945c3c597c5b4a7794a9a8281cf37ce6fd89537bcb6568dd",
+      "input": "check_rounding.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "[0.0, 0.0, 0.0, 0.0, 3.0, 2.7, 2.67, 2.675, 2.675]\n[0.0, 0.0, 0.0, 0.0, 0.0, 0.2, 0.25, 0.25, 0.25]\n[-0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0, -0.0]\n[0.0, 0.0, 0.0, 0.0, 1.0, 1.2, 1.25, 1.25, 1.25]\n[0.0, 0.0, 0.0, 40.0, 35.0, 35.0, 35.0, 35.0, 35.0]\n[-0.0, -0.0, -200.0, -240.0, -245.0, -245.0, -245.0, -245.0, -245.0]\n[0.0, 2e+22, 2.5e+22, 2.5e+22, 2.5e+22, 2.5e+22, 2.5e+22, 2.5e+22, 2.5e+22]\n[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1e-310]\n[0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.5, 0.4999999999999999, 0.49999999999999994]\n2.8\n1600 -1600 -200 200\n2 -4 88 0.0\nValueError nan\nOverflowError inf\nOverflowError -inf\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "scalar_effects": {
+      "case_sha256": "7310d8901ee7c797a644e9557c1d8267c82a6686ddc953c308e3813ebe71ba3a",
+      "source_sha256": "652ed67ffc81f2e1f70894f920fbf5d565f00529dc739e26278c4111a004dbef",
+      "input": "check_scalar_effects.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "8\nab\n4611686018427387905\n12\n[3, 5]\n[('add', 4, 8)]\n17 (range(0, 2), 3)\ncaught\ncaught\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "scalar_exit": {
+      "case_sha256": "9844ae8af8cea774aebbd41b7b04d2a3ff9430f0d99735f34f6986b12c2cd6dd",
+      "source_sha256": "eef817f04e2c6e1682470e2f9ff1bed09d19c9e99c66a08a51f6dc10d0f04d6a",
+      "input": "check_scalar_exit.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "0 0 0 1 False\n441 5005 173 -70 2\n10760600709663905128 172169611354622481768 3074457345618258640 -1537228672809129300 2\n-23058430092136939505 -50728546202701266923 -9223372036854775781 4611686018427387904 1\n-27670116110564327358 -154491481617317494718 -4611686018427387816 2305843009213693953 1\n3626777458843887524118531 9671406556917033397649412 1208925819614629174706182 -1208925819614629174706175 2\n11.0 35.0 11.25 -0.25 1\nunbound\n-2 -1\nZeroDivisionError\n0 1\n1 2\n-8 -7\n70 71\n2\n-3 -2\nZeroDivisionError\n-1 2\n1 3\n-9 -14\n69 72\n2\n-3 -2\nZeroDivisionError\n-1 2\n1 3\n-9 -14\n69 72\n4611686018427387904\n-4611686018427387905 -4611686018427387904\nZeroDivisionError\n-1 4611686018427387904\n-1 2305843009213693954\n-4611686018427387905 -658812288346769712\n-1 64953324203202754\n-4611686018427387903\n4611686018427387902 4611686018427387903\nZeroDivisionError\n0 -4611686018427387903\n1 -2305843009213693950\n4611686018427387896 658812288346769689\n70 -64953324203202543\n13835058055282163723 [3]\n44 [3, 3]\n77 105\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "signatures": {
+      "case_sha256": "54bce5b394911c55db5167c77b8ae75a826563324487c1fe10f906dbf92df07c",
+      "source_sha256": "5920c48b5103841fdb978617f8bff1c4ff96ca8ef7bbf98677318af2238d6b8e",
+      "input": "check_signatures.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "(a: int, b=3, /, c: str = 'hi', *a2, flag: bool = True, **kw) -> tuple <Signature (a: int, b=3, /, c: str = 'hi', *a2, flag: bool = True, **kw) -> tuple>\nHello\nworld\n[('a', 'POSITIONAL_ONLY', True), ('b', 'POSITIONAL_ONLY', False), ('c', 'POSITIONAL_OR_KEYWORD', False), ('a2', 'VAR_POSITIONAL', True), ('flag', 'KEYWORD_ONLY', False), ('kw', 'VAR_KEYWORD', True)]\nFullArgSpec(args=['a', 'b', 'c'], varargs='a2', varkw='kw', defaults=(3, 'hi'), kwonlyargs=['flag'], kwonlydefaults={'flag': True}, annotations={'return': <class 'tuple'>, 'a': <class 'int'>, 'c': <class 'str'>, 'flag': <class 'bool'>})\n<BoundArguments (a=9, b=4, c='yes', a2=(0, 8), flag=False, kw={'extra': 7, 'a': 4})> (9, 4, 'yes', 0, 8) {'flag': False, 'extra': 7, 'a': 4} (9, 4, 'yes', (0, 8), False, {'extra': 7, 'a': 4})\n{'b': 3, 'c': 'ok', 'a2': (), 'flag': True, 'kw': {'name': 8}} () {'b': 3, 'c': 'ok', 'a2': (), 'flag': True, 'name': 8}\nerror\nerror\nTrue True\n(x=4) (a, /, b=2, *, opt=None) (self, a, /, b=2, *, opt=None)\n(b=3, /, *, c: str = 'abc', flag: bool = True, **kw) -> tuple\nTrue True True True True\n(a, /, b=2, *, opt=None) -> int\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "slicing": {
+      "case_sha256": "506cdf37081dcfe73da1b1821efff828a44468d47bdba7a61b941464d3733df4",
+      "source_sha256": "7f029eff9d373fbf1e5af460fad4083b127e12423665e8a36ee83a7916379c3b",
+      "input": "check_slicing.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "get 3\nget 1\nget 8\n[1, 4, 7]\nget 3\nget -1\nxyxyxy 8\nget 11\nget 2\nget -5\nget 8\n(6, 8, 2)\n[] []\n-9999999999999950000000000000000000000000 range(-9999999999999950000000000000000000000000, -9999999999999949999999999999999999999950, 15) range(99999999999999999999999999999999999999995, 99999999999999999999999999999999999999980, -5)\n(9999999999999999999999999999999999999997, -1, -10000000000000000000000000000000000000000) (-1, -1, -2)\n[4, 3, 2, 1]\n[4, 2]\nget 0\nzero step\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "slots": {
+      "case_sha256": "999a429275e631b5bd8ee703ff390cd25646bc8580e82afcd6029a5a599f920d",
+      "source_sha256": "635e6117d0dce50a30e820fc458dafcb89b56210387071d9ba224052a0bbf2f7",
+      "input": "check_slots.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "False 11 7\nvalue member_descriptor True\n5 11\nFalse 5\nAttributeError\nTypeError\nAttributeError\nTypeError\n8 {'extra': 'x', 'other': 99}\nlayout\nconflict\nFalse\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "sort_reentry": {
+      "case_sha256": "917cf6a61e7ec65cfc8f6c58a2a558edd98513d2e8bbd76b909e219513ebaca5",
+      "source_sha256": "538b29e05e240f41d719bbfd8522ce86dc61299be4fa8e9dcc13f80d117d3a6a",
+      "input": "check_sort_reentry.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "list modified during sort [2, 3, 4]\nlist modified during sort [4, 3, 2]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "source_ranges": {
+      "case_sha256": "11a4f1612469ffbd26fad9b0fd1c52b014fb5602078c06b7d06d7771f4b739c7",
+      "source_sha256": "077e79f645d1a9e72a062d02b38f98357bd53af5f5b9b675112420a096fe3658",
+      "input": "check_source_ranges.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "lookup True True\n(14, 14, 32, 38) True\n14 14 32 38\ndivide True True\n(16, 17, 12, 20) True\n16 17 12 20\nloop True True\n(19, 19, 16, 25) True\n19 19 16 25\n(True, True, True)\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "star_merge": {
+      "case_sha256": "a323dc14ab398eef75deb4604092eeaa2dea64cbdca485b67910817ab3681ed4",
+      "source_sha256": "a042a03692775f7674095f1e67f5d3d1d418e13d4b708763326d965b08d6cf84",
+      "input": "check_star_merge.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True True True\nhandled ExceptionGroup('x', [ExceptionGroup('n', [TypeError()])])\nExceptionGroup('x', [ValueError(1), ExceptionGroup('n', [KeyError('a')])]) False None\nExceptionGroup('', [KeyError('new'), ExceptionGroup('all', [OSError('o'), ValueError('v')])])\nExceptionGroup('all', [TypeError('t')])\nrejected group\nExceptionGroup('', (ValueError('foo'),))\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "strict": {
+      "case_sha256": "e55910f28ddaec406f9e2453529d4a29404ab962a0a4db07885ebd26d2e84c13",
+      "source_sha256": "339be356be2c8c524dfc81bb07ffd630ca25c91a7322d0c81e1174159633938c",
+      "input": "check_strict.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "[]\nmap() argument 2 is longer than argument 1\nmap() argument 2 is shorter than argument 1\nmap() argument 3 is shorter than arguments 1-2\nmap() argument 3 is longer than arguments 1-2\n[0, 1]\n[]\nzip() argument 2 is longer than argument 1\nzip() argument 2 is shorter than argument 1\nzip() argument 3 is shorter than arguments 1-2\nzip() argument 3 is longer than arguments 1-2\n[(0, 0, 0), (1, 1, 1)]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "string": {
+      "case_sha256": "f54c9479ddc87fb53caac63d3a7463aff5af9f14be7f37099f7f409f05d71cd7",
+      "source_sha256": "9cf287240e914bd257822d611f7c50889e6ac0d4b097b42057998d41a67a4b80",
+      "input": "check_string.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "['name', 'other'] True a:a/${other}:$\nprefix:prefix/suffix:$\nAlpha Beta Gamma 0123456789 32 ' \\t\\n\\r\\x0b\\x0c'\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "sync": {
+      "case_sha256": "e8f71fd36c3f0c521270982a838b35c59d724ecae3c6648b26261e9798825518",
+      "source_sha256": "49d4ae6a9caf4b17162924a7d18e07591f02b12b54ab926045f7999a8b84d1de",
+      "input": "check_sync.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "[1, -1, 2, -2, 3, -3] False True\nTrue False\nTrue\nValueError\nTrue [123]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "task_group": {
+      "case_sha256": "2e19a807e45e5c8d53dcd7f6251033d43190a8239de7cccdaf909b9052c7e0f9",
+      "source_sha256": "42fa1d788505c59f51ea527cd226b4baa769b4f9d6d115f6576c0cfbf6b7e33a",
+      "input": "check_task_group.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "[0, 1, 4]\nclean\nerrors 1 failed\n[0, 1, 4] 0\n1\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "templates": {
+      "case_sha256": "e59dae03051c7623f2206de2616fb71334c1a521d08135c5af0498fc1514e3eb",
+      "source_sha256": "16bb2efabdb9d9c2192aff6127f376e469343375ce1a92d4c3e715ee91c354d2",
+      "input": "check_templates.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Template(strings=('',), interpolations=()) ('',) () []\nTemplate(strings=('前缀',), interpolations=()) ('前缀',) () ['前缀']\nTemplate(strings=('x=', ''), interpolations=(Interpolation(23, 'x', 'r', ''),)) ('x=', '') (23,) ['x=', Interpolation(23, 'x', 'r', '')]\nTemplate(strings=(' x = ', ''), interpolations=(Interpolation(23, ' x ', 'r', ''),)) (' x = ', '') (23,) [' x = ', Interpolation(23, ' x ', 'r', '')]\nTemplate(strings=('', ''), interpolations=(Interpolation(25, ' x + 2 ', 'r', ''),)) ('', '') (25,) [Interpolation(25, ' x + 2 ', 'r', '')]\nTemplate(strings=('', ''), interpolations=(Interpolation(23, 'x', 's', '>6'),)) ('', '') (23,) [Interpolation(23, 'x', 's', '>6')]\nTemplate(strings=('', '', ''), interpolations=(Interpolation(23, 'x', None, ''), Interpolation(23, 'x', None, '.2f'))) ('', '', '') (23, 23) [Interpolation(23, 'x', None, ''), Interpolation(23, 'x', None, '.2f')]\nTemplate(strings=('', ''), interpolations=(Interpolation(26, ' (x + 3) ', None, ''),)) ('', '') (26,) [Interpolation(26, ' (x + 3) ', None, '')]\nTemplate(strings=(' x = ', ''), interpolations=(Interpolation(23, ' x ', None, '.2f'),)) (' x = ', '') (23,) [' x = ', Interpolation(23, ' x ', None, '.2f')]\nTemplate(strings=('abc', 'de', ''), interpolations=(Interpolation(12, 'n', 'r', '03'), Interpolation(23, 'x', None, ''))) <class 'string.templatelib.Template'> (12, 23) 2\n'abc'\n12 n r 03 12\n'de'\n23 x None  23\nTypeError Template.__new__ *args need to be of type 'str' or 'Interpolation', got int\nValueError Interpolation() argument 'conversion' must be one of 's', 'a' or 'r'\nValueError invalid conversion specifier: z\nimmutable\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "text_streams": {
+      "case_sha256": "67f7dd701db6894b5e1a9c64c3184408f82a38da9e6a6a0b3d4d084aa6a2c8a4",
+      "source_sha256": "c0a66419652c15fe505b6f790b9081690634326075a0dda56d78a105a8f3ddbc",
+      "input": "check_text_streams.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "甲 😀 '\\n'\n'乙\\n' '丙\\n끝' ('\\r', '\\n', '\\r\\n')\n0 '甲😀\\n乙\\n丙\\n끝'\nNone ['甲😀\\n', '乙\\n', '丙\\n', '끝']\n'abc\\ndef\\nXYZ\\n' ['abc\\n', 'def\\n', 'XYZ\\n']\n'' ['甲😀\\r\\n', '乙\\r', '丙\\n', '끝']\n'abc\\rdef\\nXYZ\\r\\n' ['abc\\r', 'def\\n', 'XYZ\\r\\n']\n'\\r' ['甲😀\\r', '\\n乙\\r', '丙\\n끝']\n'abc\\rdef\\rXYZ\\r\\r' ['abc\\r', 'def\\r', 'XYZ\\r', '\\r']\n'\\n' ['甲😀\\r\\n', '乙\\r丙\\n', '끝']\n'abc\\rdef\\nXYZ\\r\\n' ['abc\\rdef\\n', 'XYZ\\r\\n']\n'\\r\\n' ['甲😀\\r\\n', '乙\\r丙\\n끝']\n'abc\\rdef\\r\\nXYZ\\r\\r\\n' ['abc\\rdef\\r\\n', 'XYZ\\r\\r\\n']\n8 '中文 * 42\\n'\n'中🙂 *' 2\nαβ\nEOF\n6\nhi\r \nbye\nb'hi\\r\\nbye'\nTrue\nclosed\n",
+          "stderr": "",
+          "files": {
+            "内容.txt": "hi\r\nbye"
+          },
+          "status": 0
+        }
+      ]
+    },
+    "typing_factories": {
+      "case_sha256": "b7afbc33deddfaff56448d9602b952a256d506b1c9a9c63d6f03901a73c8aa6b",
+      "source_sha256": "810a8cb08877aad037c63b0f9815bc216bdd380204a245fe7bd974bda96f5c61",
+      "input": "check_typing_factories.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "Point(x=3, y=4) 7 {'x': 3, 'y': 4} {'x': <class 'int'>, 'y': <class 'int'>} True\nOther(x='a', y=True) {'x': <class 'str'>, 'y': <class 'bool'>}\n['name', 'scopes'] ['age', 'kind', 'note'] ['kind']\n{'name': 'a', 'scopes': []} True False\nno runtime check\n['int', 'bool']\n[]\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "unicode_forms": {
+      "case_sha256": "ae39b154546a315e6dcb8432fd883f869e79dc0eee405c0664b7e3f90d155f0a",
+      "source_sha256": "92bb996d95d71079c39b23df38c6589bae7755ea0499dc00e64f288f94938a80",
+      "input": "check_unicode_forms.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "NFC é False True\nNFD é True True\nNFKC é False True\nNFKD é True True\nNFC ﬁ① True True\nNFD ﬁ① True True\nNFKC fi1 False True\nNFKD fi1 False True\nNFC Å False True\nNFD Å False True\nNFKC Å False True\nNFKD Å False True\nNFC Å̧ True True\nNFD Å̧ False True\nNFKC Å̧ True True\nNFKD Å̧ False True\nNFC ㄱ True True\nNFD ㄱ True True\nNFKC ᄀ False True\nNFKD ᄀ False True\nNFC 한 False True\nNFD 한 True True\nNFKC 한 False True\nNFKD 한 True True\nNFC 각 True True\nNFD 각 False True\nNFKC 각 True True\nNFKD 각 False True\nNFC 汉字 True True\nNFD 汉字 True True\nNFKC 汉字 True True\nNFKD 汉字 True True\n'abc' ABC abc Abc abc ABC Abc\nTrue False True False False\n'Σίσυφος' ΣΊΣΥΦΟΣ σίσυφος Σίσυφος σίσυφοσ σΊΣΥΦΟΣ Σίσυφος\nTrue True False False False\n'ΟΣ' ΟΣ ος Ος οσ ος Ος\nTrue False False True False\n'ᾈρος' ἈΙΡΟΣ ᾀρος ᾈρος ἀιροσ ᾈΡΟΣ ᾈρος\nTrue True False False False\n'ﬃ' FFI ﬃ Ffi ffi FFI Ffi\nTrue False True False False\n'ßʤ' SSʤ ßʤ Ssʤ ssʤ SSʤ Ssʤ\nTrue False True False False\n'ǅǄǆ' ǄǄǄ ǆǆǆ ǅǆǆ ǆǆǆ ǅǆǄ ǅǆǆ\nTrue False False False False\n'İ' İ i̇ İ i̇ i̇ İ\nTrue True False True False\n'À' À à À à à À\nTrue True False True False\n'我' 我 我 我 我 我 我\nTrue False False False False\n'\\x1c' \u001c \u001c \u001c \u001c \u001c \u001c\nFalse False False False True\nabc ['xyz', 'a']\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "unicode_props": {
+      "case_sha256": "d78d14fb40995a7561cf4e4359a079cf0870a448330145fe8412b417c7ddfd4d",
+      "source_sha256": "660fae586a0257a93fc8b9af74c6164f88b04eb3c5792765ba9db28d826ae0f4",
+      "input": "check_unicode_props.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "17.0.0\n'A' Lu L 0 0 Basic Latin Na\nLATIN CAPITAL LETTER A  None None None\nFalse False False True True True True True\nTrue\n'国' Lo L 0 0 CJK Unified Ideographs W\nCJK UNIFIED IDEOGRAPH-56FD  None None None\nFalse False False True True True True True\nTrue\n'️' Mn NSM 0 0 Variation Selectors A\nVARIATION SELECTOR-16  None None None\nFalse False False False False True False True\nTrue\n'😀' So ON 0 0 Emoticons W\nGRINNING FACE  None None None\nFalse False False False False True False False\nTrue\n'(' Ps ON 0 1 Basic Latin Na\nLEFT PARENTHESIS  None None None\nFalse False False False False True False False\nTrue\n'²' No EN 0 0 Latin-1 Supplement A\nSUPERSCRIPT TWO <super> 0032 None 2 2.0\nFalse True True False True True False False\nTrue\n'¼' No ON 0 0 Latin-1 Supplement A\nVULGAR FRACTION ONE QUARTER <fraction> 0031 2044 0034 None None 0.25\nFalse False True False True True False False\nTrue\n'七' Lo L 0 0 CJK Unified Ideographs W\nCJK UNIFIED IDEOGRAPH-4E03  None None 7.0\nFalse False True True True True True True\nTrue\n'０' Nd EN 0 0 Halfwidth and Fullwidth Forms F\nFULLWIDTH DIGIT ZERO <wide> 0030 0 0 0.0\nTrue True True False True True False True\nTrue\n'௮' Nd L 0 0 Tamil N\nTAMIL DIGIT EIGHT  8 8 8.0\nTrue True True False True True False True\nTrue\n'㊈' No L 0 0 Enclosed CJK Letters and Months W\nCIRCLED IDEOGRAPH NINE <circle> 4E5D None None 9.0\nFalse False True False True True False False\nTrue\n'\\u0378' Cn L 0 0 Greek and Coptic N\n-  None None None\nFalse False False False False False False False\n'\\x00' Cc BN 0 0 Basic Latin N\n-  None None None\nFalse False False False False False False False\n'́' Mn NSM 230 0 Combining Diacritical Marks A\nCOMBINING ACUTE ACCENT  None None None\nFalse False False False False True False True\nTrue\n'한' Lo L 0 0 Hangul Syllables W\nHANGUL SYLLABLE HAN 1112 1161 11AB None None None\nFalse False False True True True True True\nTrue\n'𠀀' Lo L 0 0 CJK Unified Ideographs Extension B W\nCJK UNIFIED IDEOGRAPH-20000  None None None\nFalse False False True True True True True\nTrue\nß '\\x00'\nValueError\nTypeError\nKeyError\nValueError\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "view_cast": {
+      "case_sha256": "b7417250ae647207a9dd5d6d3db08f12303eb145c97c691e8cbc7e55a687caeb",
+      "source_sha256": "f242d4e6917aff442edb96b08e294cf4da12c4d4b5ef1227a534af1a9a100db9",
+      "input": "check_view_cast.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "H 2 [256, 65280, 1284, 1798, 2312, 2826, 3340, 3854] bytearray(b'\\x00\\x01\\x00\\xff\\x04\\x05\\x06\\x07\\x08\\t\\n\\x0b\\x0c\\r\\x0e\\x0f')\n(2, 2) 2 (8, 4) False True\n[[4278190336, 117835012], [185207048, 252579084]] 252579084 000100ff08090a0b040506070c0d0e0f\n000100ff0500000008090a0b0c0d0e0f True\nTrue 5\nreadonly\nnon-contiguous\n0f0e0d0c0b0a090800000005ff000100 [0, 0, 5, 0, 8, 10, 12, 14]\nb'A'\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "weak_containers": {
+      "case_sha256": "b4fdaf21b501aa2ae2a47e528ea7022ad6e40c209af9bae0838ebfc968cc5b66",
+      "source_sha256": "0197736667401df5030c6156d9794d0b2efc37afe02d8fcd2c51aec1f38b536d",
+      "input": "check_weak_containers.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True True True\nTrue False None\n32 False None\n1 True 2 42\nFalse ['final'] None [2] ['y'] 1\n0 0 0\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "weakproxy": {
+      "case_sha256": "9a7b0d142be92103bacb40a96b6f2bd3cd972a54710b40a2c0469ea87c3b1d20",
+      "source_sha256": "32035f508551e5b68b9b2559440641e61d61753f352af1ff18ee00cd294e9faf",
+      "input": "check_weakproxy.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True True True False True\nFalse True True 2 [3, 5] 5 True 5 True\n2 [9] [9] True\nFalse 2 0\nunhashable type: 'weakref.ProxyType'\nTrue [True]\nReferenceError\nReferenceError\nReferenceError\nReferenceError\nReferenceError\nReferenceError\nTrue True 6\nReferenceError\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    },
+    "weakrefs": {
+      "case_sha256": "8103fd7b98df8d8502964c2aa8e89454d3a9da6427b7f1319bbf77a20f35bf93",
+      "source_sha256": "6a7d336639856754dc8ead3c6c78e1cf67956c915513e08e52f70b19bb7d17d1",
+      "input": "check_weakrefs.py",
+      "pass": true,
+      "runs": [
+        {
+          "stdout": "True True True True\nTrue 123 True True\n3 3\n[('two', None), ('one', None, None)] None 123 False False True\nexpired\nint\nstr\nNoneType\nlist\ndict\ntuple\nno refs\nTrue\n",
+          "stderr": "",
+          "files": {},
+          "status": 0
+        }
+      ]
+    }
+  }
+}

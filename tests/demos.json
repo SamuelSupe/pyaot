@@ -1,0 +1,90 @@
+{
+  "base": "../examples",
+  "cases": [
+    {
+      "id": "log_summary",
+      "input": "log_summary.py",
+      "runs": [
+        {
+          "stdin": ""
+        },
+        {
+          "stdin": "{\"service\":\"web\",\"status\":200}\n{\"service\":\"支付\",\"status\":504,\"size\":9223372036854775809}\n{\"service\":\"api\",\"status\":401}\n{\"service\":\"支付\",\"status\":404}\n"
+        },
+        {
+          "stdin": "{\"service\":\"a\",\"status\":503}\n{bad}\nnull\n[]\n{}\n{\"service\":9,\"status\":400}\n{\"service\":\"b\",\"status\":400}\n"
+        }
+      ]
+    },
+    {
+      "id": "validate",
+      "input": "validate/main.py",
+      "runs": [
+        {
+          "args": [
+            "data/manifest.json"
+          ],
+          "files": {
+            "data/manifest.json": "{\"a.txt\":\"5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03\",\"b.txt\":\"27e3f4ebd7c84d3a1c53e827a913b341d186055fa17d00112535386c25e80900\"}",
+            "data/a.txt": "hello\n",
+            "data/b.txt": "观测云\n"
+          }
+        },
+        {
+          "args": [
+            "data/manifest.json"
+          ],
+          "files": {
+            "data/manifest.json": "{\"a.txt\":\"5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03\",\"b.txt\":\"27e3f4ebd7c84d3a1c53e827a913b341d186055fa17d00112535386c25e80900\"}",
+            "data/a.txt": "wrong\n",
+            "data/b.txt": "观测云\n"
+          },
+          "status": 1
+        },
+        {
+          "args": [
+            "data/manifest.json"
+          ],
+          "files": {
+            "data/manifest.json": "{\"a.txt\":\"5891b5b522d5df086d0ff0b110fbd9d21bb4fc7163af34d08286a2e846f6be03\",\"b.txt\":\"27e3f4ebd7c84d3a1c53e827a913b341d186055fa17d00112535386c25e80900\"}"
+          },
+          "status": 2
+        },
+        {
+          "args": [
+            "data/manifest.json"
+          ],
+          "files": {
+            "data/manifest.json": "{\"x\":}"
+          },
+          "status": 3
+        },
+        {
+          "status": 64
+        }
+      ]
+    },
+    {
+      "id": "backends",
+      "input": "backends/main.py",
+      "include": [
+        "engines.upper",
+        "engines.retry"
+      ],
+      "resources": [
+        "defaults.json"
+      ],
+      "runs": [
+        {},
+        {
+          "args": [
+            "missing",
+            "upper",
+            "retry",
+            "retry"
+          ]
+        }
+      ]
+    }
+  ]
+}

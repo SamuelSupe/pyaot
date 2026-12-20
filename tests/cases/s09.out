@@ -1,0 +1,14 @@
+inner 0
+inner 1
+outer
+result 42
+inner 0
+inner 1
+nested
+outer
+KeyError ValueError raise
+inner 0
+inner 1
+outer
+result 1
+99

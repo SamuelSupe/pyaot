@@ -1,0 +1,3 @@
+# coding: big5hkscs
+value = '¤¤¤åˆb'
+print('big5hkscs', value)

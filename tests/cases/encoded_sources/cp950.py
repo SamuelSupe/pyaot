@@ -1,0 +1,3 @@
+# coding: cp950
+value = '¤¤¤å'
+print('cp950', value)

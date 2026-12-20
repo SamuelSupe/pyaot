@@ -1,0 +1,3 @@
+# coding: gbk
+value = 'жпнд'
+print('gbk', value)
