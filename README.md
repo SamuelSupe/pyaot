@@ -4,7 +4,9 @@ PyAOT 用 Rust 把 Python 3 源码提前编译为 **Linux AArch64 或 x86-64 原
 
 目标语义为 Python 3.15，差分参考为 CPython 3.15.3。当前覆盖 Python 3 的一部分。适合能在构建时确定代码和依赖的命令行程序、数据处理、网络和异步应用。迁移前请先用真实输入验证所有业务分支。
 
-**当前为开发版源码。** 完整的双架构验收尚未完成。仓库包含编译器、支持库、示例、测试和复验脚本。预编译工具包、开发快照和本地运行报告没有随源码发布。
+**本地候选版已完成双架构固定样例对照。** AArch64 和 x86-64 的通用、优化模式各有 585/588 个入口与参考结果一致，另有 3 个因运行时生成代码受限。按清单声明模块根目录和数据文件时，30 个应用全部通过，去掉这些配置后有 24 个通过。上游定时器用例的计时偏差曾超出断言允许的范围，详见[已知缺口](GAPS.md#3-如何读覆盖数据)。x86-64 使用同一台 ARM64 虚拟机的架构转换。
+
+仓库包含编译器、支持库、示例、测试和复验脚本。预编译工具包和本地报告不随源码发布。本地交付中的 `reports/candidate-abi22/README.md` 说明了测试条件、原始记录和复验方法。
 
 - **第一次使用**　先[从源码构建](#从源码试跑)，再选择[示例](examples/)或编译自己的脚本。
 - **已有本地工具包**　参阅[工具包指南](docs/KIT.md)与[运行示例](docs/DEMOS.md)。
@@ -14,7 +16,7 @@ PyAOT 用 Rust 把 Python 3 源码提前编译为 **Linux AArch64 或 x86-64 原
 
 ## 用现成编译器生成第一个程序
 
-此节适用于已按[打包步骤](docs/VALIDATION.md)生成工具包，并将压缩包放入相邻 `pyaot-dist/` 目录的情况。在 OrbStack 的 Ubuntu 终端进入本目录，准备好[原生编译工具](docs/KIT.md)。编译应用时无需 Rust 或 Python。
+本地交付目录中的 `pyaot-dist/` 与源码目录同级。仅有源码时，可以[从源码试跑](#从源码试跑)或按[打包步骤](docs/VALIDATION.md#6-组装和复核本地工具包)生成工具包。在 OrbStack 的 Ubuntu 终端进入本目录，准备好[原生编译工具](docs/KIT.md)。编译应用时无需 Rust 或 Python。
 
 ```bash
 kit="pyaot-0.1.0-abi22-$(uname -m)-linux-gnu"
@@ -28,6 +30,7 @@ import sys
 x = int(sys.argv[1])
 print(x * x + 1)
 PY
+"$kit/bin/pyaot" doctor --run
 "$kit/bin/pyaot" build square.py --release -o square
 ./square 7
 ./square 4294967296
@@ -45,10 +48,11 @@ PY
 ```bash
 cargo build --workspace --release --frozen
 PYAOT="$PWD/target/release/pyaot"
-"$PYAOT" check examples/integers.py --report check.json
+"$PYAOT" doctor --run
+"$PYAOT" check examples/integers.py --report check.json >/dev/null
 "$PYAOT" build examples/integers.py -o factorial --release --emit-dir evidence
 ./factorial 7
-"$PYAOT" inspect factorial --manifest factorial.build.json --evidence-dir evidence
+"$PYAOT" inspect factorial --manifest factorial.build.json --evidence-dir evidence >inspection.json
 ```
 
 示例读取运行时参数。输出三行，最后一行是 30 的阶乘。
@@ -81,15 +85,27 @@ printf '%s\n' '{"service":"api","status":503}' 'bad' | ./log-summary
 
 | 需要 | 用法与边界 |
 |---|---|
+| 环境自检 | `doctor` 在临时目录里编译、链接并审计一个小程序。`--run` 会运行它并验证大整数结果。交叉编译可先用 `doctor --target x86_64` 检查构建环境。 |
 | 预检 | `check` 解析依赖、绑定作用域并生成中间表示。不会执行用户模块。查看警告后仍需验证实际执行路径。 |
 | 选择入口 | 指定脚本、含 `__main__.py` 的目录、ZIP 或 pyz，或用 `-m pkg`、`--console-script NAME`。 |
 | [源码项目](examples/text_filters/pyproject.toml) | `--pyproject pyproject.toml --project-root src` 读取静态项目元数据。用 `--console-script` 选择入口，`--extra` 启用可选依赖。 |
 | [单文件依赖](examples/domain.py) | `--script-metadata` 检查脚本的版本条件和依赖。配合 `--pyproject` 时还能用 `--dependency-group` 选择依赖组。 |
 | 收集依赖 | 重复 `--root` 指定目录、纯源码 wheel 或 ZIP。用 `--include` 声明模块，`--resource` 嵌入只读文件。目录中的分发元数据、插件和包数据可用 `--distribution`、`--entry-point` 和 `--collect-data` 选择。 |
+| [选择依赖版本](docs/MIGRATION.md#从本地-wheel-目录选择版本) | `--wheelhouse DIR` 根据项目或脚本声明、`--require` 或 `--distribution` 从本地纯源码 wheel 中选择兼容版本及传递依赖。显式 `--root` 保持固定。 |
 | [检查依赖](docs/MIGRATION.md#离线检查分发包和插件) | `check` 和 `build` 支持 `--check-dependencies` 与 `--require 'requests[socks]>=2'`。按目标架构检查已提供的包、版本和可选依赖。不会下载或安装包。 |
 | 选择优化 | 默认通用模式与 `--release` 都生成原生代码。后者启用 LLVM 优化和带条件检查的特化。首次排查语义差异可先运行通用模式。 |
 | 核对产物 | `inspect` 检查文件格式、目标与动态依赖。提供清单和证据目录可进一步核对摘要。摘要不能证明发布者身份。 |
 | 了解覆盖 | `modules` 给出编译器可见的模块名称、来源、摘要与适配选项。实际接口和行为请对照测试和自己的程序。 |
+
+源码工作区内可直接试用离线依赖选择。下面的命令会从测试归档目录中选择 `python-slugify` 及其依赖 `text-unidecode`，然后编译控制台入口。
+
+```bash
+"$PYAOT" build --console-script slugify --require 'python-slugify~=8.0' \
+  --wheelhouse tests/ecosystem/archives -o slugify
+./slugify 'Café & 工作'
+```
+
+预期输出为 `cafe-gong-zuo`。编译完成后，运行这个命令无需再提供 wheel 文件。
 
 **三项迁移边界尤其重要。** 运行时生成并执行代码会受到 `E301` 或 `R301` 限制。CPython 扩展、C API 和字节码不在支持范围。多个线程不能并行操作同一个 Python 对象堆。可使用已经验证的协程、子进程和多进程接口。详见[限制与替代路径](docs/MIGRATION.md)。
 

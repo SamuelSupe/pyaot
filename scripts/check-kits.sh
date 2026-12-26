@@ -74,9 +74,32 @@ for host in aarch64 x86_64;do
     cmp compatibility/modules.json "$out/$host.modules.json"
     "${cc[@]}" check examples/integers.py --report "$out/$host.check.json" >/dev/null
     jq -e '.status=="lowered"' "$out/$host.check.json" >/dev/null
+    for failure in runtime tools;do
+        rc=0
+        if [[ $failure == runtime ]];then
+            code=E503
+            "${cc[@]}" doctor --runtime "$work/no-runtime.a" >"$out/$host.$failure.json" 2>"$out/$host.$failure.err" || rc=$?
+        else
+            code=E502
+            PYAOT_LLVM_BIN="$work/no-llvm" "${cc[@]}" doctor >"$out/$host.$failure.json" 2>"$out/$host.$failure.err" || rc=$?
+        fi
+        test "$rc" = 1
+        jq -e --arg code "$code" '.status=="failed" and .stage=="build" and
+            .executed==false and .diagnostics[0].code==$code' "$out/$host.$failure.json" >/dev/null
+    done
     for target in aarch64 x86_64;do
         runtime=$(digest "lib/$target-unknown-linux-gnu/libpyaot_runtime.a")
         runner_for "$target"
+        probe=(--target "$target")
+        if [[ $target == "$(uname -m)" ]];then probe+=(--run);fi
+        "${cc[@]}" doctor "${probe[@]}" >"$out/$host-$target.doctor.json"
+        jq -e --arg host "$host" --arg arch "$target" --arg machine "$(uname -m)" \
+            --arg cc "$compiler" --arg lib "$runtime" '
+            .status=="ready" and .host==$host and .target==($arch+"-unknown-linux-gnu") and
+            .executed==($arch==$machine) and .run_requested==.executed and
+            .compiler_sha256==$cc and .runtime_sha256==$lib and
+            .artifact.arch==$arch and .artifact.python_link_detected==false and .artifact.problems==[]
+        ' "$out/$host-$target.doctor.json" >/dev/null
         for mode in generic optimized;do
             name=$host-$target-$mode
             file="$work/$name app"

@@ -71,5 +71,5 @@ rc=0
 test "$rc" = 1
 test ! -s "$out/without-extra.stdout"
 printf 'rebuild with the slug extra and its wheels\n' |cmp - "$out/without-extra.stderr"
-project slugify --console-script slugify --root "${input[0]}" --root "${input[1]}"
-project domain examples/domain.py --script-metadata --root "$idna"
+project slugify --console-script slugify --require python-slugify --wheelhouse "$wheels"
+project domain examples/domain.py --script-metadata --wheelhouse "$wheels"

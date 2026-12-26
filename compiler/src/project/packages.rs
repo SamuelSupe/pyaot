@@ -7,6 +7,7 @@ mod entry_points;
 mod groups;
 mod manifest;
 mod script;
+mod wheelhouse;
 pub use dependencies::DependencyCheck;
 pub use entry_points::EntryPoint;
 pub use manifest::ProjectFile;
@@ -24,7 +25,7 @@ fn toml_position(text: &str, error: &toml::de::Error) -> (usize, usize) {
     (line, col)
 }
 
-#[derive(Serialize)]
+#[derive(Clone, Serialize)]
 pub struct Selected {
     root: usize,
     kind: &'static str,
@@ -64,6 +65,9 @@ pub struct PackageOptions {
     /// Also require a project dependency (PEP 508). Repeatable. Implies --check-dependencies.
     #[arg(long = "require", value_name = "REQUIREMENT")]
     requirements: Vec<String>,
+    /// Select missing dependencies from local pure Python wheels. Repeat for additional directories.
+    #[arg(long, value_name = "DIR")]
+    pub wheelhouse: Vec<PathBuf>,
 }
 
 impl PackageOptions {
@@ -99,6 +103,7 @@ impl PackageOptions {
         entry_root: &Path,
         roots: &[PathBuf],
     ) -> Result<()> {
+        self.protect_wheels(report)?;
         if self.distributions.is_empty() && self.data.is_empty() {
             return Ok(());
         }
@@ -131,6 +136,25 @@ impl PackageOptions {
                 "[E501] refusing to overwrite package input {}",
                 report.display()
             );
+        }
+        Ok(())
+    }
+
+    pub fn protect_wheels(&self, output: &Path) -> Result<()> {
+        if !self.wheelhouse.is_empty() {
+            let path = crate::publish::path_key(output)?;
+            if path
+                .extension()
+                .is_some_and(|ext| ext.eq_ignore_ascii_case("whl"))
+            {
+                for directory in &self.wheelhouse {
+                    ensure!(
+                        path.parent() != Some(crate::publish::path_key(directory)?.as_path()),
+                        "[E501] refusing to overwrite a wheelhouse input {}",
+                        path.display()
+                    );
+                }
+            }
         }
         Ok(())
     }
@@ -201,26 +225,55 @@ impl PackageOptions {
             }
         }
         for name in requested {
-            ensure!(
-                providers.contains_key(&name),
-                "[E206] no metadata for '{name}' in the specified source roots"
-            );
+            if !providers.contains_key(&name) {
+                ensure!(
+                    !self.wheelhouse.is_empty(),
+                    "[E206] no metadata for '{name}' in the specified source roots"
+                );
+                requirements.push(name);
+            }
         }
         if self.check_dependencies
             || self.pyproject.is_some()
             || self.script_metadata
             || !requirements.is_empty()
+            || !self.wheelhouse.is_empty()
         {
-            project.dependency_check = Some(dependencies::check(
-                target,
-                &project.distributions,
-                &requirements,
-                project.script_metadata.as_ref(),
-                project
-                    .pyproject
-                    .as_ref()
-                    .map_or(&[], |file| file.dependency_groups.as_slice()),
-            )?);
+            let script = project.script_metadata.as_ref();
+            let groups = project
+                .pyproject
+                .as_ref()
+                .map_or(&[][..], |file| file.dependency_groups.as_slice());
+            let assess = |selected: &[Selected]| {
+                dependencies::assess(target, selected, &requirements, script, groups)
+            };
+            let selection = if self.wheelhouse.is_empty() {
+                let check = assess(&project.distributions)?;
+                if !check.errors.is_empty() {
+                    return Err(check.into());
+                }
+                wheelhouse::Selection {
+                    archives: Vec::new(),
+                    check,
+                }
+            } else {
+                wheelhouse::select(
+                    &self.wheelhouse,
+                    resolver.paths.len(),
+                    &project.distributions,
+                    assess,
+                )?
+            };
+            for (path, archive) in selection.archives {
+                let root = resolver.paths.len();
+                let dist = archive.distribution.as_ref().unwrap();
+                register(dist, root, "wheel", &mut providers, project)?;
+                queries.read(dist, root, archive.file(&dist.entry_path()))?;
+                project.protected.push(path.clone());
+                resolver.paths.push(path);
+                resolver.archives.insert(root, archive);
+            }
+            project.dependency_check = Some(selection.check);
         }
         queries.resolve(resolver, project)?;
         for name in self.data.iter().collect::<BTreeSet<_>>() {

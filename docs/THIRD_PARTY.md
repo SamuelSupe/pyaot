@@ -27,7 +27,7 @@
 - CPython 3.15.3 的许可和历史声明见 `python/PSF.txt`。`python/stdlib.sha256` 对应源码中 `compiler/stdlib/python315/` 的原版文件。编译器把被选入的模块 AOT 编译为本机代码。
 - `compiler/stdlib/` 直接存放自行实现的模块及改写版本。改写包括将解释器内部接口替换为原生支持库调用，将运行期生成源码的部分方法改为工厂函数，使用编译时确定的模块和资源，以及适配单线程事件循环和进程工作器。CPython 衍生材料还包括部分字符映射、旧版 Unicode 差异数据、TLS 信任策略数据与接口签名。测试辅助层的改动在源码 `tests/psf/support.patch` 中列出。
 - `python/attrs.txt`、`python/six.txt`、`python/typing_extensions.txt` 和 `python/pygments.txt` 对应显式选择的 attrs 25.4.0、six 1.17.0、typing_extensions 4.15.0 和 Pygments 2.19.2 源码适配。使用者提供相符的包，编译器在内存中改写选中的模块。适配器不会下载或安装依赖。
-- 回归测试素材与用户的应用依赖单独管理。源码中的 `tests/apps/SOURCES`、`tests/ecosystem/SOURCES.tsv`、各目录校验清单、分发包元数据及源文件头保留它们各自的来源与许可。工具包不捆绑这些测试项目或 wheel。测试中产生的 ELF 也不作为示例程序分发。
+- 回归测试素材与用户的应用依赖单独管理。源码中的 `tests/apps/SOURCES`、`tests/ecosystem/SOURCES.tsv`、各目录校验清单、分发包元数据及源文件头保留它们各自的来源与许可。工具包不捆绑这些测试项目或 wheel。`--wheelhouse` 使用构建者提供的本地归档。每个实际选择的文件名、版本与摘要见构建报告的 `archives`，分发时另行核对这些包的许可。测试中产生的 ELF 也不作为示例程序分发。
 
 ## 重新生成
 

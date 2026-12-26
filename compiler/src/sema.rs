@@ -35,30 +35,47 @@ enum Action {
     Annotate,
 }
 
-pub fn signature(params: Option<&Parameters>) -> Result<Signature> {
+pub fn signature(
+    params: Option<&Parameters>,
+    private: &str,
+    src: &crate::project::Source,
+) -> Result<Signature> {
     let Some(p) = params else {
         return Ok(Signature::default());
     };
-    let sig = Signature {
+    // Use binding order (keyword-only before *args) and compare the names
+    // after mangling, while the spelling and span of each parameter are known.
+    let mut seen = HashSet::new();
+    let mut bind = |param: &ast::Parameter| -> Result<String> {
+        let raw = param.name.as_str();
+        let name = pyaot_abi::mangle(private, raw).into_owned();
+        if !seen.insert(name.clone()) {
+            let (line, col) = src.loc(param.name.start().to_usize());
+            bail!(
+                "{}:{line}:{col} [E101] duplicate parameter '{raw}' in function definition",
+                src.file
+            )
+        }
+        Ok(name)
+    };
+    Ok(Signature {
         positional: p
             .posonlyargs
             .iter()
             .chain(&p.args)
-            .map(|v| v.name().to_string())
-            .collect(),
+            .map(|arg| bind(&arg.parameter))
+            .collect::<Result<_>>()?,
         pos_only: p.posonlyargs.len(),
-        keyword_only: p.kwonlyargs.iter().map(|v| v.name().to_string()).collect(),
-        vararg: p.vararg.as_ref().map(|v| v.name.to_string()),
-        kwarg: p.kwarg.as_ref().map(|v| v.name.to_string()),
-    };
-    let mut seen = HashSet::new();
-    for name in sig.parameters() {
-        if !seen.insert(name) {
-            bail!("duplicate argument '{name}' in function definition")
-        }
-    }
-    Ok(sig)
+        keyword_only: p
+            .kwonlyargs
+            .iter()
+            .map(|arg| bind(&arg.parameter))
+            .collect::<Result<_>>()?,
+        vararg: p.vararg.as_deref().map(&mut bind).transpose()?,
+        kwarg: p.kwarg.as_deref().map(bind).transpose()?,
+    })
 }
+
 impl Bindings {
     pub fn binds(&self, name: &str) -> bool {
         self.names.contains(name) || self.imports.contains(name)
@@ -133,9 +150,7 @@ impl Bindings {
             nested: true,
             ..Self::default()
         };
-        for name in code.signature.parameters() {
-            bindings.bind(name);
-        }
+        bindings.names.extend(code.signature.parameters().cloned());
         bindings
     }
     pub fn reject_type_nonlocals(
@@ -387,27 +402,6 @@ pub fn docstring(body: &[Stmt]) -> Option<String> {
         return Some(doc);
     }
     None
-}
-
-pub fn mangle_signature(private: &str, sig: &mut Signature) -> Result<()> {
-    if private.is_empty() {
-        return Ok(());
-    }
-    let transform = |n: String| pyaot_abi::mangle(private, &n).into_owned();
-    let mut seen = HashSet::new();
-    for n in sig
-        .positional
-        .iter_mut()
-        .chain(&mut sig.keyword_only)
-        .chain(&mut sig.vararg)
-        .chain(&mut sig.kwarg)
-    {
-        *n = transform(std::mem::take(n));
-        if !seen.insert(n.clone()) {
-            bail!("[E101] duplicate argument '{n}' in function definition")
-        }
-    }
-    Ok(())
 }
 
 // Class metadata is derived from assignments, including assignments in

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # End-to-end checks outside the frozen application matrix. The reference
-# interpreter runs only for data exchange, codec tables and local peers.
+# interpreter checks syntax, data exchange, codec tables and local peers.
 set -euo pipefail
 cd "$(dirname "$0")"/..
 : "${ORACLE_PYTHON:?set ORACLE_PYTHON to CPython 3.15.3}"
@@ -15,6 +15,27 @@ out=${1:?choose a new directory for boundary evidence}
 mkdir -p "$(dirname "$out")"
 mkdir "$out"
 out=$(realpath "$out")
+# Compare frozen syntax positions to the pinned reference without running
+# any fixture. E301 is valid Python with an unsupported dynamic operation.
+"$ORACLE_PYTHON" -ISB - tests/boundary/reject.tsv >"$out/reject-oracle.tsv" <<'PY'
+import sys
+
+with open(sys.argv[1], encoding="utf-8") as rows:
+    for row in rows:
+        name, code, line, column = row.split()
+        path = f"tests/reject/{name}.py"
+        with open(path, "rb") as source:
+            try:
+                compile(source.read(), path, "exec")
+            except SyntaxError as exc:
+                if code not in {"E100", "E101"}:
+                    raise
+                print(name, code, exc.lineno, exc.offset)
+            else:
+                if code != "E301":
+                    raise AssertionError(f"unexpectedly accepted {path}")
+PY
+cmp "$out/reject-oracle.tsv" <(grep -v ' E301 ' tests/boundary/reject.tsv)
 "$PYAOT" --version >"$out/compiler.txt"
 sha256sum "$PYAOT" >"$out/compiler.sha256"
 # Cache the shared native library graph. The cache invalidation checks
@@ -44,7 +65,7 @@ for arch in $PYAOT_ARCHES;do
     done
 done
 for script in diagnostics cache interchange check-maps check-archives check-modules \
-              check-dependencies check-pyproject check-wheels check-adapters check-processes check-batches;do
+              check-dependencies check-wheelhouse check-pyproject check-wheels check-adapters check-processes check-batches;do
     run_check "${script#check-}" "$script"
 done
 echo "Boundary checks passed"

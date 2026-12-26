@@ -50,7 +50,7 @@ echo 'raise RuntimeError("build backend must not run")' >project/src/never_execu
 echo 'raise AssertionError("unexpected import from cwd")' >text_filters.py
 options=(--project-root src --console-script pyaot-text --entry-point pyaot_text.filters --collect-data text_filters)
 main=(--pyproject "$manifest" "${options[@]}")
-slug=(--extra SLUG --root python_slugify-*.whl --root text_unidecode-*.whl)
+slug=(--extra SLUG --wheelhouse .)
 printf 'case\texpected\n' >"$out/checks.tsv"
 check() {
     local id=$1 result=$2 rc=0
@@ -121,7 +121,7 @@ loop2 = [{include-group="loop1"}]
 conflict = [{include-group="cli"}, "idna>4"]
 missing = [{include-group="unknown"}]
 TOML
-inline=(domain.py --script-metadata --pyproject groups.toml --dependency-group cli --root idna-*.whl)
+inline=(domain.py --script-metadata --pyproject groups.toml --dependency-group cli --wheelhouse .)
 check inline ok "${inline[@]}"
 jq -e '.distributions|length==1 and .[0].name=="idna"' "$out/inline.json" >/dev/null
 jq -e '.script_metadata=={first_line:1,last_line:4,requires_python:">=3.10"} and
@@ -270,9 +270,9 @@ for arch in ${PYAOT_ARCHES:-aarch64 x86_64};do
         if [[ $mode == optimized ]];then args+=(--release);fi
         "$cc" build "${main[@]}" "${slug[@]}" "${args[@]}" -o run/filters >"$out/$id.log" 2>&1
         "$cc" build "${inline[@]}" "${args[@]}" -o run/domain >"$out/$id-domain.log" 2>&1
-        jq '{target,release,compiler_sha256,runtime_sha256,artifact,script_metadata,pyproject,dependency_check}' \
+        jq '{target,release,compiler_sha256,runtime_sha256,artifact,script_metadata,pyproject,dependency_check,archives}' \
             run/domain.build.json >"$out/$id-domain.build.json"
-        jq '{target,release,compiler_sha256,runtime_sha256,artifact,pyproject,console_script,entry_points,dependency_check,
+        jq '{target,release,compiler_sha256,runtime_sha256,artifact,pyproject,console_script,entry_points,dependency_check,archives,
             resources:[.resources[].name]}' run/filters.build.json >"$out/$id.build.json"
         if grep -aFq 'not-for-runtime' run/filters;then exit 1;fi
         mv project project.off

@@ -1,4 +1,4 @@
-//! Validate a fixed, explicitly selected environment. No resolver, imports or downloads.
+//! Assess one complete or partial selection without importing any package.
 use super::{ScriptMetadata, Selected, groups::Group};
 use anyhow::Result;
 use pep508_rs::{
@@ -23,6 +23,8 @@ pub struct DependencyCheck {
     enabled_extras: BTreeMap<String, BTreeSet<ExtraName>>,
     requirements: Vec<Edge>,
     pub errors: Vec<String>,
+    #[serde(skip)]
+    next_missing: Option<usize>,
 }
 
 impl fmt::Display for DependencyCheck {
@@ -64,6 +66,23 @@ pub(super) fn parse(raw: &str) -> Option<Requirement> {
 }
 
 impl DependencyCheck {
+    // A conflicting or malformed fixed provider cannot be repaired by adding
+    // more providers. Backtrack to the version that introduced the conflict.
+    pub(super) fn missing(&self) -> Option<&str> {
+        Some(&self.requirements[self.next_missing?].name)
+    }
+
+    pub(super) fn accepts(&self, name: &str, version: &Version) -> bool {
+        self.requirements
+            .iter()
+            .filter(|e| e.status == "missing" && e.name == name)
+            .all(|e| match &e.parsed.version_or_url {
+                Some(VersionOrUrl::VersionSpecifier(spec)) => spec.contains(version),
+                Some(VersionOrUrl::Url(_)) => false,
+                None => true,
+            })
+    }
+
     fn python_version(&mut self, name: &str, raw: &str, env: &MarkerEnvironment) {
         match raw.parse::<VersionSpecifiers>() {
             Ok(spec) if !raw.is_empty() && spec.contains(env.python_full_version()) => {}
@@ -176,8 +195,6 @@ impl DependencyCheck {
                 }
                 let Some(provider) = providers.get(&edge.name) else {
                     edge.status = "missing";
-                    self.errors
-                        .push(format!("{}, no selected distribution", label()));
                     continue;
                 };
                 let Some(version) = &provider.version else {
@@ -211,8 +228,19 @@ impl DependencyCheck {
                 }
             }
         }
+        // Adding providers can satisfy missing edges and enable an extra
+        // that makes an undecided marker true. Other errors are permanent
+        // for this selection, so there is no point expanding a broken branch.
+        if self.errors.is_empty() {
+            self.next_missing = self.requirements.iter().position(|e| e.status == "missing");
+        }
         for edge in &self.requirements {
-            if edge.status == "unknown-marker" {
+            if edge.status == "missing" {
+                self.errors.push(format!(
+                    "[E213] {} requires {}, no selected distribution",
+                    edge.from, edge.requirement
+                ));
+            } else if edge.status == "unknown-marker" {
                 self.errors.push(format!(
                     "[E213] {} requires {}, target kernel release or version is unknown",
                     edge.from, edge.requirement
@@ -222,7 +250,7 @@ impl DependencyCheck {
     }
 }
 
-pub(super) fn check(
+pub(super) fn assess(
     target: &str,
     selected: &[Selected],
     requirements: &[String],
@@ -249,6 +277,7 @@ pub(super) fn check(
         enabled_extras: BTreeMap::new(),
         requirements: vec![],
         errors: vec![],
+        next_missing: None,
     };
     if selected.is_empty() && requirements.is_empty() && script.is_none() && groups.is_empty() {
         check.errors.push(
@@ -281,8 +310,5 @@ pub(super) fn check(
         );
     }
     check.validate(&env, &providers);
-    if !check.errors.is_empty() {
-        return Err(check.into());
-    }
     Ok(check)
 }

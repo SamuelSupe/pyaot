@@ -4,6 +4,7 @@
 set -euo pipefail
 export LC_ALL=C
 cd "$(dirname "$0")"/..
+repo=$PWD
 report=$(realpath "${1:-reports/candidate-abi22}")
 dist=$(realpath "${2:-../pyaot-dist}")
 trap 'echo "Candidate check failed on line $LINENO" >&2' ERR
@@ -17,27 +18,50 @@ cmp "$report/acceptance.json" <(bash scripts/summarize-acceptance.sh \
 cmp "$report/generated/summary.json" <(bash scripts/summarize-generated.sh "$report/generated")
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
-bash scripts/compare-checkpoint.sh "$report/psf" "$tmp/delta"
+bash scripts/compare-checkpoint.sh "$report/psf" "$tmp/delta" "$report/baseline"
 diff -r "$report/checkpoint-delta" "$tmp/delta"
+if [[ -d reports/checkpoint-abi18/psf ]];then sha256sum -c --quiet "$tmp/delta/inputs.sha256";fi
+cmp "$report/matrix-summary.json" <(jq -ef scripts/summarize-matrix.jq "$report/matrix.json")
+cmp "$report/boundaries/summary.json" <(bash scripts/summarize-boundaries.sh "$report/boundaries")
 cmp "$report/boundaries/syntax-columns.json" \
     <(jq -e -f scripts/syntax-columns.jq "$report/boundaries/rejections.json")
 cmp "$report/performance/default-summary.json" \
     <(jq -ef scripts/summarize-bench.jq "$report/performance/default.json")
 jq -e '.installed=={compiler_combinations:8,dispatch_scenarios:24,projects:12,demo_scenarios:18} and (.packages|length)==4' \
     "$report/summary.json" >/dev/null
-for set in inputs matrix-inputs psf-inputs scripts;do
+for set in inputs matrix-inputs psf-inputs scripts extra;do
     sha256sum --quiet -c "$report/identities/$set.sha256"
 done
-for check in specialization spawn signals fork-replay queue-replay timerfd-replay ecosystem-policy generated;do
+for check in specialization spawn signals fork-replay queue-replay timerfd-replay apps-defaults ecosystem-policy generated;do
     sha256sum --quiet -c "$report/$check/inputs.sha256"
 done
 sha256sum --quiet -c "$report/installed/packaging.sha256"
+sha256sum --quiet -c "$report/offline-kit/inputs.sha256"
+sha256sum --quiet -c "$report/fork-replay/slow-directory/inputs.sha256"
+awk '/^cat > square[.]py <</ {copy=1; next} copy && $0=="PY" {exit} copy' README.md |cmp - "$report/offline-kit/square.py"
 for host in aarch64 x86_64;do
     sha256sum --quiet -c "$report/installed/projects-$host/wheels.sha256"
     cmp "$report/quality/notices.sha256" "$report/installed/$host.notices.sha256"
 done
 sha256sum --quiet -c "$report/boundaries/pyproject/inputs.sha256"
+sha256sum --quiet -c "$report/boundaries/wheelhouse/inputs.sha256"
 cd "$report"
+# A long temporary directory can make both runners skip the same three
+# Linux socket checks. Equal event counts alone would miss the lost coverage.
+check_socket_paths() {
+    xz -dc "$1" | awk -F '\t' -v file="$1" '
+        $1=="pathlib.test_pathlib" &&
+        $2 ~ /^test[.]test_pathlib[.]test_pathlib[.](PathTest|PathSubclassTest|PosixPathTest)[.]test_is_socket_true$/ {
+            if ($3!="PASS" || seen[$2]++) bad=1
+        }
+        END {
+            if (bad || length(seen)!=3) {
+                print file ": expected all three Linux pathlib socket tests to pass. Check TMPDIR length." >"/dev/stderr"
+                exit 1
+            }
+        }'
+}
+check_socket_paths psf/oracle.tsv.xz
 verify_psf_replays() {
     local root="$1/candidate" group=$2 module=$3 rounds=$4
     local dir="$root/$key" round base digest
@@ -115,6 +139,11 @@ awk -F '\t' 'NR>1 && ($2!=10||$7!=0||$8!=0){exit 1}
     END{if(NR!=6)exit 1}' "$ns/restarts/summary.tsv"
 cmp rebuild/first/products.sha256 rebuild/second/products.sha256
 cmp rebuild/products.sha256 rebuild/first/products.sha256
+cmp identities/isolated-inputs.sha256 rebuild/inputs.sha256
+cmp identities/toolchain.sha256 rebuild/toolchain.sha256
+for round in first second;do
+    cmp "identities/$round.sha256" <(grep -E '^.{64}  target/' rebuild/products.sha256)
+done
 jq -r '.[]|.sha256+"  "+.path' elf-versions.json |sort | \
     cmp - <(grep -v '/libpyaot_runtime\.a$' rebuild/products.sha256 |sort)
 cmp rebuild/first/results.tsv rebuild/second/results.tsv
@@ -127,6 +156,29 @@ jq -e --arg inputs "$(sha256sum rebuild/inputs.sha256|cut -d' ' -f1)" \
 ' rebuild/summary.json >/dev/null
 product() { awk -v path="$1" '$2==path {print $1;found++} END{if(found!=1)exit 1}' rebuild/products.sha256; }
 compiler=$(product target/release/pyaot)
+test "$(cut -d' ' -f1 apps-defaults/compiler.sha256)" = "$compiler"
+jq -se --slurpfile spec "$repo/tests/applications.json" '
+    .[0].combinations==.[1:] and length==5 and
+    (.[1:]|map([.target,.mode])|unique|length)==4 and
+    all(.[1:][];
+        .total==(.cases|length) and .passed==([.cases[]|select(.pass)]|length) and
+        .built==([.cases[]|select(.built)]|length) and
+        [.cases[].id]==[$spec[0].cases[].id] and
+        all(.cases[]; if .pass then .built else (.omitted|length)>0 end))
+' apps-defaults/summary.json apps-defaults/*-generic.json apps-defaults/*-optimized.json >/dev/null
+jq -se --arg cc "$compiler" --arg lib "$(product target/release/libpyaot_runtime.a)" '
+    length==2 and (map(.artifact.sha256)|unique|length)==1 and
+    all(.[]; .status=="ready" and .executed and .compiler_sha256==$cc and .runtime_sha256==$lib and
+        .artifact.arch=="aarch64" and .artifact.python_link_detected==false and .artifact.problems==[])
+' quality/doctor-{first,second}.json >/dev/null
+jq -se 'length==2 and all(.[]; .passed==0 and .restricted==0 and .built==0 and .total==1) and
+    (.[0].results[] | .build_limit_reached and .build_timeout_seconds==1 and .build_ms>=1000) and
+    (.[1].results[] | .build_limit_reached==false and .build_status==125)
+' quality/build-timeout/{stall,fast}.json >/dev/null
+jq -e --arg cc "$compiler" '.status=="ready" and .executed and .compiler_sha256==$cc' \
+    offline-kit/doctor.json >/dev/null
+awk -F '\t' 'END{if(NR!=7)exit 1}' offline-kit/results.tsv
+cmp checkpoint-replay/probe.py "$repo/tests/boundary/checkpoint_probe.py"
 problem=print-replay
 fixed=$problem/corrected
 (cd "$problem";sha256sum --quiet -c sample.sha256)
@@ -185,6 +237,33 @@ for host in aarch64 x86_64;do
         .compiler_sha256==$cc and .runtime_sha256==$lib
     ' "timerfd-replay/window/$host.json" >/dev/null
     cmp modules.json "installed/$host.modules.json"
+    for program in square slugify;do
+        summary="offline-kit/$host-$program.json"
+        elf=$(jq -er --arg cc "$compiler" --arg lib "$runtime" --arg arch "$host" '
+            select(.build.compiler_sha256==$cc and .build.runtime_sha256==$lib and
+                .elf.arch==$arch and .elf.python_link_detected==false) | .elf.sha256
+        ' "$summary")
+        awk -F '\t' -v a="$host" -v p="$program" -v c="$compiler" -v r="$runtime" -v h="$elf" '
+            $1==a && $2==p {if($4!=c || $5!=r || $6!=h || seen[$3]++)exit 1; n++}
+            END{if(p=="square" && (n!=2 || !seen["7"] || !seen["4294967296"]))exit 1
+                if(p=="slugify" && (n!=1 || !seen["Café & 工作"]))exit 1}' offline-kit/results.tsv
+    done
+    printf '50\n' |cmp - "offline-kit/$host-square-0.out"
+    printf '18446744073709551617\n' |cmp - "offline-kit/$host-square-1.out"
+    printf 'cafe-gong-zuo\n' |cmp - "offline-kit/$host-slugify-0.out"
+    jq -r '.build.archives[]|.sha256+"  tests/ecosystem/archives/"+.name' \
+        "offline-kit/$host-slugify.json" |cmp - <(grep -E '/(python_slugify|text_unidecode)-' offline-kit/inputs.sha256)
+    for target in aarch64 x86_64;do
+        dir=target/release
+        if [[ $target == x86_64 ]];then dir=target/x86_64-unknown-linux-gnu/release;fi
+        jq -e --arg host "$host" --arg arch "$target" --arg cc "$host_sha" --arg lib "$(product "$dir/libpyaot_runtime.a")" '
+            .status=="ready" and .host==$host and .compiler_sha256==$cc and
+            .executed==($arch=="aarch64") and .run_requested==.executed and .runtime_sha256==$lib and
+            .artifact.arch==$arch and .artifact.python_link_detected==false and .artifact.problems==[]
+        ' "installed/$host-$target.doctor.json" >/dev/null
+    done
+    jq -se 'length==2 and all(.[]; .status=="failed" and .stage=="build" and .executed==false) and
+        [.[].diagnostics[0].code]==["E502","E503"]' "installed/$host."{tools,runtime}.json >/dev/null
     jq -se --arg arch "$host" --arg cc "$host_sha" --arg lib "$runtime" '
         (map(.name)|sort)==["backends","domain","log-summary","slugify","text-filters","validate"] and
         all(.[]; .target==($arch+"-unknown-linux-gnu") and .compiler_sha256==$cc and .runtime_sha256==$lib)
@@ -216,6 +295,8 @@ for host in aarch64 x86_64;do
           length==2 and all(.[]; .compiler_sha256==$cc and .runtime_sha256==$lib and
               .target=="aarch64-unknown-linux-gnu")
         ' fork-replay/candidate/{probe,async-network.build}.json >/dev/null
+        jq -se 'length==2 and (map([.artifact.sha256,.sources[0].sha256])|unique|length)==1' \
+            fork-replay/candidate/probe.json boundaries/processes/aarch64-generic.fork.build.json >/dev/null
         awk -F '\t' 'NR>1 && ($1!=NR-1 || $2!=0 || $3!=64){exit 1}
             END{if(NR!=33)exit 1}' fork-replay/candidate/results.tsv
         awk -F '\t' 'NR>1 && ($1!=NR-1 || $3!=3){exit 1}
@@ -228,6 +309,21 @@ for host in aarch64 x86_64;do
     fi
     for mode in generic optimized;do
         key=$host-$mode
+        check_socket_paths "psf/$key/native.tsv.xz"
+        for program in request combined markdown-it tabulate;do
+            jq -se --arg cc "$compiler" --arg lib "$runtime" --arg arch "$host" --arg mode "$mode" '
+                length==2 and .[1].defer_dynamic_code==false and
+                all(.[]; .compiler_sha256==$cc and .runtime_sha256==$lib and
+                    .target==($arch+"-unknown-linux-gnu") and .release==($mode=="optimized") and
+                    .dependency_check.errors==[] and (.archives|length)>0) and
+                (map([.archives[].sha256]|sort)|unique|length)==1 and
+                (map([.adapters[].adapted_sha256]|sort)|unique|length)==1
+            ' "boundaries/wheels/$key-$program"{,-auto}.json >/dev/null
+            for suffix in '' -auto;do
+                cmp "boundaries/wheels/$program.expected" "boundaries/wheels/$key-$program$suffix.stdout"
+                test ! -s "boundaries/wheels/$key-$program$suffix.stderr"
+            done
+        done
         jq -se --arg arch "$host" --arg mode "$mode" --arg cc "$compiler" --arg lib "$runtime" \
             --arg source "$(sha256sum "$ns/probe.py"|cut -d' ' -f1)" '
             length==2 and (map(.artifact.sha256)|unique|length)==1 and
@@ -343,7 +439,9 @@ for host in aarch64 x86_64;do
         sort |cmp - <(grep -E "  artifacts/$host-optimized/(integers|dispatch|validate|log_summary|backends)$" rebuild/products.sha256|sort)
 done
 jq -e --arg cc "$compiler" '.compiler_sha256==$cc and (.results|length)>0' performance/default.json >/dev/null
-awk -F '\t' 'NR>1 && ($2!=0 || seen[$1]++){exit 1} END{if(NR!=27)exit 1}' boundaries/results.tsv
+awk -F '\t' 'NR>1 && ($2!=0 || seen[$1]++){exit 1} END{if(NR!=28 || !seen["wheelhouse"])exit 1}' boundaries/results.tsv
+awk -F '\t' 'NR>1 && ($2!~/^(ok|E[0-9]{3})$/ || seen[$1]++){exit 1}
+    END{if(NR!=17 || !seen["backtrack"] || !seen["pinned"])exit 1}' boundaries/wheelhouse/results.tsv
 awk -F '\t' 'NR>1 && (seen[$1]++ || $2!~/^(ok|E2[0-9][0-9])$/){exit 1}
     END{if(NR!=40)exit 1}' boundaries/pyproject/checks.tsv
 awk -F '\t' 'NR>1 && (seen[$1,$2]++ || $3!=($2=="missing"?2:0)){exit 1}
@@ -352,5 +450,5 @@ awk -F '\t' 'END{if(NR!=14)exit 1}' boundaries/dependencies/results.tsv
 jq -e '.dependency_check | .enabled_extras.requests==["socks"] and (.errors|length)==2' \
     boundaries/dependencies/conflicts.json >/dev/null
 awk -F '\t' 'NR>1 {if ($4!=($3=="demo"?23:0))exit 1; n[$1 FS $2]++}
-    END{if(length(n)!=4)exit 1; for(k in n)if(n[k]!=7)exit 1}' boundaries/wheels/results.tsv
+    END{if(length(n)!=4)exit 1; for(k in n)if(n[k]!=11)exit 1}' boundaries/wheels/results.tsv
 echo 'Candidate files and recorded identities agree'

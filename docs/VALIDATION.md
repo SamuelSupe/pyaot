@@ -16,9 +16,13 @@ bash scripts/check-candidate.sh reports/candidate-abi22 ../pyaot-dist
 
 先按 [README](../README.md) 构建工作区并安装两种目标的开发文件。将 `ORACLE_PYTHON` 指向本地 CPython 3.15.3 的绝对路径。全套检查还用到 GNU 工具、jq、XZ、zip、unzip、patch、Perl、Make、Rust 文档组件、bubblewrap、strace、Valgrind、已配置的异架构执行与目标动态加载器。
 
+完整对照需要一个路径短、支持 `FICLONERANGE` 的临时目录。此处在 OrbStack Ubuntu 的 Btrfs 卷上单独创建。参考端和原生端应使用同一文件系统。若使用 tmpfs，[文件控制用例](../tests/cases/lib_file_controls.py)会报告范围克隆不可用，与冻结结果不同。目录太深还会导致 `pathlib` 跳过真实的 Unix 套接字绑定。候选核验会逐项检查三个 Linux `test_is_socket_true` 事件，任一缺失或跳过均会报告失败。
+
 ```bash
 set -euo pipefail
 OUT=$(mktemp -d /var/tmp/pyaot-check.XXXXXXXX)
+TMPDIR=$(mktemp -d /var/tmp/pa.XXXXXX)
+export TMPDIR
 export CARGO_TARGET_DIR="$OUT/target"
 export CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=x86_64-linux-gnu-gcc
 export PYAOT_CACHE_DIR="$OUT/objects" PYAOT_JOBS=4 PYAOT_COMPILER_JOBS=3
@@ -79,6 +83,8 @@ export CARGO_NET_OFFLINE=true
 ```
 
 ```bash
+bash scripts/check-build-timeout.sh "$OUT/build-timeout"
+bash scripts/replay-checkpoint.sh "$OUT/checkpoint-replay"
 bash scripts/replay-oracle.sh "$OUT/reference-replay"
 PYAOT_COMPILER_JOBS=1 bash scripts/verify.sh "$OUT/matrix"
 bash scripts/summarize-matrix.sh "$OUT/matrix" "$OUT/matrix.json"
@@ -94,6 +100,8 @@ bash scripts/repeat-signals.sh "$OUT/signals" 12 48
 bash scripts/check-generated.sh "$OUT/generated"
 ```
 
+- [构建时限复验](../scripts/check-build-timeout.sh)注入一次超时和一次快速返回 125 的失败。两次都必须判为失败，只有前者能标记为达到时限。历史[混合功能样例](../scripts/replay-checkpoint.sh)单独使用 `PYAOT_BUILD_TIMEOUT`，未设置时为 1,800 秒。这个脚本为两架构和两种模式逐次核对实际输出与 ELF 摘要。
+- [本地 wheel 选择](../scripts/check-wheelhouse.sh)需要 `zip` 命令生成小型测试归档。它与[项目依赖检查](../scripts/check-pyproject.sh)已纳入边界脚本。后者在执行前移走输入文件，比较原生程序和 CPython 的输出、标准错误和状态。
 - [参考复验](../scripts/replay-oracle.sh)独立执行 CPython，比较新记录和工作区冻结文件，分别存放两个摘要与差异。早期报告没有 `restricted` 汇总字段。只允许新增顶层 `"restricted": 0` 这一行，其余内容须逐字节相同。不会覆盖冻结文件。
 - [verify.sh](../scripts/verify.sh) 用两种架构和两种模式运行九组程序。固定输入、案例定义及输出摘要均参与核验。`ecosystem` 和 `upstream` 中预先登记的限制单独计数，`adapters` 的通过结果不会覆盖原始版本。 适配组还覆盖 `typing_extensions` 注解别名及从分发元数据发现 Pygments 插件。[来源检查](../scripts/check-adapters.sh)分别验证多文件摘要、搜索顺序、归档和运行期文件加载限制。
 - [附加生成检查](../scripts/check-generated.sh)复用 Rust 生成器，用四个独立种子各生成 16 份源码，每份含 64 个片段。运行 CPython 记录结果后，再为四种组合编译运行。[复核脚本](../scripts/summarize-generated.sh)逐批检查源码、ELF 摘要、退出状态、标准流和输出编号。这些片段使用八种模板，包含重复的表达式和结构，不能把片段数当成不同功能数，也不加到固定矩阵。末尾另取八段，插入一处预期触发 `E301` 的调用，确认 `pyaot-reduce` 能将这份受控反例缩减到该调用。当前缩减器仅处理可信、本机可执行且各片段相互独立的生成程序。它保留构建失败、退出状态或输出差异的类别，定位后还需核对具体原因。
@@ -102,10 +110,12 @@ bash scripts/check-generated.sh "$OUT/generated"
 - [分阶段验收](../scripts/summarize-acceptance.sh)逐项核对便携矩阵中的编号、程序和用例摘要、输入组数与受限名单，并检查四种组合中的 17 个指定语义用例、三组应用和 37 个不同的诊断场景。应用组 C、O、M 的最低要求分别是 8、7、6 个入口，另行检查受限名单使先前通过的入口不能被替换。该步骤读取已保存的记录，不执行程序。若要重比标准流、文件结果和退出状态，请从原始结果重做 `summarize-matrix.sh`。
 - [默认配置对照](../scripts/apps-defaults.sh)再次运行 `applications` 的全部程序，通过命令包装器仅移除 `--root` 和 `--resource`。程序、参考结果、参数和工作目录规则不变。逐组查看 `summary.json` 与 `raw/`。原本依赖声明的入口可能生成 ELF 后在运行中找不到文件或模块，原始日志中的相应失败保留在内。该项单列，不能加到矩阵的通过数。
 - [check-boundaries.sh](../scripts/check-boundaries.sh) 汇总不适合放进单个程序的多进程交互和工具行为。包含诊断、语法拒绝与 PEP 646、HTTPS 与本地协议、编码表、数据互读、包入口和归档、真实 wheel、适配器、进程清理、UUID、缓存与分批编译。网络对端均在本机。
-- [离线依赖检查](../scripts/check-dependencies.sh)使用 13 个真实 wheel 和合成的循环依赖，核对目标条件、可选项传播、版本冲突、失败报告和旧产物保护。[打包回归](../scripts/check-wheels.sh)在两种架构和两种模式下分别构建 7 个程序，开启依赖检查后移走输入目录，再核对退出状态和输出。
+- [离线依赖检查](../scripts/check-dependencies.sh)使用 13 个真实 wheel 和合成的循环依赖，核对目标条件、可选项传播、版本冲突、失败报告和旧产物保护。[打包回归](../scripts/check-wheels.sh)在两种架构和两种模式下分别运行 7 个显式配置的程序，再让 `--wheelhouse` 为其中 4 个从本地选择依赖并按默认动态代码策略重建。比较归档摘要和适配结果，移走输入目录，再核对退出状态和输出。
 - [源码项目检查](../scripts/check-pyproject.sh)覆盖静态配置、插件、命令入口、搜索顺序、目标条件和输入保护。在独立目录给 CPython 提供对照元数据，移走原生程序的项目源码和 wheel 后逐个对照输出、错误流和退出状态。 包括脚本元数据、依赖组展开、无效入口的输出保护和真实 IDNA 域名转换。
+- 边界脚本用 CPython 的 `compile` 单独核对 [12 个语法和作用域诊断](../tests/boundary/reject.tsv)，记录到 `reject-oracle.tsv`。其中还列有一个语法合法、受动态代码策略限制的样例，参考端只确认它能编译。原生编译器由 [D 组](../scripts/diagnostics.sh)在四种组合下分别验证。
 - [列号差异](../scripts/syntax-columns.jq)按 CPython 用例来源分组，保留文件、方法、行号和双方首条诊断。候选报告在确认四份拒绝记录逐字节一致后保留一份未压缩副本。若有漏拒或行号不同，先查看各组的 `rejections.json`。 当前基线的 1,029 个非法输入均被拒绝，1,027 个行列完全一致。两个缺少缩进的 `case` 在 CPython 中列号为 0，在 PyAOT 中为 1。
 - [进程边界](../scripts/check-processes.sh)中，每个组合先核对进程清理、错误的控制通道和跨进程 UUID。另用[异步后派生进程](../tests/boundary/fork_after_io.py)验证仍有待取结果时禁止 `fork` 且结果可继续读取，随后连续 64 次执行地址查询、派生进程、检查父子回调和回收子进程。
+- 在 AArch64 上另运行 `bash scripts/check-fork-recheck.sh "$OUT/fork-recheck"`。[慢目录读取检查](../scripts/check-fork-recheck.sh)用 `strace` 将 `getdents64` 返回推迟 125 毫秒，延长内核已经复制的线程列表与实际状态不同的窗口。默认四轮，每轮 64 次。每次创建子进程前最后一次非空读取必须只有主线程、`.` 和 `..`。退出码 2 表示没有观察到滞后的线程项，无法验证重读路径，可以用第二个参数增加轮数。[交付复核](../scripts/summarize-fork.sh)会从原始系统调用记录重算每轮结果。这组跟踪不计入主矩阵和性能数据。
 - [优化开关检查](../scripts/check-specialization.sh)让 `s15`、`scalar_exit` 和 `scalar_effects` 分别在两种架构、七种配置下运行。核对 CPython 的完整输出、进程退出清理和每个函数的生成记录。除了通用与优化模式，还检查 `--no-specialize`、`--no-integer-guards`、`--no-slot-opt`、`--no-scalar`、`--no-range`。其中 `--no-scalar` 同时关闭依赖标量特化的范围循环优化。
 - [重复启动验证](../scripts/repeat-spawn.sh)在每个目标与优化模式组合下执行指定轮数。每轮切换零超时和极短超时，分别用 `spawn` 与 `forkserver` 创建子进程，对照冻结的完整输出。
 - [队列中断验证](../tests/boundary/queue_contention.py)随进程边界检查运行。在子进程实际读写队列文件后、提交游标前暂停，父进程验证立即返回和限时等待，再强制终止子进程。最后检查之前发布的消息可取出、没有额外消息、容量可重用。每轮覆盖 `fork`、`spawn` 与 `forkserver` 三种方式的读写两侧。这项测试会访问本项目的队列内部字段，单独计数。
@@ -134,11 +144,12 @@ done
 bash scripts/summarize-psf.sh "$OUT/oracle" "$OUT/native" "$OUT/psf"
 ```
 
-以下两项为可选的历史对照。第一项需要原有的 `reports/checkpoint-abi18/psf/` 记录，第二项需要本地候选报告中的复现脚本。
+以下为可选的历史对照。默认使用原有的 `reports/checkpoint-abi18/psf/` 记录。候选报告的 `baseline/` 保留了同一组原始文件，可以将其作为第三个参数，在新工作区复验。前面的混合功能样例已经纳入源码，无需历史目录。
 
 ```bash
 bash scripts/compare-checkpoint.sh "$OUT/psf" "$OUT/checkpoint-delta"
-bash reports/candidate-abi22/checkpoint-replay/run.sh "$OUT/checkpoint-replay"
+# 若只有候选报告，改用以下命令
+bash scripts/compare-checkpoint.sh "$OUT/psf" "$OUT/relocated-delta" reports/candidate-abi22/baseline
 ```
 
 [交接前后对照](../scripts/compare-checkpoint.sh)读取 ABI 18 交接目录里保存的 ABI 17 原始事件。旧版有两个模块出错，所以只从两端都记录 `PASS` 的事件建立基线。按模块、测试标识和出现次数对比四种组合，保留新增与丢失清单。新版本的模块、选择规则和测试辅助实现都有变化，新增事件不能直接解释为修复数。上游的泛型测试在可选导入失败时会省略一组类型，所以另用强制导入样例直接验证别名、弱引用和日志读写。
@@ -150,6 +161,8 @@ bash reports/candidate-abi22/checkpoint-replay/run.sh "$OUT/checkpoint-replay"
 ### 复核额外轮次的计时差异
 
 主轮的 `summary.json` 在额外轮次开始前生成。还要核对脚本退出状态、`replays/` 中实际完成的轮数及错误输出。若某个模块的附加检查失败，保留该目录，在新的输出目录中复核相同输入和产物。不能用主轮成功或后来通过替换失败记录。
+
+交付报告在 `upstream.prior_failed_attempts` 分别列出主轮断言失败和附加检查失败的记录。[复测汇总脚本](../scripts/summarize-psf-attempts.sh)检查留存的非零退出状态、失败事件及其轮次，并按分组核对编译器、目标库和 ELF 摘要。仅附加检查失败时，完整复测的主轮通过标识、重复次数和各模块状态计数都应一致。主轮出现断言失败时，复测必须保留原先通过的所有事件，新增通过的标识与次数须逐一对应原失败。两种情况都保留首次结果。单独执行某条断言无法替代整轮复验。
 
 修复 `print` 之前的预检中，x86-64 优化版追加运行 `os.test_os` 时发生过纳秒定时器断言失败。以下第一条命令用两个并发测试进程重跑整组选集，原版断言保持不变。仅在拥有本地计时报告和测量脚本时执行第二条，在五种环境独立测量系统时钟与剩余时间。测量结果不计入上游通过数。
 
@@ -188,9 +201,12 @@ for trial in first second; do
 done
 cmp "$OUT/kits-first/SHA256SUMS" "$OUT/kits-second/SHA256SUMS"
 bash scripts/check-kits.sh "$OUT/kits-first" "$OUT/installed"
+bash scripts/check-offline-kit.sh "$OUT/kits-first" "$AUDIT/first" "$OUT/offline-kit"
 ```
 
-两个工具包共用同一份经核验的兼容矩阵、文档与第三方说明。另有两份独立示例包，直接采用干净构建中对应的优化版 ELF。安装测试解压到含空格的路径，清除支持库覆盖变量，核验编译器与两套支持库摘要，再交叉构建、检查并执行示例。每个安装目录还会重建三个应用示例、一个源码项目、一个 wheel 命令和一个内联声明依赖的单文件脚本。两个安装包的域名转换结果均与独立 CPython 运行比对，另行检查源码项目缺少可选依赖时的错误输出。
+[断网安装检查](../scripts/check-offline-kit.sh)在 AArch64 机器上复用隔离构建的工具目录，隐藏 `cargo`、`rustc`、Rust 目标库和依赖源码，保留原生开发文件及 LLD。它用解压出的编译器构建 README 的 `square.py` 和本地 wheel 的 `slugify`，对两个目标都执行 `inspect`。运行时再换到只放程序、加载器和系统库的目录，验证六次调用。
+
+两个工具包共用同一份经核验的兼容矩阵、文档与第三方说明。另有两份独立示例包，直接采用干净构建中对应的优化版 ELF。安装测试解压到含空格的路径，清除支持库覆盖变量，核验编译器与两套支持库摘要，再交叉构建、检查并执行示例。安装测试还会核验 `doctor` 的成功报告和缺少工具、运行库时的结构化诊断。每个安装目录还会重建三个应用示例、一个源码项目、一个 wheel 命令和一个内联声明依赖的单文件脚本。两个安装包的域名转换结果均与独立 CPython 运行比对，另行检查源码项目缺少可选依赖时的错误输出。
 
 每个编译器、目标和优化模式的组合都会从随包说明提取 [`add.py`](KIT.md)，编译一次再换三组操作数。前两组为整数溢出与负数，第三组把刚生成的 ELF 摘要分成两段作为文本输入，在链接完成后才确定内容。检查整数结果、字符串拼接和自定义类的运算符分派，并要求不同编译器架构对同一目标和模式生成相同的 ELF。明细保存在 `$OUT/installed/dispatch/results.tsv`。
 

@@ -1,13 +1,13 @@
 # 把 Python 项目迁移到 PyAOT
 
-当前目标为 Python 3.15 语义和 Linux GNU ELF。先选定一个已有测试输入的真实入口。保存 CPython 3.15.3 运行时的参数、环境、标准输入、输出、错误输出、退出码和文件变化。交付场景只需要编译器与目标运行库，参考解释器仅供生成对照数据。
+当前目标为 Python 3.15 语义和 Linux GNU ELF。先选定一个已有测试输入的真实入口。保存 CPython 3.15.3 运行时的参数、环境、标准输入、输出、错误输出、退出码和文件变化。用工具包构建应用时，准备 PyAOT、目标支持库、LLVM 工具、链接器和目标系统开发文件。构建好的 ELF 已包含 PyAOT 支持库。部署机需要匹配的 Linux 加载器、系统库与应用使用的外部数据。参考解释器仅用于生成对照数据。
 
 ## 1. 确定入口和依赖
 
 下面的命令假设 `pyaot` 在 `PATH` 中，项目和依赖文件名需替换为自己的路径。一次只使用一种入口。
 
 ```sh
-pyaot check main.py --root vendor --report check.json
+pyaot check main.py --root vendor --report check.json >/dev/null
 pyaot build main.py --root vendor -o app
 pyaot build -m mypkg.cli --root src -o my-cli
 pyaot build myapp.pyz -o archive-app
@@ -16,8 +16,9 @@ pyaot build --console-script slugify \
   --root text_unidecode-1.3-py2.py3-none-any.whl -o slugify
 ```
 
+- `check` 默认将 JSON 写入标准输出。`--report check.json` 还会保存一份文件。大型项目的报告可能很长，示例中将重复的输出重定向到 `/dev/null`。先检查命令退出码，再核对报告中的 `status` 和 `diagnostics`，避免误读之前的结果。
 - 目录和 ZIP 入口需含 `__main__.py`。以 `-m` 构建包时保留包上下文和相对导入。编译目录会影响模块查找，建议在干净项目目录执行。
-- 按优先级重复指定 `--root`。目录、ZIP 和纯 Python wheel 都可以参与解析。不会访问当前 Python 的 `site-packages`，不会运行安装钩子、下载依赖或自动求解版本。传递依赖也要提供。供应同名模块前，核对构建报告中的 `sources`、`archives` 和导入边。
+- 按优先级重复指定 `--root`。目录、ZIP 和纯 Python wheel 都可以参与解析。编译器不读取宿主 Python 的 `site-packages`，不会运行安装钩子或下载依赖。可用 `--wheelhouse DIR` 从本地目录选择传递依赖。供应同名模块前，核对构建报告中的 `sources`、`archives` 和导入边。
 - `W201` 提示静态依赖未找到。程序可能按设计捕获 `ModuleNotFoundError`，需实际运行使用该依赖的分支。`W202` 提示运行时才知道模块名。为所有允许选取的插件添加 `--include mypkg.plugins.csv` 等参数。部署后向磁盘添加新源码无法扩充已生成的程序。
 - 包内数据可通过资源接口读取。额外文件用 `--resource defaults.json` 或 `--resource config/defaults.json=assets/defaults.json` 登记。虚拟资源只读，要求可变文件、真实系统路径或文件描述符的接口应显式接收外部路径。不要把凭据等敏感数据嵌入 ELF。
 
@@ -78,9 +79,26 @@ pyaot build --target x86_64 --console-script slugify --root vendor \
 - 分发名 `python-slugify` 和导入名 `slugify` 可以不同。每个 wheel 根自动提供元数据。目录按 `--distribution NAME` 选择，匹配时忽略大小写并归一化连字符、下划线和点。只收集标准元数据、入口和许可等文件，跳过安装器写入的 `direct_url.json`。同名分发包只能选一份。
 - 应用若通过 `importlib.metadata` 查找插件，使用 `--entry-point markdown.extensions` 收集整组模块，或 `--entry-point markdown.extensions=tables` 只收集指定项。还需选择提供入口的分发包，例如 `--distribution Markdown`。此操作不调用插件。入口引用的对象和插件内部的其他动态导入仍需运行验证。
 - `--collect-data PACKAGE` 按导入名递归收集包内只读文件。跳过隐藏项、Python 源码、缓存和常见可执行文件，拒绝遍历符号链接。目录收集共限 65,536 项、256 MiB，单文件上限 64 MiB。提交成品前复核报告中的 `resources`，尤其是配置和用户数据。只需要少数文件时优先用 `--resource`。
-- `--check-dependencies` 校验全部已选元数据的 `Requires-Python`、`Requires-Dist` 和请求的 `Provides-Extra`。可重复的 `--require '包名[可选项]>=版本'` 增加应用约束并自动开启检查。所有基础依赖和逐级启用的可选依赖都要显式提供。该选项不会自动把每个模块加入导入图。
+- `--check-dependencies` 校验全部已选元数据的 `Requires-Python`、`Requires-Dist` 和请求的 `Provides-Extra`。可重复的 `--require '包名[可选项]>=版本'` 增加应用约束并自动开启检查。未给出 `--wheelhouse` 时，所有基础依赖和逐级启用的可选依赖都要显式提供。依赖检查不会自动把包中的每个模块加入导入图。
 - 检查按目标 Linux、`aarch64` 或 `x86_64`、Python 3.15.3、`implementation_name=pyaot` 和 `platform_python_implementation=PyAOT` 判断条件。无法从架构确定的内核版本条件、需要核验来源的直接 URL 均会明确报错。未开启检查时沿用按导入图编译的行为。
 - 查看 `plan.json` 中的 `dependency_check`。其中 `requirements` 逐项列出来源、要求、已选版本和状态，`enabled_extras` 记录启用的可选项。预检失败会返回非零，`errors` 汇总各个问题。请保管好含有原始分发元数据的构建清单和程序。
+
+### 从本地 wheel 目录选择版本
+
+将候选包放在 `vendor/` 目录下。例如目录里已有 `python_slugify-8.0.4-py2.py3-none-any.whl` 和 `text_unidecode-1.3-py2.py3-none-any.whl`，可以让编译器根据前者的元数据选择后者。
+
+```sh
+pyaot check --console-script slugify --require 'python-slugify~=8.0' \
+  --wheelhouse vendor --report slugify.json
+pyaot build --console-script slugify --require 'python-slugify~=8.0' \
+  --wheelhouse vendor -o slugify
+./slugify 'Café & 工作'
+```
+
+- 直接需求来自 `--require`、`--distribution`、选中的项目、脚本、依赖组或已选分发包的元数据。编译器不会根据 `import` 语句猜测分发名。目录可以重复指定。已用 `--root` 选中的 wheel 会固定在本次构建中。
+- 每个目录只扫描一层普通文件。支持纯源码、无平台限制的 wheel，如 `py3-none-any`、`py2.py3-none-any` 和不晚于目标版本的 `py3N-none-any`。选中时核对文件名、`METADATA` 的名称和版本、`WHEEL` 的纯源码标记及兼容标签。源码包、符号链接、依赖 CPython ABI 的包及平台专用包不进入候选集。参见 [wheel 格式](https://packaging.python.org/en/latest/specifications/binary-distribution-format/) 与[兼容标签](https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/)。
+- 在满足[版本约束](https://packaging.python.org/en/latest/specifications/version-specifiers/)的候选中，PyAOT 先尝试稳定版，按版本号、构建号从高到低选择，再比较目录顺序和文件名。若后续约束冲突，回退到其他选择。最终导入图只会接收成功分支。损坏或元数据不一致的候选在打开时会中断检查。最多尝试 4,096 次，超过后可收紧版本范围或用 `--root` 固定一个包。
+- 以上是 PyAOT 的离线选择规则。它不安装包，也不读取 pip 配置或锁文件。需要复现选择时保留选中的归档，对照 `archives[].sha256` 核验内容，并用相同的目标和项目参数构建。
 
 ### 能编译，运行时却找不到文件或模块
 
@@ -108,10 +126,12 @@ pyaot build --target x86_64 --console-script slugify --root vendor \
 | `E212`、`E213` | 先修正依赖声明或补充分发元数据，再根据 `dependency_check` 中的来源、缺包、版本冲突和环境条件修改选择。 |
 | `E214` | 检查 TOML 格式、静态名称与版本、源码目录、依赖组、插件分组以及是否声明了动态元数据。 |
 | `E215` | 查看入口文件的脚本元数据块、起止标记、TOML 字段类型和位置。该选项只接受单文件脚本。 |
+| `E216` | 核对 `--wheelhouse` 目录、归档文件名与内部元数据。若搜索次数超限，可缩小版本范围。 |
 | `E501` | 检查输出路径、输入文件、硬链接与符号链接。诊断报告应放在收集的包数据和分发元数据目录外，避免覆盖输入或在下一次构建时引入自身。 |
 | `E301`、`R301` | 用静态函数、注册表或构建前已生成的源码替代运行时 `eval`、`exec`、`compile`。`--defer-dynamic-code` 可保留未执行的可选分支。调用受限内建时仍报告带位置的 `R301` 并以 78 退出，异常捕获不能把它变成成功。 |
 | `E302` | 换用纯源码实现，或为所需功能实现独立的 Rust 接口。CPython 二进制扩展、`abi3` 和字节码不属于支持的输入。 |
-| `E502`、`E503` | 查看外部工具命令、版本、目标开发文件和目标支持库。交叉编译要区分编译器架构与目标架构，支持库必须匹配版本、ABI 和目标。 |
+| `E502`、`E503` | 查看外部工具命令、版本、目标开发文件和目标支持库。交叉编译要区分编译器架构与目标架构，支持库必须匹配版本、ABI 和目标。可用 `pyaot doctor --target 目标` 独立检查。 |
+| `E505` | `doctor --run` 已生成探针，但无法在当前环境启动或结果异常。检查加载器、系统库、临时目录执行权限和架构。 |
 
 若依赖包含动态代码，先用 `check` 找到触发 `E301` 的具体文件和导入链。仅当该分支对目标工作负载可选时，再试 `--defer-dynamic-code`，并覆盖会切换分支的输入。固定测试中有程序在延后检查后可以处理全部给定输入，也有程序会在初始化阶段执行 `exec` 或 `compile` 并以 `R301` 退出。延后检查不会提供动态代码执行能力。
 
@@ -131,7 +151,9 @@ pyaot build main.py -o app \
 
 `--adapter typing-extensions` 匹配 `typing_extensions 4.15.0`，使用 Python 3.15 的 `annotationlib.get_annotations` 和 `typing.evaluate_forward_ref`。旧版 Python 的字符串求值回退分支不会编入产物。前向引用仍受当前注解实现的限制。
 
-`--adapter pygments` 匹配 Pygments 2.19.2。可以用名称选择内置词法分析器和格式化器，也可在构建时登记插件。从文件运行新源码的 `load_lexer_from_file` 和 `load_formatter_from_file` 会抛出 `pygments.util.ClassNotFound`。例如仓库中的[绘制命令插件](../tests/ecosystem/ports/local_paint.py)可从项目根目录按如下方式编译。
+`--adapter pygments` 匹配 Pygments 2.19.2。可以用名称选择内置词法分析器和格式化器，也可在构建时登记插件。从文件运行新源码的 `load_lexer_from_file` 和 `load_formatter_from_file` 会抛出 `pygments.util.ClassNotFound`。
+
+下面的绘制命令插件示例需要源码仓库中的 `tests/ecosystem/ports/local_paint.py` 和配套依赖。工具包不含这份测试库。将编译器的 `bin/` 目录加入 `PATH`，再从源码仓库根目录执行。
 
 ```bash
 pyaot build tests/ecosystem/port_plugin_styles.py -o paint \
@@ -145,9 +167,9 @@ pyaot build tests/ecosystem/port_plugin_styles.py -o paint \
 ## 3. 核对运行语义
 
 - `os.system(command)` 依赖目标主机的 shell，并返回原始等待状态。取得退出码可使用 `os.waitstatus_to_exitcode`。调用 `setsid`、`setpgid`、`login_tty` 或修改调度优先级时仍受当前 Linux 会话、权限和终端条件约束。
+- `subprocess.Popen` 暂不支持 `user`、`group` 和 `extra_groups`。提供非 `None` 的值会在创建子进程前触发 `ValueError`。迁移依赖这些参数的程序时，应在部署环境中明确设置所需的执行身份。不要捕获异常后直接去掉这些参数重试。
 - `vars(exc)` 只列实例字典里的属性。若要读取异常的标准字段，直接访问 `exc.args`、`exc.filename` 或 `exc.value` 等属性。为进程间传输自定义异常时，同时检查构造参数和反序列化结果。
-
-- `os.fork()`、`os.forkpty()` 和需要执行子进程回调的路径要能读取 `/proc/self/task` 并确认只剩一个线程。先等待异步 I/O 的结果并完成清理。仍有未取走的请求会收到 `BlockingIOError`。内部线程退出期间会短暂复查，超过约 100 毫秒仍无法确认单线程状态就返回 `EAGAIN`。普通外部命令的直接执行路径单独处理。
+- `os.fork()`、`os.forkpty()` 和需要执行子进程回调的路径要能读取 `/proc/self/task` 并确认只剩一个线程。先取走异步 I/O 的结果，尚有未取结果时会立即收到 `BlockingIOError`。运行库先等待已取消或正在收尾的 I/O，再回收线程并检查任务目录。I/O 仍在执行、任务目录仍有其他线程时，各有约 100 毫秒的独立复查时间。回收线程和系统调度还可能增加耗时。无法确认单线程时返回 `EAGAIN`，复查不会重复执行用户回调。普通外部命令的直接执行路径单独处理。
 - 对象和语法兼容性按具体用例判断。`pyaot modules` 列出编译器能提供的实现，内部辅助模块也在其中。已导入模块中的单个方法、罕见参数或实现细节仍可能缺失。
 - `threading.Thread.start()` 不能启动共享 Python 堆的工作线程。独立计算可以考虑多进程，确保入口使用 `if __name__ == "__main__"` 保护，工作函数可导入，参数可序列化。`spawn` 与 `forkserver` 会重新进入同一可执行程序，不能依赖 `sys.executable -c` 运行脚本。
 - `threading` 的锁、条件变量、迭代器封装和跟踪钩子可用于单个 Python 执行线程。有限时等待可以被信号回调唤醒。当前线程无法满足的无限等待会报告 `RuntimeError`。直接调用 `Timer.run()` 会在当前线程等待和执行，`Timer.start()` 与 `Thread.start()` 均不支持。 `fork` 后会按子进程重设主线程的 `native_id`。

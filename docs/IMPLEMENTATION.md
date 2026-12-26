@@ -30,13 +30,15 @@
 
 [依赖预检](../compiler/src/project/packages/dependencies.rs)先验证各包的 Python 版本条件，再按目标环境遍历基础需求和每个已启用的 extra。每一对分发名和 extra 只入队一次，因此循环声明也会终止。涉及部署内核的条件保留未知值。只有可能的分支都得到同一个结果时才作确定判断。失败发生在生成 LLVM IR 和替换输出文件之前。
 
+[本地 wheel 选择](../compiler/src/project/packages/wheelhouse.rs)仅在给出 `--wheelhouse` 时运行。先按文件名建立索引，再按缺少的分发名打开候选。每次试选都重新检查当前分支的全部需求、可选项和目标条件。无解时退回上一个选择并丢弃本分支的归档。只有完整解才会加入搜索路径、入口表与报告。已显式选中的目录或归档保持原顺序。[回归脚本](../scripts/check-wheelhouse.sh)覆盖真实依赖、条件循环、冲突回退、归档身份和输出保护。
+
 [显式适配](../compiler/src/project/adapters.rs)以实际解析到的模块为单位校验原文摘要。一个适配器可以包含多份独立规则。例如只导入 `pygments.lexers` 时只校验并改写词法分析器入口。若随后引入 `pygments.formatters`，则另外验证格式化器入口。每份改写都保留外部行号，记录源文件和变换后的摘要。用户提供的文件保持原样。
 
 ## 作用域、诊断和对象字段
 
 [名称绑定](../compiler/src/sema.rs)按词法作用域检查 `global` 和 `nonlocal`。声明前的普通赋值、读取、参数和注解各有不同的限制。导入也会绑定名称，但允许在同名导入之后声明。在推导式中，第一段可迭代对象由外层作用域求值，后续子句中的普通变量属于内部作用域。
 
-[诊断定位](../compiler/src/diagnostics/syntax.rs)使用解析器的词元范围识别出错的参数、表达式、绑定目标和插值字符串。位置经源文件映射还原，行列从 1 起算，列按 Unicode 码点计算。保留原始错误的测试还会单独对比 CPython 的列号 0。
+[诊断定位](../compiler/src/diagnostics/syntax.rs)使用解析器的词元范围识别出错的参数、表达式、绑定目标和插值字符串。位置经源文件映射还原，行列从 1 起算，列按 Unicode 码点计算。重复参数的检查使用类私有名称改写后的绑定名，并把错误指向实际冲突的形参。CPython 3.15.3 在部分作用域错误中按 UTF-8 字节偏移报告位置。例如 `def f(标识, 标识): pass` 的第二个形参从第 11 个码点、第 15 个字节开始。PyAOT 报第 11 列。对照测试保留双方原始列号，包括 CPython 的列号 0。
 
 [异常字段](../runtime/src/fault/members.rs)由原生描述符访问。构造时 `args` 可参与初始化其他字段，重新赋值后各字段独立。用户属性仍由实例字典保存。[循环回收器](../runtime/src/gc.rs)遍历两类引用，包括异常值反向指到异常自身的情况。
 
@@ -57,6 +59,8 @@ out=$(mktemp -d)
 "$PYAOT" inspect "$out/product" --manifest "$out/product.build.json" --evidence-dir "$out/evidence"
 jq '.optimizations[] | select(.function == "product")' "$out/product.build.json"
 ```
+
+使用 [`doctor`](../compiler/src/doctor.rs) 可以单独验证本机工具链。它创建临时入口，复用下面的编译和链接路径，并返回目标库、工具和 ELF 信息。请求 `--run` 时，它还会在清空环境、禁用命令搜索的条件下运行临时程序，以命令行参数触发整数溢出并验证结果。
 
 1. [命令入口](../compiler/src/main.rs)调用[项目发现](../compiler/src/project.rs)。这里使用 Ruff 的 Python 3.15 解析目标。作用域和名称绑定由[语义分析](../compiler/src/sema.rs)及[闭包捕获分析](../compiler/src/lower/captures.rs)处理。`check` 在生成中间表示和诊断后即可返回，不运行用户模块。
 2. [控制流转换](../compiler/src/lower/mod.rs)将表达式、循环、异常处理等写成[函数与基本块](../compiler/src/mir.rs)。一次调用有目标寄存器、参数、源码位置和失败去向。普通分支、异常分支和循环退出可以有不同的释放集合。

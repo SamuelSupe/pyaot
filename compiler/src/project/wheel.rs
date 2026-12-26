@@ -89,6 +89,10 @@ impl Distribution {
     pub fn entry_path(&self) -> PathBuf {
         self.directory.join("entry_points.txt")
     }
+
+    pub fn wheel_path(&self) -> PathBuf {
+        self.directory.join("WHEEL")
+    }
 }
 
 pub fn normalize(name: &str) -> String {

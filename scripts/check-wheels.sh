@@ -96,7 +96,8 @@ build_case() {
     "$cc" build --check-dependencies "${opts[@]}" "${args[@]}" -o "$w/run/$name" >"$out/$id-$name.log" 2>&1
     jq -e --arg target "$arch-unknown-linux-gnu" \
         '.dependency_check.target==$target and .dependency_check.errors==[]' "$w/run/$name.build.json" >/dev/null
-    jq '{entry_module,console_script,archives,distributions,entry_points,dependency_check,adapters,resources:[.resources[].name]}' \
+    jq '{target,release,compiler_sha256,runtime_sha256,defer_dynamic_code,elf:.artifact.sha256,
+         entry_module,console_script,archives,distributions,entry_points,dependency_check,adapters,resources:[.resources[].name]}' \
         "$w/run/$name.build.json" >"$out/$id-$name.json"
 }
 run_case() {
@@ -107,7 +108,7 @@ run_case() {
     test "$rc" -eq "$expected"
     test ! -s "$out/$id-$name.stderr"
     if [[ $expected == 0 ]]; then
-        diff -u "$out/$name.expected" "$out/$id-$name.stdout"
+        diff -u "$out/${name%-auto}.expected" "$out/$id-$name.stdout"
     else
         test ! -s "$out/$id-$name.stdout"
     fi
@@ -137,6 +138,19 @@ for arch in ${PYAOT_ARCHES:-aarch64 x86_64}; do
         build_case request 'requests certifi charset_normalizer idna urllib3' request_prepare.py \
             --include charset_normalizer --defer-dynamic-code
         build_case combined 'attrs six python_dateutil' port_combined.py --adapter attrs --adapter six --defer-dynamic-code
+        # Resolve the same graphs from requirements only. In particular,
+        # six is selected through dateutil and must still get its adapter.
+        build_case request-auto '' request_prepare.py --wheelhouse "$w/dists" --require 'requests~=2.32'
+        build_case combined-auto '' port_combined.py --wheelhouse "$w/dists" --require attrs \
+            --require python-dateutil --adapter attrs --adapter six
+        build_case markdown-it-auto '' --console-script markdown-it --wheelhouse "$w/dists" --require markdown-it-py
+        build_case tabulate-auto '' --console-script tabulate --wheelhouse "$w/dists" --require tabulate
+        for name in request combined markdown-it tabulate;do
+            jq -se 'length==2 and .[1].defer_dynamic_code==false and
+                (map([.archives[].sha256]|sort)|unique|length)==1 and
+                (map([.adapters[].adapted_sha256]|sort)|unique|length)==1' \
+                "$out/$id-$name.json" "$out/$id-$name-auto.json" >/dev/null
+        done
         jq -e '.console_script.module=="slugify.__main__" and .console_script.callable=="main"
             and .console_script.distribution=="python-slugify" and (.archives|length)==2
             and any(.resources[]; .=="text_unidecode/data.bin")' "$out/$id-slugify.json" >/dev/null
@@ -162,6 +176,10 @@ for arch in ${PYAOT_ARCHES:-aarch64 x86_64}; do
         run_case tabulate 0 --header -f pipe <in.tsv
         run_case request 0
         run_case combined 0
+        run_case request-auto 0
+        run_case combined-auto 0
+        run_case markdown-it-auto 0 in.md
+        run_case tabulate-auto 0 --header -f pipe <in.tsv
         mv ../src.hidden ../src
         mv ../dists.hidden ../dists
         mv ../installed.hidden ../installed

@@ -7,10 +7,14 @@ cd "$(dirname "$0")"/..
 psf=$(realpath "${1:?summarize-psf.sh output}")
 out=${2:?fresh comparison directory}
 mkdir "$out"
-old=reports/checkpoint-abi18/psf
+# A relocated report may carry the four original baseline files. Keep
+# their recorded names independent of the machine used for verification.
+base=${3:-.}
+relative=reports/checkpoint-abi18/psf
+old=$(realpath "$base/$relative")
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
-sha256sum "$old"/{all42-events.tar.gz,ref42-events.tar.gz,summary.json,ref42.json} >"$out/inputs.sha256"
+(cd "$base";sha256sum "$relative"/{all42-events.tar.gz,ref42-events.tar.gz,summary.json,ref42.json}) >"$out/inputs.sha256"
 extract() {
     local name=$1 file=$2 summary=$3 dir="$tmp/$1"
     mkdir "$dir"

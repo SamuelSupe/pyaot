@@ -3750,12 +3750,12 @@
     },
     "socket_datagrams": {
       "case_sha256": "cd49a4b6d9056f94c8737106382e0131996556a585f778945d377dd47b0793d9",
-      "source_sha256": "8f092d8738debb1521b22db3bff7faeb28648c5f91085bd001a7f85427127837",
+      "source_sha256": "bfa537275ba7f50fca0b8cdc44a48339404aead447c98d7ecd3574255ac15715",
       "input": "lib_socket_datagrams.py",
       "pass": true,
       "runs": [
         {
-          "stdout": "5 [] True True bytearray(b'12345a')\n8 [] True True\nb'X' 1 True True True\n",
+          "stdout": "5 [] True True bytearray(b'12345a')\n8 [] True True\nb'X' 1 True True True\nTrue\nTrue\nOSError AF_UNIX path too long None\nOSError AF_UNIX path too long None\nOSError AF_UNIX path too long None\nOSError AF_UNIX path too long None\nOSError AF_UNIX path too long None\nOSError AF_UNIX path too long None\nOSError AF_UNIX path too long None\nOSError AF_UNIX path too long None\nOSError AF_UNIX path too long None\nOSError AF_UNIX path too long None\nOSError AF_UNIX path too long None\nOSError AF_UNIX path too long None\nOSError AF_UNIX path too long None\nOSError AF_UNIX path too long None\nOSError AF_UNIX path too long None\nBufferError memoryview: underlying buffer is not C-contiguous None\nBufferError memoryview: underlying buffer is not C-contiguous None\nBufferError memoryview: underlying buffer is not C-contiguous None\nBufferError memoryview: underlying buffer is not C-contiguous None\nBufferError memoryview: underlying buffer is not C-contiguous None\n[]\nTrue\nTrue\nTrue True\nTrue\nTypeError connect_ex(): AF_INET address must be tuple, not NoneType\nTypeError AF_INET address must be a pair (host, port)\nTypeError host name must not contain null character\nOverflowError connect_ex(): port must be 0-65535.\n127.0.0.1\nconnect_ex(): flowinfo must be 0-1048575.\n['socket.connect', 'socket.connect', 'socket.bind', 'socket.bind']\n",
           "stderr": "",
           "files": {},
           "status": 0

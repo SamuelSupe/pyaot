@@ -56,7 +56,7 @@
     {
       "id": "imports",
       "status": "partial",
-      "detail": "Script, module, package, ZIP, pyz, source wheels, selected unpacked distributions, static pyproject.toml dependencies, explicit dependency groups, inline script metadata, extras and plugin groups, console entry points, package data and explicit dynamic names. Optional offline version and extras checks use the Linux target. No installer or version solver.",
+      "detail": "Script, module, package, ZIP, pyz, source wheels, selected unpacked distributions, static pyproject.toml dependencies, explicit dependency groups, inline script metadata, extras and plugin groups, console entry points, package data and explicit dynamic names. Optional offline version and extras checks use the Linux target. Optional --wheelhouse selects transitive pure Python wheels from local directories with bounded backtracking. Explicit roots stay fixed.",
       "suites": [
         "library",
         "ecosystem",
@@ -76,7 +76,7 @@
     {
       "id": "third_party",
       "status": "partial",
-      "detail": "Pure Python sources fixed at build time. Optional, hash-pinned source adapters for six, attrs, typing_extensions and Pygments. No package installer or dependency solver.",
+      "detail": "Pure Python sources fixed at build time. Optional, hash-pinned source adapters for six, attrs, typing_extensions and Pygments. No installer, remote index or source build backend.",
       "suites": [
         "apps",
         "ecosystem",

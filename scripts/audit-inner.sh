@@ -11,6 +11,7 @@ cargo build --frozen --release --target x86_64-unknown-linux-gnu --workspace --j
 cd /build
 compiler=/build/target/release/pyaot
 "$compiler" --version
+"$compiler" doctor --run > /build/doctor.json
 /bin/bash /fixtures/audit-targets.sh "$compiler" /fixtures /build
 sha256sum target/{release,x86_64-unknown-linux-gnu/release}/{pyaot,libpyaot_runtime.a} > products.sha256
 find artifacts -type f ! -path '*.evidence/*' ! -name '*.json' -print0 | sort -z | xargs -0 sha256sum >> products.sha256

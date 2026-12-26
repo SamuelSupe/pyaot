@@ -119,18 +119,28 @@ fn only_task() -> io::Result<bool> {
     Ok(tasks.next().transpose()?.is_some() && tasks.next().transpose()?.is_none())
 }
 
-fn single_thread_fork(vm: &mut Vm, pty: bool) -> io::Result<(i32, Option<File>)> {
-    // Workers can only be started by the VM thread. No callback may run
-    // between this check and fork. Linux can retain a joined worker's task
-    // entry briefly after clearing its TID. Reopen procfs for each check,
-    // without repeating fork hooks or ever forking on an uncertain result.
+fn wait_for_fork(mut ready: impl FnMut() -> io::Result<bool>) -> io::Result<()> {
+    if ready()? {
+        return Ok(());
+    }
     let deadline = Instant::now() + Duration::from_millis(100);
-    while !vm.io_workers.prepare_fork()? || !only_task()? {
+    loop {
+        std::thread::sleep(Duration::from_millis(1));
+        if ready()? {
+            return Ok(());
+        }
         if Instant::now() >= deadline {
             return Err(io::Error::from_raw_os_error(libc::EAGAIN));
         }
-        std::thread::sleep(Duration::from_millis(1));
     }
+}
+
+fn single_thread_fork(vm: &mut Vm, pty: bool) -> io::Result<(i32, Option<File>)> {
+    // Only the VM thread can start workers. No callback may run between
+    // these checks and fork. Linux can list a joined worker after clearing
+    // its TID. A slow join must not consume the retry window for procfs.
+    wait_for_fork(|| vm.io_workers.prepare_fork())?;
+    wait_for_fork(only_task)?;
     let pair = if pty { Some(open_pair()?) } else { None };
     let mask = signals::block_for_launcher();
     // SAFETY: only the sole application thread resumes in each process.

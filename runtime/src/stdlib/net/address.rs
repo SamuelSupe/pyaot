@@ -55,7 +55,15 @@ pub(super) fn from_value(vm: &mut Vm, value: &V) -> Py<SockAddr> {
             Ok(SocketAddrV6::new(ip, port, flow, scope).into())
         }
     } else {
-        SockAddr::unix(vm.path(value)?).map_err(os_error)
+        // socket2 checks the encoded byte length, reserving a terminator
+        // only for filesystem names. Expose Python's address error.
+        SockAddr::unix(vm.path(value)?).map_err(|e| {
+            if e.kind() == io::ErrorKind::InvalidInput {
+                err("OSError", "AF_UNIX path too long")
+            } else {
+                os_error(e)
+            }
+        })
     }
 }
 unsafe extern "C" {

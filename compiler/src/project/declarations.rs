@@ -41,6 +41,24 @@ fn binding_errors_report_the_conflicting_statement() {
             5,
             "no binding for nonlocal 'z' found",
         ),
+        (
+            "def f(*a, a): pass",
+            1,
+            8,
+            "duplicate parameter 'a' in function definition",
+        ),
+        (
+            "class A:\n    def f(self,_A__x, __x): pass",
+            2,
+            23,
+            "duplicate parameter '__x' in function definition",
+        ),
+        (
+            "class A:\n    f = lambda __x,_A__x: 0",
+            2,
+            20,
+            "duplicate parameter '_A__x' in function definition",
+        ),
     ] {
         let src = Source::parse("scope.py".into(), "__main__".into(), false, text).unwrap();
         let err = Unit::compile(&[src], false)

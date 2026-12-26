@@ -322,10 +322,15 @@ fn check(opt: &Options, base: &Path, case: &Case, dir: &Path, reference: &Value)
         }
         let started = Instant::now();
         let output = cmd.output()?;
-        record["build_ms"] = json!(started.elapsed().as_millis());
+        let elapsed = started.elapsed();
+        record["build_ms"] = json!(elapsed.as_millis());
         record["built"] = json!(output.status.success());
         if !output.status.success() {
             record["build_status"] = json!(output.status.code());
+            // GNU and uutils timeout can report different codes. A fast
+            // compiler failure with the same code must remain distinguishable.
+            record["build_timeout_seconds"] = json!(opt.build_timeout);
+            record["build_limit_reached"] = json!(elapsed.as_secs() >= opt.build_timeout);
             record["error"] = text(output.stderr);
             return Ok(record);
         }
@@ -520,7 +525,14 @@ fn main() -> Result<()> {
                     } else {
                         "FAIL"
                     };
-                    eprintln!("{} {status}", case.id);
+                    if result["build_limit_reached"] == true {
+                        eprintln!(
+                            "{} {status} (build reached {}s limit, {}ms elapsed, exit {})",
+                            case.id, opt.build_timeout, result["build_ms"], result["build_status"]
+                        );
+                    } else {
+                        eprintln!("{} {status}", case.id);
+                    }
                     all.lock().unwrap().insert(case.id.clone(), result);
                 }
             });

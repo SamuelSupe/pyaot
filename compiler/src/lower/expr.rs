@@ -310,7 +310,7 @@ impl Lower<'_> {
                 let code = Code {
                     name: "<lambda>".into(),
                     scope: Scope::Function,
-                    signature: sema::signature(p).map_err(|e| self.diagnostic(l, "E101", e))?,
+                    signature: sema::signature(p, &self.private, self.src)?,
                     line: self.line,
                     ..Default::default()
                 };

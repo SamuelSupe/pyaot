@@ -208,8 +208,7 @@ impl Lower<'_> {
                     name: f.name.to_string(),
                     scope: Scope::Function,
                     line,
-                    signature: sema::signature(Some(&f.parameters))
-                        .map_err(|e| self.diagnostic(f, "E101", e))?,
+                    signature: sema::signature(Some(&f.parameters), &self.private, self.src)?,
                     coroutine: f.is_async,
                     doc: sema::docstring(&f.body),
                     ..Default::default()

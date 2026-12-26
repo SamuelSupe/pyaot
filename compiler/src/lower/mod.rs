@@ -266,7 +266,6 @@ impl<'a> Lower<'a> {
                 parameters.insert(abi::mangle(&private, param.name()).into_owned());
             }
         }
-        sema::mangle_signature(&private, &mut code.signature)?;
         bindings.reject_type_nonlocals(&parameters, self.src)?;
         bindings.apply(&mut code, &outer, self.src)?;
         code.qualname = match self.code.scope {

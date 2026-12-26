@@ -221,22 +221,37 @@ def getdefaulttimeout():
     return _default_timeout
 
 
-def _address(family, address):
+def _address(family, address, caller):
     if family == AF_UNIX:
         if isinstance(address, (str, bytes)):
-            return address
-        with memoryview(address) as view:
-            return bytes(view)
-    if not isinstance(address, tuple) or len(address) not in ((2,) if family == AF_INET else (2,3,4)):
-        raise TypeError(f'socket address must be a tuple, not {type(address).__name__}')
+            path = _os.fsencode(address)
+        else:
+            with memoryview(address) as view:
+                if not view.c_contiguous:
+                    raise BufferError("memoryview: underlying buffer is not C-contiguous")
+                path = bytes(view)
+        # Linux sun_path has 108 bytes. Only filesystem names need a
+        # terminator. Check the encoded snapshot before any audit callback.
+        if len(path) > (108 if path.startswith(b'\0') else 107):
+            raise OSError("AF_UNIX path too long")
+        return path
+    if not isinstance(address, tuple):
+        name = "AF_INET" if family == AF_INET else "AF_INET6"
+        raise TypeError(f"{caller}(): {name} address must be tuple, not {type(address).__name__}")
+    if family == AF_INET and len(address) != 2:
+        raise TypeError("AF_INET address must be a pair (host, port)")
+    if family == AF_INET6 and not 2 <= len(address) <= 4:
+        raise TypeError("AF_INET6 address must be a tuple (host, port[, flowinfo[, scopeid]])")
     host, port = address[:2]
-    if isinstance(host, bytes):
+    if isinstance(host, (bytes, bytearray)):
         host = host.decode('ascii')
     if not isinstance(host, str):
-        raise TypeError('host must be a string')
+        raise TypeError(f"str, bytes or bytearray expected, not {type(host).__name__}")
+    if '\0' in host:
+        raise TypeError("host name must not contain null character")
     port = _operator.index(port)
     if not 0 <= port <= 65535:
-        raise OverflowError("port must be 0-65535")
+        raise OverflowError(f"{caller}(): port must be 0-65535.")
     if not host:
         host = '0.0.0.0' if family == AF_INET else '::'
     if family == AF_INET and host == '<broadcast>':
@@ -255,7 +270,15 @@ def _address(family, address):
         flow = _operator.index(address[2])
     if len(address) > 3:
         scope = _operator.index(address[3])
+    if not 0 <= flow <= 0xfffff:
+        raise OverflowError(f"{caller}(): flowinfo must be 0-1048575.")
     return host, port, flow, scope
+
+
+def _connect_target(sock, address, caller):
+    target = _address(sock.family, address, caller)
+    _sys.audit("socket.connect", sock, address)
+    return target
 
 
 def _wait(fd, writing, until):
@@ -355,8 +378,9 @@ class socket:
         return _net.getpeername(self._fd)
 
     def bind(self, address):
+        target = _address(self.family, address, "bind")
         _sys.audit("socket.bind", self, address)
-        _net.bind(self._fd, _address(self.family, address))
+        _net.bind(self._fd, target)
 
     def listen(self, backlog=min(128, SOMAXCONN)):
         _net.listen(self._fd, _operator.index(backlog))
@@ -375,9 +399,11 @@ class socket:
                 _wait(self._fd, writing, until)
 
     def connect(self, address):
-        _sys.audit("socket.connect", self, address)
+        socket._connect(self, _connect_target(self, address, "connect"))
+
+    def _connect(self, target):
         try:
-            _net.connect(self._fd, _address(self.family, address))
+            _net.connect(self._fd, target)
         except OSError as exc:
             if not self._timeout or exc.errno not in (_errno.EINPROGRESS, _errno.EALREADY, _errno.EINTR):
                 if exc.errno == _errno.EINPROGRESS:
@@ -391,16 +417,16 @@ class socket:
                 _raise_error(failure)
 
     def connect_ex(self, address):
+        # Conversion and audit failures propagate even if they have an errno.
+        target = _connect_target(self, address, "connect_ex")
         try:
-            # SSLSocket.connect_ex has already configured its TLS state.
-            # Re-entering the overridden connect would configure it twice.
-            socket.connect(self, address)
+            socket._connect(self, target)
             return 0
-        except gaierror:
-            raise
-        except TimeoutError:
-            return _errno.EAGAIN
+        except TimeoutError as exc:
+            return exc.errno if exc.errno is not None else _errno.EAGAIN
         except OSError as exc:
+            if exc.errno is None:
+                raise
             return exc.errno
 
     def shutdown(self, how):
@@ -477,13 +503,14 @@ class socket:
             raise TypeError(f"a bytes-like object is required, not '{type(data).__name__}'") from None
         with view:
             flags = _operator.index(flags)
-            target = _address(self.family, address)
+            target = _address(self.family, address, "sendto")
             _sys.audit("socket.sendto", self, address)
             return self._io(True, _net.sendto, view, flags, target)
 
     def sendmsg(self, buffers, ancdata=(), flags=0, address=None, /):
-        target = None if address is None else _address(self.family, address)
         flags = _operator.index(flags)
+        target = None if address is None else _address(self.family, address, "sendmsg")
+        _sys.audit("socket.sendmsg", self, address)
         # Snapshot each iterable before a __buffer__ callback can mutate it.
         # Keep the exports alive across retries, including ancillary payloads.
         data = []
@@ -496,7 +523,6 @@ class socket:
                     raise TypeError("ancillary data must contain 3-tuples")
                 level, kind, value = item
                 controls.append((_operator.index(level), _operator.index(kind), memoryview(value)))
-            _sys.audit("socket.sendmsg", self, address)
             return self._io(True, _net.sendmsg, data, controls, flags, target)
         finally:
             for view in data:

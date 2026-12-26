@@ -27,9 +27,8 @@ for arch in aarch64 x86_64; do
             testname=${testname%.py}
             case "$src" in
                 slugify)
-                    input=(--console-script slugify
-                        --root "$fixtures"/tests/ecosystem/archives/python_slugify-*.whl
-                        --root "$fixtures"/tests/ecosystem/archives/text_unidecode-*.whl)
+                    input=(--console-script slugify --require python-slugify
+                        --wheelhouse "$fixtures/tests/ecosystem/archives")
                     ;;
                 examples/validate/*) testname=validate;;
                 examples/backends/*) testname=backends;extra=(--include engines.upper --include engines.retry --resource defaults.json);;

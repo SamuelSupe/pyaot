@@ -2,12 +2,12 @@ syntax E100 1 7
 await E101 1 1
 break E101 1 1
 return E101 1 1
-nonlocal E101 2 14
-scope E101 3 12
+nonlocal E101 2 5
+scope E101 3 5
 dynamic E301 1 1
 late_future E101 2 1
 unknown_future E101 1 24
 lazy E101 2 5
 dead E101 3 5
-arguments E101 1 1
+arguments E101 1 13
 await_comp E101 1 10

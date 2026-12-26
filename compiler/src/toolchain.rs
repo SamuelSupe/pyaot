@@ -119,7 +119,7 @@ impl Config {
             self.target
         )
     }
-    pub fn build(&self, unit: Unit, mut report: Value) -> Result<()> {
+    pub fn build(&self, unit: Unit, mut report: Value) -> Result<Value> {
         let start = Instant::now();
         let image = compiler_path()?;
         let compiler = image::open(&image)?;
@@ -281,14 +281,7 @@ impl Config {
         outputs.add(&manifest, &manifest_name(&self.output), &protected)?;
         outputs.add(&bin, &self.output, &protected)?;
         outputs.commit()?;
-        println!(
-            "{} ({}, {} bytes, {} integer guards)",
-            self.output.display(),
-            self.target,
-            report["artifact"]["bytes"],
-            output.guards
-        );
-        Ok(())
+        Ok(report)
     }
 }
 pub fn inspect(path: &Path, manifest: Option<&Path>, evidence: Option<&Path>) -> Result<()> {

@@ -2,6 +2,7 @@ mod artifact;
 mod bundled;
 mod cache;
 mod diagnostics;
+mod doctor;
 mod llvm;
 mod lower;
 mod mir;
@@ -33,6 +34,17 @@ struct Cli {
 enum Action {
     /// List bundled sources, native module names and optional source adapters as JSON.
     Modules,
+    /// Compile and link a temporary probe. Report tool versions and target compatibility as JSON.
+    Doctor {
+        #[arg(long)]
+        target: Option<String>,
+        /// Use this target's libpyaot_runtime.a.
+        #[arg(long)]
+        runtime: Option<PathBuf>,
+        /// Also execute the probe here and verify the output. Requires a runnable target.
+        #[arg(long)]
+        run: bool,
+    },
     /// Resolve, parse, bind and lower the entire import graph without executing it.
     Check {
         #[command(flatten)]
@@ -97,7 +109,7 @@ enum Action {
     },
 }
 
-#[derive(Args)]
+#[derive(Args, Default)]
 struct SourceOptions {
     /// Entry script, or a directory, ZIP or .pyz containing __main__.py.
     #[arg(required_unless_present_any=["module","console_script"],conflicts_with_all=["module","console_script"])]
@@ -223,7 +235,12 @@ impl SourceOptions {
         if compiler != paths[0] {
             paths.push(compiler);
         }
-        for root in self.root.iter().chain(&self.packages.pyproject) {
+        for root in self
+            .root
+            .iter()
+            .chain(&self.packages.pyproject)
+            .chain(&self.packages.wheelhouse)
+        {
             paths.push(publish::path_key(root)?);
         }
         // This also runs before invalid entries can produce a diagnostic.
@@ -277,6 +294,11 @@ fn modules() -> Result<()> {
 fn run() -> Result<()> {
     match Cli::parse().action {
         Action::Modules => modules()?,
+        Action::Doctor {
+            target,
+            runtime,
+            run,
+        } => doctor::check(target.as_deref(), runtime, run)?,
         Action::Check {
             source,
             target,
@@ -317,6 +339,7 @@ fn run() -> Result<()> {
             show_stdlib_warnings,
         } => {
             let path = output.unwrap_or_else(|| source.default_output());
+            source.packages.protect_wheels(&path)?;
             let mut protected = source.protected(None)?;
             safe_output(&path, &protected)?;
             let target = toolchain::resolve(target.as_deref())?;
@@ -357,7 +380,14 @@ fn run() -> Result<()> {
                 cache_dir,
                 jobs: usize::from(jobs.unwrap_or(4)),
             };
-            cfg.build(unit, report)?;
+            let manifest = cfg.build(unit, report)?;
+            println!(
+                "{} ({}, {} bytes, {} integer guards)",
+                cfg.output.display(),
+                cfg.target,
+                manifest["artifact"]["bytes"],
+                manifest["integer_guards"]
+            );
         }
         Action::Inspect {
             binary,
